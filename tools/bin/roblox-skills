@@ -2,7 +2,7 @@
 # roblox-skills on|off|status — включает/выключает 34 скилла roblox-brain (хранилище ~/.claude/spares/roblox)
 S=~/.claude/skills; D=~/.claude/spares/roblox; L=~/.claude/spares/roblox.list; N=$(wc -l < "$L" | tr -d ' ')
 case "${1:-status}" in
-  on)  for n in $(cat "$L"); do [ -d "$D/$n" ] && mv "$D/$n" "$S/$n"; done; echo "ON: Roblox-скиллы активны, открой НОВЫЙ чат" ;;
+  on)  for n in $(cat "$L"); do [ -d "$D/$n" ] && mv "$D/$n" "$S/$n"; done; echo "ON: Roblox-скиллы активны (подхватываются в текущем чате)" ;;
   off) for n in $(cat "$L"); do [ -d "$S/$n" ] && mv "$S/$n" "$D/$n"; done; echo "OFF: убраны в $D" ;;
   *)   echo "в skills: $(for n in $(cat "$L"); do [ -d "$S/$n" ] && echo $n; done | wc -l | tr -d ' ') / $N" ;;
 esac

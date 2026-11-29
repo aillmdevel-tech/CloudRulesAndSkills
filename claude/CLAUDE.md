@@ -43,7 +43,7 @@
 ## Экономия контекста: MCP и скиллы
 
 - PlayCanvas-скиллы (16 шт.) по умолчанию ВЫКЛЮЧЕНЫ и лежат в `~/.claude/spares/playcanvas`. Включать только если Alex прямо попросил PlayCanvas: `~/.local/bin/playcanvas-skills on` (нужен новый чат), после работы `playcanvas-skills off`. Сам не включай и не предлагай.
-- Roblox-скиллы roblox-brain (34 шт.) лежат в `~/.claude/spares/roblox`, выключены. В Roblox-работе читай нужный `SKILL.md` оттуда напрямую по указателю в `roblox-game-builder`. Целиком включает Alex: `roblox-skills on` (новый чат), после работы `roblox-skills off`.
+- Roblox-скиллы roblox-brain (34 шт., `roblox-*`) включает хук `roblox_skills_hook.py`: сообщение про Roblox или Roblox-проект → `roblox-skills on`, подхватываются в текущем чате; новый чат вне Roblox → off. Ведёт `roblox-game-builder`, затем `roblox-collaboration-mode` и доменные `roblox-*` по этапу. Вручную: `roblox-skills on|off|status`.
 - MCP по умолчанию не используй. Вопросы, обсуждение, код, файлы, git, сборка, тесты решай Bash/Read/Edit без MCP. Не вызывай `session_connectors_status`, `ToolSearch` и MCP-инструменты «на всякий случай».
 - Включай MCP только когда задача реально требует его, и только нужный:
   - Blender (`mcp__blender__*`): только живая работа со сценой/ассетами Blender.

@@ -23,7 +23,7 @@ This skill is the Roblox layer over the factory pipeline, not a replacement: `ga
 
 Open the reference of the stage you are in; quote the rule with its timecode when you rely on it.
 
-**Engine reference: roblox-brain** (34 skills from official Roblox docs, MIT, `~/.claude/spares/roblox/<skill>/`, off by default). Before writing Luau, building in Studio or answering a Roblox API question, Read the matching `SKILL.md` straight from that folder (its `references/full.md` when the quick reference is not enough); no toggle needed. Alex enables all of them for a long build stage with `roblox-skills on` + a new chat. This playbook leads on market, funnel, live ops and money; brain's design skills are a second opinion, their numbers marked as theirs.
+**Engine reference: roblox-brain** (34 `roblox-*` skills from official Roblox docs, MIT). The hook `roblox_skills_hook.py` switches them on as soon as a chat is about Roblox; invoke the matching skill before writing Luau, building in Studio or answering a Roblox API question. If they are off (`roblox-skills status`), run `roblox-skills on`: they load in the current chat. This playbook leads on market, funnel, live ops and money; brain's design skills are a second opinion, their numbers marked as theirs.
 - Code base: `roblox-luau-core`, `-luau-types`, `-luau-patterns`, `-architecture`, `-networking`, `-security`, `-data`, `-server-data`, `-performance`.
 - Play and look: `roblox-gui`, `-gui-components`, `-lighting`, `-animation-vfx`, `-camera`, `-input`, `-audio`, `-physics`, `-npc-ai`, `-building`, `-localization`, `-text-chat`.
 - Studio and shipping: `roblox-studio-mcp` (read before any Studio MCP call), `-collaboration-mode`, `-debugging`, `-testing`, `-tooling`, `-cloud`, `-publish-checklist`.
