@@ -35,8 +35,11 @@ done
 
 # helper tools, PlayCanvas list (skills themselves come from npx), MCP inventory (no env/headers), Blender addon
 mkdir -p "$REPO/tools/bin" "$REPO/claude/spares" "$REPO/mcp/blender"
-for t in playcanvas-skills claude-profiles; do [ -f "$HOME/.local/bin/$t" ] && cp "$HOME/.local/bin/$t" "$REPO/tools/bin/$t"; done
+for t in playcanvas-skills roblox-skills claude-profiles; do [ -f "$HOME/.local/bin/$t" ] && cp "$HOME/.local/bin/$t" "$REPO/tools/bin/$t"; done
 [ -f "$C/spares/playcanvas.list" ] && cp "$C/spares/playcanvas.list" "$REPO/claude/spares/playcanvas.list"
+# roblox-brain (MIT, not from npx): keep the parked copy itself in the repo
+[ -f "$C/spares/roblox.list" ] && cp "$C/spares/roblox.list" "$REPO/claude/spares/roblox.list"
+[ -d "$C/spares/roblox" ] && rsync -a --delete "$C/spares/roblox/" "$REPO/claude/spares/roblox/"
 python3 - "$HOME/.claude.json" "$REPO/mcp/servers.json" <<'PY'
 import json, os, sys
 src, dst = sys.argv[1], sys.argv[2]

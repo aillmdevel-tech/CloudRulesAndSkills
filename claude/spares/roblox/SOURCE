@@ -1,0 +1,5 @@
+source: https://github.com/TabooHarmony/roblox-brain
+commit: 35a0503 (2026-11-27)
+license: MIT
+installed: 2026-11-30
+update: re-clone, rsync skills/*/*/ here, regenerate ../roblox.list

@@ -67,6 +67,9 @@ if [ ! -x "$HOME/.local/bin/resource-run" ]; then   # source Mac has a resource 
 fi
 [ -f "$REPO/claude/spares/playcanvas.list" ] && cp "$REPO/claude/spares/playcanvas.list" "$C/spares/playcanvas.list" \
   && bash "$HOME/.local/bin/playcanvas-skills" off || true
+# roblox-brain skills parked in spares (off by default)
+[ -d "$REPO/claude/spares/roblox" ] && rsync -a "$REPO/claude/spares/roblox/" "$C/spares/roblox/" \
+  && cp "$REPO/claude/spares/roblox.list" "$C/spares/roblox.list" && bash "$HOME/.local/bin/roblox-skills" off || true
 case ":$PATH:" in *":$HOME/.local/bin:"*) ;; *) echo "WARN: add ~/.local/bin to PATH (e.g. echo 'export PATH=\$HOME/.local/bin:\$PATH' >> ~/.zshrc)";; esac
 
 # 4. own skills (overwrite) + path rewrite inside them
@@ -111,5 +114,5 @@ fi
 echo; echo "== result"
 echo "CLAUDE.md -> GameFactory=$GF, games=$GAMES"
 echo "skills: $(ls "$C/skills" | wc -l | tr -d ' ') in $C/skills"
-for t in node gh ffmpeg ffprobe yt-dlp blender uvx resource-run playcanvas-skills; do printf "  %-8s %s\n" "$t" "$(command -v $t || echo 'missing — see BOOTSTRAP.md')"; done
+for t in node gh ffmpeg ffprobe yt-dlp blender uvx resource-run playcanvas-skills roblox-skills; do printf "  %-8s %s\n" "$t" "$(command -v $t || echo 'missing — see BOOTSTRAP.md')"; done
 echo "Open a NEW Claude Code chat to load rules, skills and hooks."

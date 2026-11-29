@@ -10,7 +10,8 @@ The human version of this pipeline is `GameFactory/WORKFLOW.md`; keep both ident
 ## Always
 - **One chat per project.** Never start sessions or new chats; never offer session cards. Subagents only for bulky routine (video → frames, code search, smoke) with a ≤10-line report; the lead checks the result. New chat only when Alex writes «упакуй контекст» (`chat-handoff` save mode) or starts another project.
 - **Model and effort are Alex's choice.** Don't switch or request them; if a task seems to need a different level, say so in one line.
-- **Package loop** after every batch of game edits: code → `tsc --noEmit` + build → smoke (`game-autotest`) → reference | game screenshots (`game-visual-comparison`) → fix top diffs → git commit → update `docs/PROJECT_STATE.md` + memory-bank.
+- **Package loop** after every batch of game edits: code → `tsc --noEmit` + build → the check level that fits (point check · smoke · moderator: `game-autotest` «Уровни») → reference | game screenshots (`game-visual-comparison`) → fix top diffs → git commit → update `docs/PROJECT_STATE.md` + memory-bank → `docs/STATUS.md` (below).
+- **Status board:** `docs/STATUS.md` (template `templates/docs/STATUS.md`) holds stage, done, next, waiting for Alex, links, platforms. Rewrite it at the end of every package and whenever a question to Alex opens or closes, then `python3 <GameFactory>/tools/status_board.py` rebuilds `WebAIGames/STATUS.html`. «доска» / «статус» → rebuild, send the top «Ждёт Alex» lines and the file path.
 - **Add nothing of your own.** Scope = ТЗ + Alex's answers. Any extra idea is a question, never an implementation.
 - **Design filter:** every decision is checked against `<GameFactory>/DESIGN/CONSTITUTION.md` (5-step formula, first minute, 3-horizon goals, 20 bans). A violation in the ТЗ or in your plan is raised as a question, never silently fixed.
 - **Bug shield:** before a package of edits read the headings + «Правило» lines of `<GameFactory>/LESSONS/<topic>.md` for the touched area; after a non-trivial fix append a lesson there (format in `LESSONS/README.md`).
@@ -40,9 +41,10 @@ Use the `grilling` round format, with these rules overriding it:
 - **Gate: no code until every [пробел] is closed.**
 
 ## 4. Style and budget
-- `game-art-first` §0: board of 3–6 Steam games fitting this ТЗ (StyleLibrary first) → Alex approves one.
+- `game-art-first` §0: board of 3–6 Steam games fitting this ТЗ (StyleLibrary first) → Alex approves one → 3 quick variants and the **style freeze** (`game-art-first` §2).
+- **Check 0, distinctness** (web/mobile and Roblox): `DESIGN/DISTINCT.md` → `docs/DISTINCT.md`. Blender starts after PASS; repeat at A, before promo and before submission.
 - `docs/ART_SPEC.md`: palette, light, post, brightness/saturation corridor, the one signature trick.
-- `docs/GAME_DESIGN.md` «Бюджет»: build size, FPS on a weak laptop, draw calls. Checked in every package loop.
+- `docs/GAME_DESIGN.md` «Бюджет»: build size, first load, draw calls, triangles, FPS on a weak laptop and on Alex's phone. Default phone budget until Alex or the platform sets another: ≤ 150 draw calls, ≤ 300k triangles, ≥ 30 FPS stable, first playable load ≤ 10 MB. Draw calls, triangles and build size are read in every package that adds content; over budget = fix before new content.
 - Stack: [references/stack-selection.md](references/stack-selection.md); Three.js = `GameFactory/THREEJS_STACK.md`.
 
 ## 5. Ready-made (after style approval, before the plan)
@@ -52,12 +54,12 @@ One pass via `game-art-first` §3: CC0 assets in the approved style (Poly Haven,
 Briefly: how you see the game, what is reused from `REFERENCES.md` and `MECHANICS/` vs built in Blender, exact MVP contents (step 7), stages to the end. Write `docs/plans/YYYY-MM-DD-master.md` (stages, checkboxes, acceptance criteria, verification commands, where each reference/asset lives) + one line in `docs/plans/CURRENT.md`. Start on «приступай».
 
 ## 7. MVP scene = the first 2–3 minutes of the game from the ТЗ
-Small but fully finished. The first minute is a small version of the whole game: fantasy in 3 s, first action ≤ 10 s, world changes ≤ 30 s, next goal visible ≤ 60 s (`CONSTITUTION.md` §3). Funnel events from the start: copy `templates/funnel/funnel.ts` → `src/funnel.ts`, `funnel.mark(...)` at each step (`DESIGN/FUNNEL.md`). Game feel, mechanics, elements, VFX and character come from the Roblox original; the look from the approved Steam game.
+Small but fully finished. The first minute is a small version of the whole game: fantasy in 3 s, first action ≤ 10 s, world changes ≤ 30 s, next goal visible ≤ 60 s (`CONSTITUTION.md` §3). Funnel events from the start: copy `templates/funnel/funnel.ts` → `src/funnel.ts`, `funnel.mark(...)` at each step (`DESIGN/FUNNEL.md`). Game feel, mechanics, elements, VFX and character behaviour come from the Roblox original; the look from the approved Steam game.
 - **Contents:** one starting zone built in Blender in the approved style (ground, borders, 5–10 decor kinds, sky, fog, light); character or vehicle with controls, camera and animations as in the original; 3–5 interactive object kinds with physics and collisions; one complete short loop from the ТЗ (action → result → reward); VFX, post-processing, action sounds and royalty-free music; minimal HUD.
-- **Not included:** other locations, progression, shop, saves, platform SDK, mobile controls (unless the ТЗ needs them now).
+- **Not included:** other locations, progression, shop, saves, platform SDK, full mobile layout. Minimal touch controls are included, the phone measurement needs them.
 - **Three checkpoints for Alex**, work autonomously between them:
   - **A. Style frame** — a corner of the zone in Blender + engine screenshot beside the Steam reference (`game-art-first`).
-  - **B. Game feel + first minute** — controls, camera and core mechanic on that zone, compared with the original video; all feel parameters in one config file. Then `npm run first-minute` + the cold-read subagent on its sheet (`DESIGN/FIRST_MINUTE.md`, via `game-autotest`) and `npm run mechanics`; failures → `docs/TASKS.md` before showing B.
+  - **B. Game feel + first minute** — controls, camera and core mechanic on that zone, compared with the original video; all feel parameters in one config file. Then `npm run first-minute` + the cold-read subagent on its sheet (`DESIGN/FIRST_MINUTE.md`, via `game-autotest`) and `npm run mechanics`; failures → `docs/TASKS.md` before showing B. Give Alex the LAN link for a phone run; with no phone result B stays «FPS на телефоне не проверен».
   - **C. Finished scene** — objects, loop, VFX, sound, HUD, budget met; game link + comparison sheets + «как в оригинале / отличается и почему».
 - Real provided models/scenes; primitives only as labelled placeholders (`// PLACEHOLDER` + listed in PROJECT_STATE).
 - Debug surface from the start: `window.__game` (state, teleport, set camera, pause, seed RNG) behind `import.meta.env.DEV`.

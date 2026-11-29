@@ -23,6 +23,12 @@ This skill is the Roblox layer over the factory pipeline, not a replacement: `ga
 
 Open the reference of the stage you are in; quote the rule with its timecode when you rely on it.
 
+**Engine reference: roblox-brain** (34 skills from official Roblox docs, MIT, `~/.claude/spares/roblox/<skill>/`, off by default). Before writing Luau, building in Studio or answering a Roblox API question, Read the matching `SKILL.md` straight from that folder (its `references/full.md` when the quick reference is not enough); no toggle needed. Alex enables all of them for a long build stage with `roblox-skills on` + a new chat. This playbook leads on market, funnel, live ops and money; brain's design skills are a second opinion, their numbers marked as theirs.
+- Code base: `roblox-luau-core`, `-luau-types`, `-luau-patterns`, `-architecture`, `-networking`, `-security`, `-data`, `-server-data`, `-performance`.
+- Play and look: `roblox-gui`, `-gui-components`, `-lighting`, `-animation-vfx`, `-camera`, `-input`, `-audio`, `-physics`, `-npc-ai`, `-building`, `-localization`, `-text-chat`.
+- Studio and shipping: `roblox-studio-mcp` (read before any Studio MCP call), `-collaboration-mode`, `-debugging`, `-testing`, `-tooling`, `-cloud`, `-publish-checklist`.
+- Design: `roblox-player-psychology` (first minute, reward schedules, price ladder, RNG/pity, dark-pattern audit), `-game-design`, `-growth-design`, `-analytics`, `-monetization`, `-liveops`.
+
 ## Mode «сверка» (audit Alex's idea, plan, project or references)
 Triggered by «сверь», «проверь по Roblox-правилам», or at the end of each workflow stage of a Roblox game. Read the project's `docs/IDEA.md`, `GAME_SKELETON.md`, plan and refs, then go through the gates of every stage reached so far and write `docs/ROBLOX_CHECK.md`:
 - per gate: ✅ / ⚠️ / ❌ + one line of evidence from the project files + the rule's source;
