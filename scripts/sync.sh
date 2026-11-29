@@ -24,6 +24,8 @@ printf 'REPO=%s\nGAMEFACTORY=%s\nGAMES=%s\n' "$REPO" "$GF_SRC" "$GAMES_SRC" > "$
 
 third_party() { [ -f "$LOCK" ] && python3 -c "import json;print('\n'.join(k for k in json.load(open('$LOCK'))['skills']))" || true; }
 TP="$(third_party)"
+[ -f "$C/spares/roblox.list" ] && TP="$TP
+$(cat "$C/spares/roblox.list")"   # roblox-brain: synced as spares below, whether on or off
 rm -rf "$REPO/claude/skills"/*
 for d in "$C"/skills/*/; do
   n="$(basename "$d")"
@@ -39,7 +41,13 @@ for t in playcanvas-skills roblox-skills claude-profiles; do [ -f "$HOME/.local/
 [ -f "$C/spares/playcanvas.list" ] && cp "$C/spares/playcanvas.list" "$REPO/claude/spares/playcanvas.list"
 # roblox-brain (MIT, not from npx): keep the parked copy itself in the repo
 [ -f "$C/spares/roblox.list" ] && cp "$C/spares/roblox.list" "$REPO/claude/spares/roblox.list"
-[ -d "$C/spares/roblox" ] && rsync -a --delete "$C/spares/roblox/" "$REPO/claude/spares/roblox/"
+if [ -f "$C/spares/roblox.list" ]; then
+  rm -rf "$REPO/claude/spares/roblox"; mkdir -p "$REPO/claude/spares/roblox"
+  cp "$C/spares/roblox"/LICENSE "$C/spares/roblox"/SOURCE "$REPO/claude/spares/roblox/" 2>/dev/null || true
+  while read -r n; do [ -z "$n" ] && continue
+    for src in "$C/spares/roblox/$n" "$C/skills/$n"; do [ -d "$src" ] && rsync -a "$src/" "$REPO/claude/spares/roblox/$n/" && break; done
+  done < "$C/spares/roblox.list"
+fi
 python3 - "$HOME/.claude.json" "$REPO/mcp/servers.json" <<'PY'
 import json, os, sys
 src, dst = sys.argv[1], sys.argv[2]
