@@ -1,6 +1,6 @@
 ---
 name: game-idea-scout
-description: Use when Alex wants ideas for the next game or trend research — "найди идеи для игры", "roblox search", "full search", "что сейчас залетает", "разведка идей", "какие игры растут в Steam/Roblox/CrazyGames/Google Play", "что делать под веб / под Roblox", "проверь конкуренцию", "проверь идею", "прогони идею через фильтр", "что смешать". Finds the best ideas to build fast for the web and Roblox: reads the daily auto-collected stats (Roblox charts, Steam wishlists, fresh Steam releases by current players, YouTube), finds growing fantasies and saturated clusters, builds combinations (fresh fantasy + proven loop + trend seasoning), checks competition on Roblox, Steam, CrazyGames and Playgama with a script, scores each with the constitution's 15 questions, and writes a ranked report with links, why it will be popular, the main goal, competitors and the rejected list. Also checks a single idea Alex brings.
+description: Use when Alex wants ideas for the next game or trend research — "найди идеи для игры", "roblox search", "full search", "что сейчас залетает", "разведка идей", "какие игры растут в Steam/Roblox/CrazyGames/Google Play", "что делать под веб / под Roblox", "проверь конкуренцию", "проверь идею", "прогони идею через фильтр", "что смешать", "найди идею для Roblox через Roblox", "roblox ideas", "база идей", "обнови базу идей". Finds the best ideas to build fast for the web and Roblox: reads the daily auto-collected stats (Roblox charts, Steam wishlists, fresh Steam releases by current players, YouTube), finds growing fantasies and saturated clusters, builds combinations (fresh fantasy + proven loop + trend seasoning), checks competition on Roblox, Steam, CrazyGames and Playgama with a script, scores each with the constitution's 15 questions, and writes a ranked report with links, why it will be popular, the main goal, competitors and the rejected list. Keeps a living base of Roblox ideas (refreshed every 3 days) and warns when small online means a narrow niche or a weak idea. Also checks a single idea Alex brings.
 ---
 
 # Game idea scout
@@ -11,10 +11,15 @@ Paths: `<GameFactory>` from `~/.claude/CLAUDE.md`; `S=<GameFactory>/DesignLibrar
 
 ## Collected automatically every day
 launchd `com.gamefactory.scout`, 10:00, `scripts/daily.sh` (log `$S/snapshots/daily.log`):
-- snapshots `$S/snapshots/{steam,steam-new,roblox,youtube}/YYYY-MM-DD.json` (`steam` = upcoming by wishlists, `steam-new` = released ≤ 90 days from top sellers + popular new, with current players);
-- digest `$S/daily/YYYY-MM-DD.md` (no AI): young Roblox games with growth over 7 days, Roblox saturation clusters, Steam fun risers, fun released games by current players, fun games in the wishlist top.
+- snapshots `$S/snapshots/{steam,steam-new,roblox,youtube}/*.json` (`steam` = upcoming by wishlists, `steam-new` = released ≤ 90 days from top sellers + newest popular, with current players; one file per run, `YYYY-MM-DDTHHMM.json`);
+- digest `$S/daily/YYYY-MM-DD.md` (no AI): young Roblox games with growth over 7 days, niches, saturation clusters, Steam fun risers, fun released games by current players, fun games in the wishlist top;
+- every 3 days `roblox_ideas.py refresh`: the base `$S/roblox-ideas/` (view `IDEAS.md`).
+
+Growth is only what the scripts print as «к рынку» (same hour, market swing removed). «нет данных» / «нет сопоставимого снимка» → write «рост: нет данных».
 
 Not installed on this Mac (`launchctl print gui/$(id -u)/com.gamefactory.scout` fails) → install: see `BOOTSTRAP.md` of CloudRulesAndSkills (line with `com.gamefactory.scout.plist`). Today's snapshot missing → take it first: `scout_steam.py snapshot $S/snapshots/steam --pages 4`, `scout_steam.py released $S/snapshots/steam-new`, `scout_roblox.py snapshot $S/snapshots/roblox`.
+
+**Mode «roblox ideas»** (find a Roblox idea through Roblox; show or update the base) → follow [references/roblox-ideas.md](references/roblox-ideas.md) instead of steps 0–1.
 
 ## Step 0. Ask Alex (once, only what is unknown, one short message)
 1. Target: web (which portals: CrazyGames, Playgama, Яндекс, Poki), Roblox, or both?
@@ -66,7 +71,7 @@ For each combination write:
   - Steam: ≥ 1000 reviews in the last 2 years; older hits are only proof of evergreen demand.
   - CrazyGames: ≥ 50k votes.
   - Playgama: name matches.
-- **Read the names:** search returns unrelated popular games; drop them yourself.
+- **Read the names:** Roblox verdicts count only matching names; open the strong ones under «другие названия», add direct analogs with `--also`, remove off-topic matches with `--skip` (placeIds) and rerun.
 
 How to read it:
 | Target | Competition = | Demand proof = |
@@ -74,15 +79,29 @@ How to read it:
 | Roblox | Roblox verdict + young strong games | Steam wishlists / reviews, web votes, YouTube |
 | Web | CrazyGames + Playgama verdict | Roblox players, Steam, YouTube |
 
-- **Best:** demand proven elsewhere + target «пусто».
+**Small online gate (Roblox).** The script ends with «Диагноз Roblox» and the gap score; warn Alex with it before any praise of the idea: in the chat and as the first line of the idea.
+| Diagnosis | Meaning | Gap | Action |
+|---|---|---|---|
+| прямых нет | nobody tried under these words | +4 only with demand next door (same loop ≥ 10k online under another theme, or Steam ≥ 3k), else 0 | search 3 more titles first |
+| лидер | 1–2 strong games: demand proven | +2 | twist visible on the thumbnail |
+| слабое исполнение | bad or unseen games | 0 | too early to judge the idea: prototype |
+| не доказано | liked, online nowhere | 0 | prototype only, say «не доказано» |
+| цепляет, не держит | many visits, online fell | 0 | name the reason to stay, or reject |
+| узкая ниша | several good games, all small | −4 | reject; return only with the big loop from next door |
+| забито | ≥ 3 strong | −4 | new verb or fantasy, or reject |
+
+«(накрутка?)» = online without matching visits or votes: not demand. One big game with many weak followers still means «лидер»: ask what the followers lack.
+
+- **Best:** demand proven next door + «прямых нет» or one beatable «лидер».
 - **OK:** target «лидер», if our twist is clear in one phrase.
 - **«забито»:** only with a new verb or fantasy, otherwise reject.
 
 ## Step 4. Filter and rank
 - **15 questions** (0/1/2 with one line of evidence). Any of 1–3 = 0 → out (or fix the fantasy/action and re-score). Check the 20 bans: 1, 2, 3, 8, 14 and 18 kill most ideas.
-- **Final score** = questions 4–15 (0–24) + demand (0–6: +2 per independent source where the fantasy grows) + gap on the target (пусто +4, лидер +2, забито −4) + speed (MVP ≤ 5 d +3, ≤ 10 d +1).
+- **Final score** = questions 4–15 (0–24) + demand (0–6: +2 per independent source where the fantasy grows) + gap (Roblox: the diagnosis table; web: пусто +4, лидер +2, забито −4) + speed (MVP ≤ 5 d +3, ≤ 10 d +1).
 - **Web fit:** one input, ≤ 5 s load, single-player, rewarded-ad points.
 - **Roblox fit:** friends value, visible status/envy, impatience to sell.
+- **Online chain (Roblox), one line of evidence per link:** click (title + thumbnail) → first 10 s → full loop in 5 min → reason to stay → friends → reason to return → weekly updates. A missing link goes to «Риски» with its fix. High online is never promised: the claim is «шанс выше, потому что…», checked by a 2–3 day prototype → MVP → funnel (`roblox-game-builder`, stages 3 and 7). Two or three fixes that move no metric → drop.
 - **Same engine:** if two winners share a system (e.g. «object = decor + income + rarity»), say so: build it once in `MECHANICS/`.
 
 ## Report `$S/YYYY-MM-DD-<mode>.md`
@@ -98,10 +117,11 @@ How to read it:
 
 ## Mode «одна идея» / «проверь конкуренцию»
 1. Fill `docs/IDEA.md` (template) honestly; any of 1–3 = 0 → «стоп» + two ways to fix.
-2. `scout_compete.py` on 2–3 keywords → competitors with links and the verdict for the target.
+2. `scout_compete.py` on 3+ keywords → competitors with links, the verdict for the target and, for Roblox, the diagnosis.
 3. Name 1–2 combinations that lift the weakest questions or escape a saturated space.
 
 ## Rules
 - Inspiration, not cloning: take the fantasy and loop type, never names, characters, art, levels or music.
-- Numbers only as seen, with date and source. Roblox online swings by hour: compare snapshots of the same hour (the daily job).
-- Writes only snapshots, digests and reports; posts and sends nothing.
+- Numbers only as seen, with date and source.
+- A final score exists only with all 15 questions filled one by one.
+- Writes only snapshots, digests, reports and the idea base; posts and sends nothing.

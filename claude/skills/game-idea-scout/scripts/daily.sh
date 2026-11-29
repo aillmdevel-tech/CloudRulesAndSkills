@@ -14,8 +14,11 @@ RR="$HOME/.local/bin/resource-run"; [ -x "$RR" ] || RR=""
   # Daily digest (no AI): growth over 7 days, saturation clusters, Steam fun risers. Read by game-idea-scout.
   D="$GF/DesignLibrary/scout/daily"; mkdir -p "$D"; F="$D/$(date +%F).md"
   for i in $(seq 1 40); do
-    $RR bash -c "{ echo '# Scout digest $(date +%F)'; echo; echo '## Roblox: молодые игры, рост за 7 дней'; echo '\`\`\`'; $PY '$K/scout_roblox.py' report '$S/roblox' --max-age 60 --top 30 --days 7; echo '\`\`\`'; echo '## Roblox: кластеры насыщения'; echo '\`\`\`'; $PY '$K/scout_roblox.py' clusters '$S/roblox'; echo '\`\`\`'; echo '## Steam: рост ранга (весёлые)'; echo '\`\`\`'; $PY '$K/scout_steam.py' risers '$S/steam' --fun --top 20; echo '\`\`\`'; echo '## Steam: вышедшие ≤ 90 д, онлайн сейчас (весёлые)'; echo '\`\`\`'; $PY '$K/scout_steam.py' hot '$S/steam-new' --top 25; echo '\`\`\`'; echo '## Steam: весёлые в топе вишлистов'; echo '\`\`\`'; $PY '$K/scout_steam.py' fun '$S/steam' --top 25; echo '\`\`\`'; } > '$F'"
+    $RR bash -c "{ echo '# Scout digest $(date +%F)'; echo; echo '## Roblox: молодые игры, рост за 7 дней'; echo '\`\`\`'; $PY '$K/scout_roblox.py' report '$S/roblox' --max-age 60 --top 30 --days 7; echo '\`\`\`'; echo '## Roblox: ниши'; echo '\`\`\`'; $PY '$K/scout_roblox.py' niches '$S/roblox' --top 25; echo '\`\`\`'; echo '## Roblox: кластеры насыщения'; echo '\`\`\`'; $PY '$K/scout_roblox.py' clusters '$S/roblox'; echo '\`\`\`'; echo '## Steam: рост ранга (весёлые)'; echo '\`\`\`'; $PY '$K/scout_steam.py' risers '$S/steam' --fun --top 20; echo '\`\`\`'; echo '## Steam: вышедшие ≤ 90 д, онлайн сейчас (весёлые)'; echo '\`\`\`'; $PY '$K/scout_steam.py' hot '$S/steam-new' --top 25; echo '\`\`\`'; echo '## Steam: весёлые в топе вишлистов'; echo '\`\`\`'; $PY '$K/scout_steam.py' fun '$S/steam' --top 25; echo '\`\`\`'; } > '$F'"
     rc=$?; [ $rc -ne 75 ] && break; sleep 60
   done
   echo "digest rc=$rc → $F"
+  # Roblox idea base (no AI): every 3 days numbers, diagnosis, inbox, signals, cleaning.
+  for i in $(seq 1 40); do $RR $PY "$K/roblox_ideas.py" refresh --if-older 3; rc=$?; [ $rc -ne 75 ] && break; sleep 60; done
+  echo "ideas rc=$rc"
 } >> "$S/daily.log" 2>&1

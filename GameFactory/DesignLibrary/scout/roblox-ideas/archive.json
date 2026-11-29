@@ -1,0 +1,437 @@
+[
+ {
+  "status": "new",
+  "added": "2026-11-30",
+  "id": "giant-egg",
+  "title": "Расколи гигантское яйцо всем сервером",
+  "pitch": "Весь сервер разбивает одно огромное яйцо, из него вылупляется существо, следующее яйцо больше.",
+  "derived": "Пересчёт идеи из отчёта 30.11: фантазия Steam CRACK + цикл «большой объект всем сервером» (Clean The Ballpit) + яйца.",
+  "refs": [
+   {
+    "name": "CRACK",
+    "url": "https://store.steampowered.com/app/4312190/",
+    "take": "фантазия огромного яйца",
+    "skip": "лаборатория, сюжет"
+   },
+   {
+    "name": "Clean The Ballpit!",
+    "url": "https://www.roblox.com/games/126221718321318",
+    "take": "общий прогресс сервера",
+    "skip": "шарики"
+   },
+   {
+    "name": "Crack the Egg",
+    "url": "https://www.roblox.com/games/137477934962022",
+    "take": "урок: 5,9M визитов, лайк 89 %, осталось 109 онлайн",
+    "skip": "визуал"
+   }
+  ],
+  "sources": [
+   {
+    "what": "CRACK (Steam), 35 дней",
+    "url": "https://store.steampowered.com/app/4312190/",
+    "number": "3 366 онлайн",
+    "date": "2026-11-30"
+   },
+   {
+    "what": "Clean The Ballpit!, 30 дней",
+    "url": "https://www.roblox.com/games/126221718321318",
+    "number": "38 092 онлайн, −20 % к рынку за 28→29.11",
+    "date": "2026-11-30"
+   }
+  ],
+  "keywords": [
+   "crack egg",
+   "giant egg",
+   "crack the giant egg"
+  ],
+  "demand": 3,
+  "demand_why": "CRACK небольшой и не растёт (−1 % к рынку), Ballpit большой, но падает. Прямые игры с яйцом были на виду и не удержали.",
+  "mvp_days": 7,
+  "first_minute": "0–3 с гигантское яйцо; 3–10 с удар, трещина; 10–30 с осколок, продажа; 30–60 с новый молоток; 60–120 с до раскрытия 2 минуты.",
+  "goals": {
+   "now": "первая трещина",
+   "session": "увидеть, кто внутри",
+   "week": "собрать всех существ"
+  },
+  "retention": "Питомец из яйца остаётся; после раскрытия нужен новый повод — слабое место.",
+  "twist": "Общее раскрытие всем сервером.",
+  "risks": "Фантазия «бить яйцо» уже пробовалась; общий движок с NoAsteroid соблазняет переоценить.",
+  "verdict": "Не брать отдельно; вернуться, если NoAsteroid удержит игроков и движок будет готов.",
+  "questions": {
+   "1": [
+    2,
+    "огромное яйцо"
+   ],
+   "2": [
+    2,
+    "бить"
+   ],
+   "3": [
+    2,
+    "трещина растёт"
+   ],
+   "4": [
+    2,
+    "силуэт внутри"
+   ],
+   "5": [
+    1,
+    "какой инструмент"
+   ],
+   "6": [
+    2,
+    "трещина → раскрытие"
+   ],
+   "7": [
+    1,
+    "питомец"
+   ],
+   "8": [
+    1,
+    "питомец = трофей и доход"
+   ],
+   "9": [
+    1,
+    "следующее яйцо больше"
+   ],
+   "10": [
+    1,
+    "золотая жила"
+   ],
+   "11": [
+    1,
+    "общий удар"
+   ],
+   "12": [
+    0,
+    "терять нечего"
+   ],
+   "13": [
+    1,
+    "доход питомца — на бумаге"
+   ],
+   "14": [
+    1,
+    "новое яйцо"
+   ],
+   "15": [
+    2,
+    "один объект ≈ 7 дней"
+   ]
+  },
+  "reviewed": "2026-11-30",
+  "diag": {
+   "code": "узкая ниша",
+   "gap": -4,
+   "text": "⚠️ возможно узкая ниша: хорошие игры с лайком ≥ 80 % и ≥ 1M визитов остались маленькими: Crack the Egg 🥚 116 онлайн, 89%, 5.9M визитов, 71 д; [🥚] Crack The Egg 2 онлайн, 89%, 3.5M визитов, 74 д",
+   "date": "2026-11-30"
+  },
+  "competitors": [
+   {
+    "name": "Crack the Egg 🥚",
+    "playing": 116,
+    "like": 89,
+    "visits": 5908881,
+    "age_d": 71,
+    "url": "https://www.roblox.com/games/137477934962022"
+   },
+   {
+    "name": "[F2P] GIANT EGG EVOLUTION X850B",
+    "playing": 71,
+    "like": 93,
+    "visits": 75332,
+    "age_d": 10,
+    "url": "https://www.roblox.com/games/131316052589420"
+   },
+   {
+    "name": "Crack the Egg [OFFICIAL]",
+    "playing": 7,
+    "like": 68,
+    "visits": 85108,
+    "age_d": 54,
+    "url": "https://www.roblox.com/games/71024064209970"
+   },
+   {
+    "name": "[🥚] Crack The Egg",
+    "playing": 2,
+    "like": 89,
+    "visits": 3528382,
+    "age_d": 74,
+    "url": "https://www.roblox.com/games/112019044591480"
+   },
+   {
+    "name": "[🥚] Crack An Egg",
+    "playing": 2,
+    "like": 82,
+    "visits": 215948,
+    "age_d": 53,
+    "url": "https://www.roblox.com/games/77743886696955"
+   },
+   {
+    "name": "[PETS] 🥚 Crack an Egg",
+    "playing": 0,
+    "like": 93,
+    "visits": 167013,
+    "age_d": 71,
+    "url": "https://www.roblox.com/games/93065155115744"
+   },
+   {
+    "name": "Grow a Giant Egg",
+    "playing": 0,
+    "like": 66,
+    "visits": 24317,
+    "age_d": 60,
+    "url": "https://www.roblox.com/games/122018453890319"
+   },
+   {
+    "name": "Shrink Giant Eggs! 🥚",
+    "playing": 0,
+    "like": 82,
+    "visits": 17105,
+    "age_d": 64,
+    "url": "https://www.roblox.com/games/78676112378783"
+   }
+  ],
+  "base": {
+   "https://store.steampowered.com/app/4312190/": 3296,
+   "https://www.roblox.com/games/126221718321318": 36553
+  },
+  "history": [
+   {
+    "date": "2026-11-30T00:41",
+    "diag": "узкая ниша",
+    "sources": {
+     "https://store.steampowered.com/app/4312190/": 3296,
+     "https://www.roblox.com/games/126221718321318": 36553
+    },
+    "low": false
+   }
+  ],
+  "checked": "2026-11-30",
+  "score": {
+   "questions": 14,
+   "demand": 3,
+   "gap": -4,
+   "speed": 1,
+   "total": 14,
+   "stop": []
+  },
+  "archived": "2026-11-30",
+  "reason": "узкая ниша: Crack the Egg 89 %, 5,9M визитов → 116 онлайн"
+ },
+ {
+  "status": "new",
+  "added": "2026-11-30",
+  "id": "pc-shop",
+  "title": "Магазин и ремонт ПК вместе",
+  "pitch": "Чинишь и собираешь ПК клиентам, растишь магазин с друзьями.",
+  "derived": "Пересчёт идеи из отчёта 30.11: Steam PC Store Together + job-sim Roblox.",
+  "refs": [
+   {
+    "name": "PC Store Together",
+    "url": "https://store.steampowered.com/app/4990940/",
+    "take": "кооп-роли, клиенты",
+    "skip": "визуал"
+   },
+   {
+    "name": "Build a PC",
+    "url": "https://www.roblox.com/games/133040801603256",
+    "take": "сборка; урок: 5,8M визитов, 854 онлайн",
+    "skip": "визуал"
+   },
+   {
+    "name": "Fix PCs!",
+    "url": "https://www.roblox.com/games/100632832332148",
+    "take": "ремонт; урок: 86 %, 775 онлайн",
+    "skip": "визуал"
+   }
+  ],
+  "sources": [
+   {
+    "what": "PC Store Together (Steam), 6 дней",
+    "url": "https://store.steampowered.com/app/4990940/",
+    "number": "2 728 онлайн",
+    "date": "2026-11-30"
+   }
+  ],
+  "keywords": [
+   "build a pc",
+   "fix pc",
+   "pc tycoon",
+   "pc shop"
+  ],
+  "demand": 2,
+  "demand_why": "Один свежий источник Steam; на Roblox несколько хороших игр и ни одной большой.",
+  "mvp_days": 10,
+  "first_minute": "0–10 с дымящийся системник; 10–30 с сгоревшая деталь; 30–60 с RGB загорелся; 60–120 с витрина.",
+  "goals": {
+   "now": "первый ремонт",
+   "session": "топ-сборка",
+   "week": "магазин на 3 этажа"
+  },
+  "retention": "Редкие видеокарты, роли в магазине.",
+  "twist": "Смешные поломки.",
+  "risks": "Ниша, похоже, узкая.",
+  "verdict": "Не брать.",
+  "questions": {
+   "1": [
+    2,
+    "ПК дымится"
+   ],
+   "2": [
+    1,
+    "снять/вставить деталь — два шага"
+   ],
+   "3": [
+    2,
+    "экран загорелся"
+   ],
+   "4": [
+    2,
+    "топ-ПК на витрине"
+   ],
+   "5": [
+    1,
+    "какие детали"
+   ],
+   "6": [
+    2,
+    "клиенты"
+   ],
+   "7": [
+    2,
+    "магазин"
+   ],
+   "8": [
+    1,
+    "ПК = товар и витрина"
+   ],
+   "9": [
+    1,
+    "этажи"
+   ],
+   "10": [
+    1,
+    "странные поломки"
+   ],
+   "11": [
+    1,
+    "роли"
+   ],
+   "12": [
+    0,
+    "нет"
+   ],
+   "13": [
+    1,
+    "продавцы продают"
+   ],
+   "14": [
+    0,
+    "нет"
+   ],
+   "15": [
+    1,
+    "≈ 10 дней"
+   ]
+  },
+  "reviewed": "2026-11-30",
+  "diag": {
+   "code": "узкая ниша",
+   "gap": -4,
+   "text": "⚠️ возможно узкая ниша: хорошие игры с лайком ≥ 80 % и ≥ 1M визитов остались маленькими: [UPD 6] Build a PC 862 онлайн, 83%, 5.8M визитов, 124 д; [UPD] Fix PCs! 🔧 766 онлайн, 86%, 1.8M визитов, 39 д",
+   "date": "2026-11-30"
+  },
+  "competitors": [
+   {
+    "name": "[UPD 6] Build a PC",
+    "playing": 862,
+    "like": 83,
+    "visits": 5750479,
+    "age_d": 124,
+    "url": "https://www.roblox.com/games/133040801603256"
+   },
+   {
+    "name": "[UPD] Fix PCs! 🔧",
+    "playing": 766,
+    "like": 86,
+    "visits": 1762925,
+    "age_d": 39,
+    "url": "https://www.roblox.com/games/100632832332148"
+   },
+   {
+    "name": "Custom PC Tycoon! 🖥️",
+    "playing": 101,
+    "like": 87,
+    "visits": 108872377,
+    "age_d": 2104,
+    "url": "https://www.roblox.com/games/6442957604"
+   },
+   {
+    "name": "[🖥️]Build a PC Empire",
+    "playing": 51,
+    "like": 78,
+    "visits": 1176976,
+    "age_d": 56,
+    "url": "https://www.roblox.com/games/111955331745911"
+   },
+   {
+    "name": "[🎄] Gaming PC Building Simulator",
+    "playing": 39,
+    "like": 72,
+    "visits": 495816,
+    "age_d": 170,
+    "url": "https://www.roblox.com/games/97510040773501"
+   },
+   {
+    "name": "🖥️PC Tycoon (2 Player)",
+    "playing": 8,
+    "like": 96,
+    "visits": 110641831,
+    "age_d": 2331,
+    "url": "https://www.roblox.com/games/5345933661"
+   },
+   {
+    "name": "PC Building Simulator [%50 OFF!]",
+    "playing": 4,
+    "like": 69,
+    "visits": 752714,
+    "age_d": 891,
+    "url": "https://www.roblox.com/games/18164349717"
+   },
+   {
+    "name": "Fix My PC!",
+    "playing": 4,
+    "like": 78,
+    "visits": 65602,
+    "age_d": 43,
+    "url": "https://www.roblox.com/games/126960681295091"
+   }
+  ],
+  "base": {
+   "https://store.steampowered.com/app/4990940/": 2617
+  },
+  "history": [
+   {
+    "date": "2026-11-30T00:41",
+    "diag": "узкая ниша",
+    "sources": {
+     "https://store.steampowered.com/app/4990940/": 2617
+    },
+    "low": false
+   }
+  ],
+  "checked": "2026-11-30",
+  "score": {
+   "questions": 13,
+   "demand": 2,
+   "gap": -4,
+   "speed": 1,
+   "total": 12,
+   "stop": []
+  },
+  "archived": "2026-11-30",
+  "reason": "узкая ниша: хорошие игры про ПК остались < 1k онлайн"
+ }
+]
