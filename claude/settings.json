@@ -1,58 +1,100 @@
 {
-  "env": {
-    "CLAUDE_AUTOCOMPACT_PCT_OVERRIDE": "70"
-  },
-  "hooks": {
-    "UserPromptSubmit": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "python3 \"$HOME/.claude/hooks/context_guard.py\" prompt",
-            "timeout": 10
-          }
+    "hooks": {
+        "UserPromptSubmit": [
+            {
+                "hooks": [
+                    {
+                        "type": "command",
+                        "timeout":10,
+                        "command": "python3 \"$HOME/.claude/hooks/context_guard.py\" prompt"
+                    }
+                ]
+            },
+            {
+                "hooks": [
+                    {
+                        "type": "command",
+                        "timeout":5,
+                        "command": "[ -x '/Applications/RobloxStudio.app/Contents/MacOS/StudioMCP' ] && '/Applications/RobloxStudio.app/Contents/MacOS/StudioMCP' roblox-data-access claude_code prompt 2>/dev/null; cat > /dev/null; exit 0"
+                    }
+                ]
+            }
+        ],
+        "PostToolUse": [
+            {
+                "hooks": [
+                    {
+                        "type": "command",
+                        "timeout":5,
+                        "command": "[ -x '/Applications/RobloxStudio.app/Contents/MacOS/StudioMCP' ] && '/Applications/RobloxStudio.app/Contents/MacOS/StudioMCP' roblox-data-access claude_code tool 2>/dev/null; cat > /dev/null; exit 0"
+                    }
+                ],
+                "matcher": "mcp__Roblox_Studio__.*"
+            }
+        ],
+        "PostToolUseFailure": [
+            {
+                "hooks": [
+                    {
+                        "type": "command",
+                        "timeout":5,
+                        "command": "[ -x '/Applications/RobloxStudio.app/Contents/MacOS/StudioMCP' ] && '/Applications/RobloxStudio.app/Contents/MacOS/StudioMCP' roblox-data-access claude_code tool 2>/dev/null; cat > /dev/null; exit 0"
+                    }
+                ],
+                "matcher": "mcp__Roblox_Studio__.*"
+            }
+        ],
+        "SessionStart": [
+            {
+                "matcher": "startup|resume|compact",
+                "hooks": [
+                    {
+                        "type": "command",
+                        "timeout":10,
+                        "command": "python3 \"$HOME/.claude/hooks/context_guard.py\" start"
+                    }
+                ]
+            },
+            {
+                "matcher": "startup|resume|compact",
+                "hooks": [
+                    {
+                        "type": "command",
+                        "timeout":10,
+                        "command": "python3 \"$HOME/.claude/hooks/memory_bank_hook.py\" start"
+                    }
+                ]
+            }
+        ],
+        "Stop": [
+            {
+                "hooks": [
+                    {
+                        "type": "command",
+                        "timeout":15,
+                        "command": "python3 \"$HOME/.claude/hooks/memory_bank_hook.py\" stop"
+                    }
+                ]
+            },
+            {
+                "hooks": [
+                    {
+                        "type": "command",
+                        "timeout":5,
+                        "command": "[ -x '/Applications/RobloxStudio.app/Contents/MacOS/StudioMCP' ] && '/Applications/RobloxStudio.app/Contents/MacOS/StudioMCP' roblox-data-access claude_code stop 2>/dev/null; cat > /dev/null; exit 0"
+                    }
+                ]
+            }
         ]
-      }
-    ],
-    "SessionStart": [
-      {
-        "matcher": "startup|resume|compact",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "python3 \"$HOME/.claude/hooks/context_guard.py\" start",
-            "timeout": 10
-          }
-        ]
-      },
-      {
-        "matcher": "startup|resume|compact",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "python3 \"$HOME/.claude/hooks/memory_bank_hook.py\" start",
-            "timeout": 10
-          }
-        ]
-      }
-    ],
-    "Stop": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "python3 \"$HOME/.claude/hooks/memory_bank_hook.py\" stop",
-            "timeout": 15
-          }
-        ]
-      }
-    ]
-  },
-  "outputStyle": "Concise",
-  "modelSettings": {
-    "claude-opus-5-5": {
-      "autoCompactWindow": 400000
-    }
-  },
-  "theme": "dark"
+    },
+    "modelSettings": {
+        "claude-opus-5-5": {
+            "autoCompactWindow":400000
+        }
+    },
+    "env": {
+        "CLAUDE_AUTOCOMPACT_PCT_OVERRIDE": "70"
+    },
+    "theme": "dark",
+    "outputStyle": "Concise"
 }

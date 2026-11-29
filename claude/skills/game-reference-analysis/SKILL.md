@@ -34,11 +34,12 @@ Run with `python3 ~/.claude/skills/game-reference-analysis/scripts/video_frames.
 | `burst VIDEO OUTDIR --start S --end S [--fps 15]` | dense frames of a short moment (animation, jump, camera move) |
 | `sheet FRAMEDIR OUT.jpg [--cols 4 --thumb 480]` | contact sheet with timecode labels |
 
-Links: `yt-dlp -f "bv*[height<=1080]+ba/b[height<=1080]" -o "references/videos/%(title).80s.%(ext)s" URL`
+Links: `yt-dlp -f "bv*[height<=1080]+ba/b[height<=1080]" -o "<scratchpad>/%(title).80s.%(ext)s" URL`, then step 0 (`media_intake.py`) registers it in `references/`
 (only for links the user supplied; respect the site's terms).
 
 ## Procedure
 
+0. **Keep the source first.** Every file Alex gave (Downloads, Telegram, pasted images) → `python3 <GameFactory>/tools/media_intake.py <files…> <project>/references --note "<what it is>"`: a copy in `references/videos|screens/` (original untouched), a storyboard `references/storyboard/<name>/` (first2min.jpg every 3 s, sheet.jpg ≤ 48 frames, single `f_mmss.jpg`) and a line in `references/MEDIA.md`. Analyse the copy, never the Downloads path; come back to any moment later from the copy. Read `MEDIA.md` first when the project already has references.
 1. **Inventory** what was given: files, durations, resolutions, notes. `info` every video.
 2. **Overview pass**: `scenes` (or `sample --every 5` for long videos) → `sheet` → look at the sheets.
    Build the storyboard: timecode → what happens → screen/state.

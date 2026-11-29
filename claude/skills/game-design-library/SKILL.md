@@ -8,6 +8,7 @@ description: Use when Alex sends his own gameplay recordings (video with his voi
 Library: `<GameFactory>/DesignLibrary` (path from `~/.claude/CLAUDE.md`). Read its `README.md` first; the card format is `games/_TEMPLATE.md`; the recording guide for Alex is `RECORDING.md`. The constitution that the base feeds: `<GameFactory>/DESIGN/CONSTITUTION.md`.
 
 ## Mode 1: intake of recordings
+0. A recording Alex sent in chat (a path or attachment) goes into the inbox first: `python3 <GameFactory>/tools/media_intake.py <file> <GameFactory>/DesignLibrary/inbox/<game-slug> --note "<game, link>"` (copy + storyboard + `MEDIA.md`; the original stays where it was).
 1. Inventory `DesignLibrary/inbox/` (or the files/links Alex gave): per game a folder with video(s) and optional `notes.md`. Links: Roblox/Steam/CrazyGames page → web research for genre, online, dates (state the date of the number).
 2. Per video, with `~/.local/bin/resource-run`:
    `python3 ~/.claude/skills/game-design-library/scripts/intake.py prep <video> <scratchpad>/<slug>/`
