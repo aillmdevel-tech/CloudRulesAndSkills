@@ -9,6 +9,7 @@
 | [SKELETON.md](SKELETON.md) | 17 колонок пути игрока → `docs/GAME_SKELETON.md` | шаг «Разбор», до плана |
 | [FIRST_MINUTE.md](FIRST_MINUTE.md) | автопроверка первых 120 с + холодный взгляд | проверка B, каждая сборка MVP |
 | [FUNNEL.md](FUNNEL.md) | события воронки в коде, разбор после запуска | MVP и после запуска |
+| [DISTINCT.md](DISTINCT.md) | проверка 0: непохожесть на оригинал | до Blender, проверка A, промо, отправка |
 | [ROBLOX.md](ROBLOX.md) | перенос игры на Roblox | когда игра держит игроков |
 | `tools/skeleton_canvas.py` | скелет → доска Obsidian `.canvas` | по желанию |
 

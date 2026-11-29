@@ -72,6 +72,7 @@
 - Фильтр идеи: [IDEA_FILTER.md](IDEA_FILTER.md) → `docs/IDEA.md` проекта.
 - Скелет игры: [SKELETON.md](SKELETON.md) → `docs/GAME_SKELETON.md` (+ `.canvas` для Obsidian).
 - Первая минута: [FIRST_MINUTE.md](FIRST_MINUTE.md) → проверка B.
+- Непохожесть: [DISTINCT.md](DISTINCT.md) → проверка 0.
 - Воронка после запуска: [FUNNEL.md](FUNNEL.md).
 - База разборов игр: `GameFactory/DesignLibrary`.
 - Перенос на Roblox: [ROBLOX.md](ROBLOX.md).

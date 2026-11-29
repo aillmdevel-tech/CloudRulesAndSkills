@@ -54,7 +54,7 @@
 - Готовый план из другого места: «выполни план» (агент открывает `docs/plans/CURRENT.md`, идёт по шагам, отмечает готовые, завершает проверками).
 
 ## Документы проекта (`docs/`)
-`PROJECT_STATE.md` (читается первым), `IDEA.md`, `GAME_SKELETON.md` (+ `.canvas`), `FIRST_MINUTE.md`, `LAUNCH.md` (цифры после запуска), `DECISIONS.md`, `TASKS.md`, `GAME_DESIGN.md`, `ARCHITECTURE.md`, `ART_SPEC.md`, `REFERENCES.md`, `spec/`, `plans/`, `ASSET_MANIFEST.md` для импортов.
+`PROJECT_STATE.md` (читается первым), `IDEA.md`, `GAME_SKELETON.md` (+ `.canvas`), `FIRST_MINUTE.md`, `LAUNCH.md` (цифры после запуска), `DECISIONS.md`, `TASKS.md`, `GAME_DESIGN.md`, `ARCHITECTURE.md`, `ART_SPEC.md`, `REFERENCES.md`, `STATUS.md` (для доски), `DISTINCT.md`, `spec/`, `plans/`, `ASSET_MANIFEST.md` для импортов.
 
 ## Стек
 | ТЗ | Стек |

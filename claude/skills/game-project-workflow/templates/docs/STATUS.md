@@ -1,4 +1,4 @@
-# STATUS — {{NAME}}
+# STATUS — {{GAME_NAME}}
 
 - Этап:
 - Готово:

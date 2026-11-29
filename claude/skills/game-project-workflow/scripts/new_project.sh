@@ -32,7 +32,7 @@ mkdir -p "$DIR"/{src,public/assets/{models,textures,ui,audio},docs}
 fill() { sed -e "s/{{GAME_NAME}}/$NAME/g" -e "s/{{DATE}}/$DATE/g" "$1" > "$2"; }
 fill "$T/CLAUDE.project.md" "$DIR/CLAUDE.md"
 fill "$T/README.md" "$DIR/README.md"
-DOCS="PROJECT_STATE DECISIONS TASKS"
+DOCS="PROJECT_STATE STATUS DECISIONS TASKS"
 if [ "$MIN" -eq 0 ]; then
   mkdir -p "$DIR"/references/{videos,screenshots,notes,frames} "$DIR/tests" "$DIR"/docs/plans "$DIR"/docs/spec "$DIR"/assets/source
   DOCS="$DOCS IDEA GAME_SKELETON GAME_DESIGN ARCHITECTURE REFERENCE_ANALYSIS VIDEO_STORYBOARD GAMEPLAY_BREAKDOWN ART_REFERENCE ART_SPEC REFERENCES"
