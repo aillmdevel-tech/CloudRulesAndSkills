@@ -23,9 +23,27 @@ push)
   rsync -a --exclude .DS_Store "$GAMES/PromoLibrary/" "$M/PromoLibrary/"
   for d in refs media transcripts; do [ -d "$GF/RobloxLibrary/$d" ] && rsync -a --exclude .DS_Store "$GF/RobloxLibrary/$d/" "$M/RobloxLibrary/$d/"; done
   if find "$M" -path "$M/.git" -prune -o -type f -size +95M -print | grep .; then echo "ABORT: files above GitHub's 100 MB limit"; exit 1; fi
-  for p in "$M"/RobloxLibrary "$M"/PromoLibrary/* "$M"; do
-    git -C "$M" add -A -- "$p"
-    git -C "$M" diff --cached --quiet || { git -C "$M" commit -q -m "media: $(basename "$p")"; g push -q -u origin HEAD:main; echo "pushed $(basename "$p")"; }
+  # small packs: one big push dies with HTTP 408 on a slow uplink. --no-thin + window 0: media does not delta.
+  export GIT_LITERAL_PATHSPECS=1; g config http.postBuffer 104857600; g config pack.window 0; g config gc.auto 0; g config diff.renames false
+  git -C "$M" rev-parse -q --verify HEAD >/dev/null && g push -q --no-thin -u origin HEAD:main
+  while :; do
+    # next ~30 MB of new/changed/deleted files
+    git -C "$M" ls-files -z -o -m -d --exclude-standard | python3 -c '
+import os,sys
+root,size,seen=sys.argv[1],0,set()
+for f in sys.stdin.buffer.read().split(b"\0"):
+    if not f or f in seen: continue
+    p=os.path.join(os.fsencode(root),f); s=os.path.getsize(p) if os.path.exists(p) else 0
+    if seen and size+s>30e6: break
+    seen.add(f); size+=s
+sys.stdout.buffer.write(b"\0".join(sorted(seen)))' "$M" > "$M/.git/batch"
+    [ -s "$M/.git/batch" ] || break
+    git -C "$M" add -A --pathspec-from-file="$M/.git/batch" --pathspec-file-nul
+    git -C "$M" diff --cached --quiet && break
+    git -C "$M" commit -q -m "media batch"
+    n=0; until g push -q --no-thin -u origin HEAD:main; do n=$((n+1)); [ $n -ge 4 ] && { echo "ABORT: push failed, re-run to resume"; exit 1; }; sleep 10; done
+    echo "pushed batch, $(git -C "$M" ls-files | wc -l | tr -d ' ') files"
+    [ -z "${AFTER_BATCH:-}" ] || eval "$AFTER_BATCH"
   done ;;
 pull)
   g pull -q --ff-only origin main
