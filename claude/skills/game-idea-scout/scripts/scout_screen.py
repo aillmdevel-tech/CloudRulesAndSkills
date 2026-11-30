@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Films and series as a source of game premises (no keys).
   scout_screen.py netflix [--weeks 8] [--top 40]        # official Top 10: last weeks, global + KR/JP/TH/TW local charts (a local hit not yet global = early signal)
-  scout_screen.py alltime [--since 2021] [--top 60]     # biggest titles over the years: a premise that stayed in people's heads
-  scout_screen.py anime [--top 40]                      # AniList: trending now and most popular since 2021, with tags
+  scout_screen.py alltime [--since YYYY-MM-DD] [--top 60]     # biggest titles that first charted in the last 2 years
+  scout_screen.py anime [--top 40]                      # AniList: trending now and most popular of the last 2 years, with tags
   scout_screen.py premieres [--days 60]                 # TVmaze: new KR/JP/CN/TH/TW series with summary (first seasons)
   scout_screen.py about "Title|Title 2 (film)"          # Wikipedia summary + page views of 30 days against the 30 before (demand)
 Netflix weeks lag by ~1 week. A premise is taken, never the title, characters, logo, costumes or scenes."""
@@ -45,11 +45,10 @@ def netflix(weeks, top):
 def alltime(since, top):
     g = {}
     for r in tsv('all-weeks-global.tsv'):
-        if r['week'][:4] < since: continue
         x = g.setdefault((r['show_title'], r['category']), dict(h=0, w=0, first=r['week'])); x['h'] += num(r['weekly_hours_viewed']); x['w'] += 1; x['first'] = min(x['first'], r['week'])
     for cat in ('TV (Non-English)', 'Films (Non-English)', 'TV (English)', 'Films (English)'):
         print('##', cat)
-        for (t, c), x in sorted((k for k in g.items() if k[0][1] == cat), key=lambda k: -k[1]['h'])[:top // 2]: print(f"{t} | {x['h'] / 1e6:.0f}M часов | недель {x['w']} | с {x['first']}")
+        for (t, c), x in sorted((k for k in g.items() if k[0][1] == cat and k[1]['first'] >= since), key=lambda k: -k[1]['h'])[:top // 2]: print(f"{t} | {x['h'] / 1e6:.0f}M часов | недель {x['w']} | с {x['first']}")
 
 
 def anime(top):
@@ -57,7 +56,7 @@ def anime(top):
         s = '{Page(perPage:%d){media(sort:%s,type:ANIME,isAdult:false%s){title{english romaji} popularity averageScore genres tags{name rank} startDate{year month}}}}' % (min(top, 50), sort, extra)
         r = urllib.request.Request('https://graphql.anilist.co', json.dumps({'query': s}).encode(), {'Content-Type': 'application/json', **UA})
         return json.loads(urllib.request.urlopen(r, timeout=30).read())['data']['Page']['media']
-    for h, m in (('Сейчас в тренде', q('TRENDING_DESC')), ('Популярные с 2021', q('POPULARITY_DESC', ',startDate_greater:20210101'))):
+    for h, m in (('Сейчас в тренде', q('TRENDING_DESC')), ('Популярные за 2 года', q('POPULARITY_DESC', f',startDate_greater:{(TODAY - dt.timedelta(days=730)):%Y%m%d}'))):
         print('##', h)
         for x in m: print(f"{x['title']['english'] or x['title']['romaji']} | {x['startDate']['year']}-{x['startDate']['month']} | {x['popularity']:,} | {x['averageScore']} | {', '.join(x['genres'][:3])} | {', '.join(t['name'] for t in x['tags'] if t['rank'] >= 75)[:110]}")
 
@@ -95,5 +94,5 @@ def about(titles):
 if __name__ == '__main__':
     a = sys.argv; o = lambda n, v: a[a.index(n) + 1] if n in a else v
     if len(a) < 2: sys.exit(__doc__)
-    {'netflix': lambda: netflix(int(o('--weeks', 8)), int(o('--top', 40))), 'alltime': lambda: alltime(o('--since', '2021'), int(o('--top', 60))), 'anime': lambda: anime(int(o('--top', 40))),
+    {'netflix': lambda: netflix(int(o('--weeks', 8)), int(o('--top', 40))), 'alltime': lambda: alltime(o('--since', (TODAY - dt.timedelta(days=730)).isoformat()), int(o('--top', 60))), 'anime': lambda: anime(int(o('--top', 40))),
      'premieres': lambda: premieres(int(o('--days', 60))), 'about': lambda: about(a[2])}.get(a[1], lambda: sys.exit(__doc__))()

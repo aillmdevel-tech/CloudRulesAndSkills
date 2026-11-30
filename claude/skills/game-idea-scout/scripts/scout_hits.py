@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Steam games that already succeeded (any year), and whether Roblox has the same thing.
-  scout_hits.py collect [--min 3000] [--years 8] [--max 160]   # SteamSpy fun tags, full price ≤ $25 (cuts AAA) → reviews, date, description → $S/snapshots/steam-hits.json (cards kept, numbers refreshed)
-  scout_hits.py gaps [--top 60] [--new]                        # + Roblox search by name: hit on Steam, nothing strong on Roblox; --new = not shown before
+"""Steam games that already succeeded in the last 2 years (Steam release date, so an early-access game counts from its 1.0), and whether Roblox has the same thing.
+  scout_hits.py collect [--min 1000] [--years 2] [--max 400] [--pages 3]   # Steam search per fun tag (top sellers + default order): ≥ 1000 reviews, ≥ 80 %, price ≤ $25 (cuts AAA), date inside the window → $S/snapshots/steam-hits.json; games that left the window drop out
+  scout_hits.py gaps [--top 60] [--years 2] [--new]            # + Roblox search by name: hit on Steam, nothing strong on Roblox; --new = not shown before
 Roblox column = same name only: an analog under another name is found by scout_compete.py with 3+ phrases, never by this column."""
-import datetime as dt, json, os, re, sys, time, urllib.parse, uuid
+import datetime as dt, html, json, os, re, sys, time, urllib.parse, uuid
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 from scout_lib import get
 import scout_compete as sc
@@ -21,31 +21,48 @@ def wr(d):
     os.replace(P + '.tmp', P)
 
 
-def collect(mn, years, mx):
-    tag = lambda t: get('https://steamspy.com/api.php?request=tag&tag=' + urllib.parse.quote_plus(t))
-    pool, bad = {}, set()
-    for t in BAD:
-        try: bad |= set(tag(t))
-        except Exception as e: print('!', t, e, file=sys.stderr)
-        time.sleep(1.2)
+def search(tag, flt, page):
+    h = get('https://store.steampowered.com/search/results/?' + urllib.parse.urlencode(dict(start=page * 100, count=100, tags=tag, category1=998, cc='us', l='english', infinite=1, **({'filter': flt} if flt else {}))))['results_html']
+    for r in re.split(r'(?=<a[^>]*search_result_row)', h)[1:]:
+        f = lambda rx: (re.search(rx, r, re.S) or [0, ''])[1]
+        m = re.search(r'(\d+)% of the ([\d,]+) user reviews', r)
+        if not m or not re.search(r'data-ds-appid="\d+"', r): continue
+        pr = f(r'data-price-final="(\d+)"')
+        yield f(r'data-ds-appid="(\d+)"'), dict(name=html.unescape(f(r'<span class="title">(.*?)</span>')), date=re.sub(r'\s+', ' ', f(r'search_released[^>]*>(.*?)</div>')).strip(),
+            pct=int(m[1]), reviews=int(m[2].replace(',', '')), price=int(pr or 0), tagids=[int(t) for t in f(r'data-ds-tagids="\[([^\]]*)\]').split(',') if t])
+
+
+def collect(mn, years, mx, pages):
+    cut = TODAY - dt.timedelta(days=365 * years); names = {t['tagid']: t['name'] for t in get('https://store.steampowered.com/tagdata/populartags/english')}
+    ids = {v: k for k, v in names.items()}; pool = {}
     for t in TAGS:
-        try:
-            for a, g in tag(t).items():
-                if a in bad or g['positive'] < mn or int(g.get('initialprice') or 0) > 2500 or g['positive'] < .82 * (g['positive'] + g['negative']): continue
-                pool.setdefault(a, dict(appid=a, name=g['name'], pos=g['positive'], neg=g['negative'], two_weeks=g['average_2weeks'], price=int(g.get('initialprice') or 0), tags=[]))['tags'].append(t)
-        except Exception as e: print('!', t, e, file=sys.stderr)
-        time.sleep(1.2)
-    old = rd(); n = 0
-    for a, g in sorted(pool.items(), key=lambda x: -x[1]['pos']):
-        if a in old: old[a].update(g); continue
-        if n >= mx: continue
+        for flt in ('topsellers', ''):
+            for p in range(pages):
+                try: rows = list(search(ids[t], flt, p))
+                except Exception as e: print('!', t, flt, p, e, file=sys.stderr); break
+                for a, g in rows:
+                    if rel(g) < cut or rel(g) > TODAY or g['reviews'] < mn or g['pct'] < 80 or g['price'] > 2500: continue
+                    tg = [names.get(i, '') for i in g.pop('tagids')]
+                    if set(tg) & set(BAD): continue
+                    pool[a] = {**g, 'appid': a, 'tags': tg[:6], 'pos': g['reviews'] * g['pct'] // 100, 'neg': g['reviews'] - g['reviews'] * g['pct'] // 100, 'type': 'game'}
+                if not rows: break
+                time.sleep(1.2)
+    old = {a: g for a, g in rd().items() if rel(g) >= cut}; n = 0
+    for a, g in pool.items(): old[a] = {**old.get(a, {}), **g}
+    for a, g in sorted(old.items(), key=lambda x: -x[1]['pos']):
+        if g.get('desc') or n >= mx: continue
         n += 1; time.sleep(1.6)
-        try: r = (get(f'https://store.steampowered.com/api/appdetails?appids={a}&cc=us&l=en') or {}).get(a, {})
-        except Exception as e: print('!', a, e, file=sys.stderr); continue
-        x = r.get('data') or {}; y = re.search(r'(20\d\d)', (x.get('release_date') or {}).get('date', ''))
-        old[a] = {**g, 'year': int(y[1]) if y else 0, 'date': (x.get('release_date') or {}).get('date', ''), 'desc': x.get('short_description', ''), 'type': x.get('type')}
+        try: g['desc'] = (((get(f'https://store.steampowered.com/api/appdetails?appids={a}&cc=us&l=en&filters=basic') or {}).get(a, {}).get('data')) or {}).get('short_description', '')
+        except Exception as e: print('!', a, e, file=sys.stderr)
         if n % 20 == 0: wr(old)
-    wr(old); print(f'пул {len(pool)}, новых карточек {n}, всего {len(old)} → {P}')
+    wr(old); print(f'вышли с {cut}: всего {len(old)}, найдено сейчас {len(pool)}, описаний взято {n} → {P}')
+
+
+def rel(g):
+    for f in ('%b %d, %Y', '%d %b, %Y', '%b %Y', '%Y'):
+        try: return dt.datetime.strptime(g.get('date', ''), f).date()
+        except ValueError: pass
+    return dt.date(g.get('year') or 1, 1, 1)
 
 
 def norm(s): return re.sub(r'[^a-z0-9 ]', '', s.lower()).strip()
@@ -61,7 +78,7 @@ def rbx(name):
 
 
 def gaps(top, new, years):
-    d = rd(); L = [g for g in d.values() if g.get('type') == 'game' and 'price' in g and g.get('year', 0) >= TODAY.year - years and not (new and g.get('shown'))]
+    d = rd(); L = [g for g in d.values() if g.get('type') == 'game' and rel(g) >= TODAY - dt.timedelta(days=365 * years) and rel(g) <= TODAY and not (new and g.get('shown'))]
     L.sort(key=lambda g: -g['pos']); done = 0
     for g in L:
         if done >= top: break
@@ -79,6 +96,6 @@ def gaps(top, new, years):
 if __name__ == '__main__':
     a = sys.argv; o = lambda n, v: int(a[a.index(n) + 1]) if n in a else v
     if len(a) < 2: sys.exit(__doc__)
-    if a[1] == 'collect': collect(o('--min', 3000), o('--years', 8), o('--max', 160))
-    elif a[1] == 'gaps': gaps(o('--top', 60), '--new' in a, o('--years', 8))
+    if a[1] == 'collect': collect(o('--min', 1000), o('--years', 2), o('--max', 400), o('--pages', 3))
+    elif a[1] == 'gaps': gaps(o('--top', 60), '--new' in a, o('--years', 2))
     else: sys.exit(__doc__)

@@ -1326,6 +1326,441 @@
  {
   "status": "new",
   "added": "2026-11-30",
+  "id": "chameleon-fix",
+  "title": "Хамелеон: слейся со стеной (Camo Hide)",
+  "pitch": "Прячешься на виду: взял цвет со стены пипеткой, нажал позу, стал частью комнаты. Искатель ищет глазами. Тебя не нашли в двух метрах от него — вся игра смеётся.",
+  "derived": "Факты: (1) MECCHA CHAMELEON, 9.06.2026, 51,7k отзывов, 91 %, $5,99. (2) Клон Paint and Hide! на Roblox вышел через 3 месяца, держал около 14k в начале ноября, сейчас 3,9k при лайке 73 % (гаснет, 21 % пика). (3) DON'T GET FOUND! без рисования: 2,3k, 83 %, тоже гаснет. Шаг «почини лидера»: фантазия доказана, слабое исполнение и нет цели после раунда.",
+  "refs": [
+   {
+    "name": "MECCHA CHAMELEON (Steam)",
+    "url": "https://store.steampowered.com/app/4704690/",
+    "take": "покраска тела под место, поза, искатель смотрит глазами",
+    "skip": "персонаж, карты, арт, название"
+   },
+   {
+    "name": "Paint and Hide!",
+    "url": "https://www.roblox.com/games/79439717806206",
+    "take": "доказанный спрос; урок: 73 % и спад с ~14k до 3,9k — узнать жалобы в игре",
+    "skip": "карты и название"
+   },
+   {
+    "name": "Color Hide and Seek",
+    "url": "https://www.roblox.com/games/12781347095",
+    "take": "урок: 268M визитов и 47 онлайн: цвет без позы и без цели",
+    "skip": "всё остальное"
+   }
+  ],
+  "sources": [
+   {
+    "what": "MECCHA CHAMELEON, Steam, 91 %, 9.06.2026",
+    "url": "https://store.steampowered.com/app/4704690/",
+    "number": "51 683 отзыва",
+    "date": "2026-11-30"
+   },
+   {
+    "what": "Paint and Hide!, лайк 73 %",
+    "url": "https://www.roblox.com/games/79439717806206",
+    "number": "3 891 онлайн",
+    "date": "2026-11-30"
+   },
+   {
+    "what": "DON'T GET FOUND!, 31 день, 83 %",
+    "url": "https://www.roblox.com/games/82076375282808",
+    "number": "2 319 онлайн",
+    "date": "2026-11-30"
+   }
+  ],
+  "keywords": [
+   "paint and hide",
+   "paint yourself to hide",
+   "camouflage hide",
+   "color hide and seek"
+  ],
+  "also": [
+   "79439717806206",
+   "82076375282808"
+  ],
+  "skip": [],
+  "questions": {
+   "1": [
+    2,
+    "игрок в обоях на стене, искатель рядом"
+   ],
+   "2": [
+    2,
+    "ткнул в стену — тело стало её цветом"
+   ],
+   "3": [
+    2,
+    "на глазах исчезаешь"
+   ],
+   "4": [
+    2,
+    "редкие узоры и позы на витрине"
+   ],
+   "5": [
+    2,
+    "простая стена или опасный центр с множителем"
+   ],
+   "6": [
+    1,
+    "раунд → монеты → узоры, новая карта"
+   ],
+   "7": [
+    2,
+    "свой облик и коллекция узоров"
+   ],
+   "8": [
+    1,
+    "место прячет и даёт множитель"
+   ],
+   "9": [
+    1,
+    "новые комнаты за дверью"
+   ],
+   "10": [
+    2,
+    "свет гаснет, мебель переставили"
+   ],
+   "11": [
+    2,
+    "кадр «где он был» в конце раунда"
+   ],
+   "12": [
+    2,
+    "найденный становится искателем"
+   ],
+   "13": [
+    0,
+    "ничего"
+   ],
+   "14": [
+    1,
+    "карта дня"
+   ],
+   "15": [
+    2,
+    "одна комната, пипетка, 6 поз ≈ 6 дней"
+   ]
+  },
+  "demand": 5,
+  "demand_why": "Steam 2026 (+2), Roblox пик ~14k у клона (+2), соседние прятки живы (+1). Онлайн клонов падает.",
+  "mvp_days": 6,
+  "first_minute": "0–3 с белая фигура в комнате. 3–10 с ткнул в обои — ты в обоях. 10–30 с поза на картине. 30–60 с искатель проходит мимо. 60–120 с повтор «вот где он был», монеты, узор.",
+  "goals": {
+   "now": "не попасться",
+   "session": "открыть пять узоров",
+   "week": "все узоры и комнаты, титул «Невидимка»"
+  },
+  "twist": "Пипетка и узоры вместо свободного рисования, движущиеся комнаты, финальный повтор.",
+  "retention": "Карта дня, коллекция узоров, соревнование за самое дерзкое место.",
+  "risks": "Волна на спаде: два клона гаснут. Свободное рисование закрыто для Kids/Select, поэтому только пипетка. Сначала поиграть в Paint and Hide и выписать, почему 73 %.",
+  "verdict": "Интересный «почини лидера», но поздний вход. Брать, если жалобы на лидера чинятся за неделю.",
+  "reviewed": "2026-11-30",
+  "diag": {
+   "code": "цепляет, не держит",
+   "gap": 0,
+   "text": "⚠️ визиты были, онлайн упал; без причины остаться повторим спад:  [UPD] Paint To Hide! 9 онлайн, 73%, 85.0M визитов, 195 д; 🍎 Fly Hide & Seek 940 онлайн, 91%, 76.9M визитов, 385 д; [UPD🖌️] Paint to Hide and Se 357 онлайн, 83%, 46.1M визитов, 169 д",
+   "date": "2026-11-30"
+  },
+  "competitors": [
+   {
+    "name": "Paint and Hide! 🎨",
+    "playing": 3876,
+    "like": 73,
+    "visits": 34795878,
+    "age_d": 80,
+    "url": "https://www.roblox.com/games/79439717806206"
+   },
+   {
+    "name": "DON'T GET FOUND! [HIDE & SEEK]",
+    "playing": 2319,
+    "like": 83,
+    "visits": 6902794,
+    "age_d": 31,
+    "url": "https://www.roblox.com/games/82076375282808"
+   },
+   {
+    "name": "Hide and Seek Extreme",
+    "playing": 1384,
+    "like": 91,
+    "visits": 3437458042,
+    "age_d": 4334,
+    "url": "https://www.roblox.com/games/205224386"
+   },
+   {
+    "name": "[🐾 MAGIC PET] Fairy Hide & Seek",
+    "playing": 987,
+    "like": 88,
+    "visits": 1971182,
+    "age_d": 45,
+    "url": "https://www.roblox.com/games/80986766169278"
+   },
+   {
+    "name": "🍎 Fly Hide & Seek",
+    "playing": 940,
+    "like": 91,
+    "visits": 76936115,
+    "age_d": 385,
+    "url": "https://www.roblox.com/games/95094324354820"
+   },
+   {
+    "name": "Mega Hide and Seek!",
+    "playing": 898,
+    "like": 84,
+    "visits": 554989896,
+    "age_d": 2263,
+    "url": "https://www.roblox.com/games/5708035517"
+   },
+   {
+    "name": "[UPD🖌️] Paint to Hide and Seek!",
+    "playing": 357,
+    "like": 83,
+    "visits": 46116087,
+    "age_d": 169,
+    "url": "https://www.roblox.com/games/138205182571367"
+   },
+   {
+    "name": "[Creative] Build Hide and Seek",
+    "playing": 122,
+    "like": 68,
+    "visits": 1843315,
+    "age_d": 117,
+    "url": "https://www.roblox.com/games/85701951276426"
+   }
+  ],
+  "base": {
+   "https://store.steampowered.com/app/4704690/": 857,
+   "https://www.roblox.com/games/79439717806206": 3891,
+   "https://www.roblox.com/games/82076375282808": 2319
+  },
+  "history": [
+   {
+    "date": "2026-11-30T12:15",
+    "diag": "цепляет, не держит",
+    "sources": {
+     "https://store.steampowered.com/app/4704690/": 857,
+     "https://www.roblox.com/games/79439717806206": 3891,
+     "https://www.roblox.com/games/82076375282808": 2319
+    },
+    "low": false
+   }
+  ],
+  "checked": "2026-11-30",
+  "score": {
+   "questions": 18,
+   "demand": 5,
+   "gap": 0,
+   "speed": 1,
+   "total": 24,
+   "stop": []
+  }
+ },
+ {
+  "status": "new",
+  "added": "2026-11-30",
+  "id": "worst-class",
+  "title": "Худший класс: учитель против учеников (1 Teacher vs All)",
+  "pitch": "Один игрок — учитель, остальные — ученики среди 20 кукол. Ешь, кидай бумажки, меняйся шпаргалкой, пока учитель не смотрит. Попался — угол.",
+  "derived": "Факты: (1) Worst Class Ever, Steam, 9.11.2026: 4 890 отзывов за 3 недели, 96 %. (2) Prank the Teacher на Roblox уже делает то же: 34 дня, 89 %, 1,2k. (3) Cheat During The Test и Fake Sick сейчас 5,5k и 6,6k (снимок 30.11): «не попадись взрослому» — мета. Шаг: свежий импорт, но с видимым местом и наградой.",
+  "refs": [
+   {
+    "name": "Worst Class Ever (Steam)",
+    "url": "https://store.steampowered.com/app/5175310/",
+    "take": "учитель-игрок, ученики прячутся среди кукол",
+    "skip": "название, персонажи, класс"
+   },
+   {
+    "name": "Prank the Teacher",
+    "url": "https://www.roblox.com/games/95382819982122",
+    "take": "набор пакостей, тихий уголок",
+    "skip": "карта и название"
+   },
+   {
+    "name": "Teachers VS Cheaters",
+    "url": "https://www.roblox.com/games/117137321010390",
+    "take": "урок: 246 онлайн, 63 %: одно занятие и слабое исполнение",
+    "skip": "всё остальное"
+   }
+  ],
+  "sources": [
+   {
+    "what": "Worst Class Ever, Steam, 96 %, 9.11.2026",
+    "url": "https://store.steampowered.com/app/5175310/",
+    "number": "4 890 отзывов",
+    "date": "2026-11-30"
+   },
+   {
+    "what": "Prank the Teacher, 34 дня, 89 %",
+    "url": "https://www.roblox.com/games/95382819982122",
+    "number": "1 236 онлайн",
+    "date": "2026-11-30"
+   }
+  ],
+  "keywords": [
+   "prank the teacher",
+   "teacher vs students",
+   "worst class",
+   "teacher vs cheaters"
+  ],
+  "also": [
+   "95382819982122",
+   "105124493334322",
+   "116365602177114"
+  ],
+  "skip": [],
+  "questions": {
+   "1": [
+    2,
+    "учитель повернулся спиной, летит самолётик"
+   ],
+   "2": [
+    2,
+    "одна кнопка: пакость"
+   ],
+   "3": [
+    2,
+    "учитель в слизи"
+   ],
+   "4": [
+    1,
+    "витрина пакостей"
+   ],
+   "5": [
+    2,
+    "большая пакость или сидеть тихо"
+   ],
+   "6": [
+    1,
+    "раунд → пакости"
+   ],
+   "7": [
+    1,
+    "парта и коллекция"
+   ],
+   "8": [
+    1,
+    "парта прячет и даёт очки"
+   ],
+   "9": [
+    1,
+    "новые кабинеты"
+   ],
+   "10": [
+    2,
+    "пришёл директор"
+   ],
+   "11": [
+    2,
+    "друг-учитель"
+   ],
+   "12": [
+    2,
+    "из угла помогаешь сбежать"
+   ],
+   "13": [
+    0,
+    "ничего"
+   ],
+   "14": [
+    1,
+    "урок дня"
+   ],
+   "15": [
+    2,
+    "один класс ≈ 6 дней"
+   ]
+  },
+  "demand": 5,
+  "demand_why": "Steam 4,9k отзывов за 3 недели (+2), мета «не попадись» на Roblox (+2), прямой клон 1,2k (+1).",
+  "mvp_days": 6,
+  "first_minute": "0–3 с ты за партой. 3–10 с учитель отвернулся, бросил бумажку. 10–30 с весь класс смеётся, очки. 30–60 с учитель подозревает куклу. 60–120 с роль меняется.",
+  "goals": {
+   "now": "не попасться",
+   "session": "три пакости за урок",
+   "week": "все пакости и кабинеты"
+  },
+  "twist": "Учитель видит только по повадкам: куклы тоже шалят. Роли меняются каждый урок.",
+  "retention": "Урок дня, новый кабинет, коллекция пакостей.",
+  "risks": "«Не попадись» переполнено (Cheat During The Test 5,5k, Fake Sick 6,6k), Prank the Teacher уже есть. Нужна фора по качеству.",
+  "verdict": "Окно открыто до середины декабря, но цикл забит: прототип, не топ.",
+  "reviewed": "2026-11-30",
+  "diag": {
+   "code": "лидер",
+   "gap": 2,
+   "text": "спрос доказан, нужен заметный твист: Fake Sick! 6875 онлайн, 89%, 19.5M визитов, 31 д; [📝] Cheat During The Test 5899 онлайн, 84%, 3.6M визитов, 34 д",
+   "date": "2026-11-30"
+  },
+  "competitors": [
+   {
+    "name": "Fake Sick!",
+    "playing": 6875,
+    "like": 89,
+    "visits": 19524347,
+    "age_d": 31,
+    "url": "https://www.roblox.com/games/116365602177114"
+   },
+   {
+    "name": "[📝] Cheat During The Test",
+    "playing": 5899,
+    "like": 84,
+    "visits": 3624193,
+    "age_d": 34,
+    "url": "https://www.roblox.com/games/105124493334322"
+   },
+   {
+    "name": "Prank the Teacher",
+    "playing": 1258,
+    "like": 89,
+    "visits": 1995915,
+    "age_d": 34,
+    "url": "https://www.roblox.com/games/95382819982122"
+   },
+   {
+    "name": "Teachers VS Cheaters",
+    "playing": 230,
+    "like": 63,
+    "visits": 321105,
+    "age_d": 50,
+    "url": "https://www.roblox.com/games/117137321010390"
+   },
+   {
+    "name": "Prank The Teacher",
+    "playing": 0,
+    "like": 28,
+    "visits": 54159,
+    "age_d": 40,
+    "url": "https://www.roblox.com/games/126056134815465"
+   }
+  ],
+  "base": {
+   "https://store.steampowered.com/app/5175310/": 1929,
+   "https://www.roblox.com/games/95382819982122": 1287
+  },
+  "history": [
+   {
+    "date": "2026-11-30T12:15",
+    "diag": "лидер",
+    "sources": {
+     "https://store.steampowered.com/app/5175310/": 1929,
+     "https://www.roblox.com/games/95382819982122": 1287
+    },
+    "low": false
+   }
+  ],
+  "checked": "2026-11-30",
+  "score": {
+   "questions": 16,
+   "demand": 5,
+   "gap": 2,
+   "speed": 1,
+   "total": 24,
+   "stop": []
+  }
+ },
+ {
+  "status": "new",
+  "added": "2026-11-30",
   "id": "flood-grab",
   "title": "Спаси вещи от потопа (60 Seconds Before Flood)",
   "pitch": "Сирена: вода зальёт первый этаж через минуту. Хватаешь самое дорогое и тащишь вверх по дому. Что выше воды — твоё и стоит в новой квартире. Дом выше, вода быстрее, вещи дороже.",
@@ -1442,8 +1877,8 @@
     "один дом, 10 вещей, вода ≈ 7 дней"
    ]
   },
-  "demand": 3,
-  "demand_why": "Steam (+1, старая игра), Stay the Night рядом (+1), экран (+1). Прямого спроса на Roblox сейчас нет.",
+  "demand": 2,
+  "demand_why": "Stay the Night рядом (+1), экран (+1). 60 Seconds! 2019 года вне окна 2 года, баллов не даёт. Прямого спроса на Roblox сейчас нет.",
   "mvp_days": 7,
   "first_minute": "0–3 с сирена, вода в холле. 3–10 с схватил телевизор. 10–30 с лестница, этаж под водой. 30–60 с телевизор на крыше, деньги. 60–120 с второй заход за сейфом вдвоём.",
   "goals": {
@@ -1459,23 +1894,23 @@
   "diag": {
    "code": "не доказано",
    "gap": 0,
-   "text": "⚠️ людям нравится, но онлайна нет ни у кого: [FLOWSTATE] Flood Escape 2 🌊 303 онлайн, 82%, 600.9M визитов, 3518 д",
+   "text": "⚠️ людям нравится, но онлайна нет ни у кого: [FLOWSTATE] Flood Escape 2 🌊 294 онлайн, 82%, 600.9M визитов, 3518 д",
    "date": "2026-11-30"
   },
   "competitors": [
    {
     "name": "[FLOWSTATE] Flood Escape 2 🌊",
-    "playing": 303,
+    "playing": 294,
     "like": 82,
-    "visits": 600926858,
+    "visits": 600928039,
     "age_d": 3518,
     "url": "https://www.roblox.com/games/738339342"
    },
    {
     "name": "[HARVEST] Survive The Flood",
-    "playing": 0,
+    "playing": 1,
     "like": 50,
-    "visits": 13056,
+    "visits": 13058,
     "age_d": 28,
     "url": "https://www.roblox.com/games/88567460275662"
    }
@@ -1502,208 +1937,24 @@
      "https://store.steampowered.com/app/1012880/": 127
     },
     "low": false
+   },
+   {
+    "date": "2026-11-30T12:16",
+    "diag": "не доказано",
+    "sources": {
+     "https://www.roblox.com/games/93349291960708": 12953,
+     "https://store.steampowered.com/app/1012880/": 127
+    },
+    "low": false
    }
   ],
   "checked": "2026-11-30",
   "score": {
    "questions": 20,
-   "demand": 3,
-   "gap": 0,
-   "speed": 1,
-   "total": 24,
-   "stop": []
-  }
- },
- {
-  "status": "new",
-  "added": "2026-11-30",
-  "id": "monster-janitor",
-  "title": "Монстр-уборщик: спрячь свой беспорядок (Monster Janitor)",
-  "pitch": "Ты монстр, который работает уборщиком в ночном офисе. Раз в минуту превращаешься и всё крушишь. Успей убрать следы, пока не вернулась охрана.",
-  "derived": "Факты: The WereCleaner — 13,4k отзывов, 99 % за 2,5 года, одно действие «убирай», на Roblox по словам прямых нет. Но соседи предупреждают: Hide the body — 409M визитов и 194 онлайн, Clean & Kill: Zombies 732. Шаг: сам же мусоришь и убираешь, кооп, без крови (слизь и краска).",
-  "refs": [
-   {
-    "name": "The WereCleaner",
-    "url": "https://store.steampowered.com/app/2795000/",
-    "take": "сам насорил — сам убрал, сюрпризы на маршруте",
-    "skip": "героя, офис, тело и кровь"
-   },
-   {
-    "name": "Clean & Kill: Zombies",
-    "url": "https://www.roblox.com/games/131928253583986",
-    "take": "уборка плюс беспорядок, 94 %",
-    "skip": "зомби"
-   },
-   {
-    "name": "Hide the body",
-    "url": "https://www.roblox.com/games/81239378558719",
-    "take": "урок: 409M визитов и 194 онлайн: шутка на один раз",
-    "skip": "тему тела"
-   }
-  ],
-  "sources": [
-   {
-    "what": "The WereCleaner в Steam, 99 %",
-    "url": "https://store.steampowered.com/app/2795000/",
-    "number": "13 422 отзыва",
-    "date": "2026-11-30"
-   },
-   {
-    "what": "Clean & Kill: Zombies, 31 день",
-    "url": "https://www.roblox.com/games/131928253583986",
-    "number": "732 онлайн",
-    "date": "2026-11-30"
-   }
-  ],
-  "keywords": [
-   "werewolf janitor",
-   "monster janitor",
-   "hide the body",
-   "clean and kill"
-  ],
-  "also": [
-   "131928253583986"
-  ],
-  "skip": [],
-  "questions": {
-   "1": [
-    2,
-    "оборотень со шваброй"
-   ],
-   "2": [
-    2,
-    "веди шваброй"
-   ],
-   "3": [
-    2,
-    "пятно исчезает"
-   ],
-   "4": [
-    1,
-    "этажи с призами"
-   ],
-   "5": [
-    2,
-    "убрать или спрятать"
-   ],
-   "6": [
-    1,
-    "смена → инструмент"
-   ],
-   "7": [
-    1,
-    "комната монстра"
-   ],
-   "8": [
-    1,
-    "мусорка прячет и тебя, и мусор"
-   ],
-   "9": [
-    1,
-    "этажи выше"
-   ],
-   "10": [
-    2,
-    "превращение раз в минуту"
-   ],
-   "11": [
-    2,
-    "друг-монстр рушит убранное"
-   ],
-   "12": [
-    2,
-    "испорченное надо убрать"
-   ],
-   "13": [
-    0,
-    "ничего"
-   ],
-   "14": [
-    0,
-    "ничего"
-   ],
-   "15": [
-    2,
-    "один этаж ≈ 5 дней"
-   ]
-  },
-  "demand": 2,
-  "demand_why": "Steam +2, но игра 2024 года; на Roblox соседи не держат.",
-  "mvp_days": 5,
-  "first_minute": "0–3 с швабра и пятно. 3–10 с чисто. 10–30 с часы бьют, ты монстр, стол вдребезги. 30–60 с шаги охраны, прячешь. 60–120 с этаж сдан, выше больше.",
-  "goals": {
-   "now": "убрать до охраны",
-   "session": "третий этаж",
-   "week": "все формы монстра"
-  },
-  "twist": "Чистишь то, что сам сломал; друзья-монстры мешают.",
-  "retention": "Слабое: нет коллекции и мира между сессиями.",
-  "risks": "Шутка на один раз, как Hide the body.",
-  "verdict": "Не брать первым: держать как прототип.",
-  "reviewed": "2026-11-30",
-  "diag": {
-   "code": "не доказано",
-   "gap": 0,
-   "text": "⚠️ людям нравится, но онлайна нет ни у кого: Hide the body 187 онлайн, 85%, 409.0M визитов, 547 д; Hide Your Body Parts 10 онлайн, 90%, 15.8M визитов, 438 д; [UPD] Clean & Kill: Zombies  754 онлайн, 94%, 2.7M визитов, 31 д",
-   "date": "2026-11-30"
-  },
-  "competitors": [
-   {
-    "name": "[UPD] Clean & Kill: Zombies 🧟",
-    "playing": 754,
-    "like": 94,
-    "visits": 2684867,
-    "age_d": 31,
-    "url": "https://www.roblox.com/games/131928253583986"
-   },
-   {
-    "name": "Hide the body",
-    "playing": 187,
-    "like": 85,
-    "visits": 408964692,
-    "age_d": 547,
-    "url": "https://www.roblox.com/games/81239378558719"
-   },
-   {
-    "name": "Hide Your Body Parts",
-    "playing": 10,
-    "like": 90,
-    "visits": 15838931,
-    "age_d": 438,
-    "url": "https://www.roblox.com/games/130662936949299"
-   }
-  ],
-  "base": {
-   "https://store.steampowered.com/app/2795000/": 4,
-   "https://www.roblox.com/games/131928253583986": 765
-  },
-  "history": [
-   {
-    "date": "2026-11-30T11:18",
-    "diag": "не доказано",
-    "sources": {
-     "https://store.steampowered.com/app/2795000/": 4,
-     "https://www.roblox.com/games/131928253583986": 765
-    },
-    "low": false
-   },
-   {
-    "date": "2026-11-30T11:19",
-    "diag": "не доказано",
-    "sources": {
-     "https://store.steampowered.com/app/2795000/": 4,
-     "https://www.roblox.com/games/131928253583986": 754
-    },
-    "low": false
-   }
-  ],
-  "checked": "2026-11-30",
-  "score": {
-   "questions": 15,
    "demand": 2,
    "gap": 0,
-   "speed": 3,
-   "total": 20,
+   "speed": 1,
+   "total": 23,
    "stop": []
   }
  }
