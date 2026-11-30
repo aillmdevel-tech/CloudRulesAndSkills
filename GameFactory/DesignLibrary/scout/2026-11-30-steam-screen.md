@@ -17,7 +17,7 @@
 | How They Built the Pyramids (2026, 1,3k, 96 %) | Build the Pyramid! 388 (55M, 88 д), Build Together! 593 | цепляет, не держит |
 | Waterpark Simulator (2026, 10,3k, 95 %) | лучшая 59 онлайн | узкая ниша |
 | Retro Rewind — Video Store (2026, 9,1k, 95 %) | по словам пусто, соседи-магазины: Makeup Store 466 (139M) | узкая ниша |
-| Librarian: Tidy Up (2026, 18k, 93 %), Sort Them Ducks, Brick by Brick, Playrooms | Librarian: Tidy Up 12 (18M), Clean the Beauty Store 70; при этом Clean The Ballpit 40k (утро 30.11) | сортировка не держит, держит большой общий объект |
+| Librarian: Tidy Up (2026, 18k, 93 %), Sort Them Ducks, Brick by Brick, Playrooms | Librarian: Tidy Up 12 (18M), Clean the Beauty Store 70; при этом Clean The Ballpit 40k (ночь 30.11) | сортировка не держит, держит большой общий объект |
 | Bills Must Be Paid (2026, 7,2k, 95 %) | Smash a Piggy 7 | не доказано |
 | Kill It With Fire! 2 (2025, 1,4k, 93 %) | Burn All The Spiders 88, 58 % | не доказано |
 | Berry Bury Berry / Can 'Em All (2026, 6,8k / 3k) | Juice Factory 1 (6,2M) | не доказано |
