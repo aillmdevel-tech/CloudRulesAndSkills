@@ -20,6 +20,7 @@ Done when every list has numbers, and each inbox candidate you read is either ta
 - YouTube: `scout_youtube.py <scratchpad>/yt --queries "a|b|c" --per 6 --detail 8` on the titles and phrases from step 2 (scratchpad, so the daily snapshot stays whole).
 - Web search, one query each: Reddit (r/roblox, r/robloxgamedev), TikTok/Shorts trend, «fastest growing new Roblox games <month year>», a forum or wiki discussion of the 2 strongest templates (what players praise and complain about). Open the 2–3 best pages.
 - Steam: `scout_steam.py hot`, co-op / job-sim / incremental ≤ 45 days.
+- Released Steam hits, films, series, anime: [premise-sources.md](premise-sources.md), both halves.
 
 Done when each source has an entry «что дал» with a link, or «ничего / не отвечает». Reddit and TikTok refuse scripts: search results only, so write «по поиску».
 
@@ -32,18 +33,19 @@ Hits are **mutations**: a formula proven days ago, with one part changed. Eviden
    - «ТОЛЬКО С ДРУГИМ…» → other verb or object (copies of Throw Food with only a new target topped out at 5–8k, changed verb or object reached 14–55k).
    - «ПОЗДНО» → carry the modifier to another genre.
    Winners of past waves entered 4–19 days after the root reached ≥ 10k, so an idea whose MVP lands later is scored as late.
-4. **Mutate**, one of four moves, each with its proof:
+4. **Mutate**, one of five moves, each with its proof:
    - **noun shift**: modifier + a noun with a crowd outside Roblox (mobile ≥ 10M installs, Steam ≥ 1k reviews, YouTube) and no direct Roblox game;
    - **missing piece**: a dead or old game with visits + what it lacked (agency, goal, quality);
    - **fix the leader**: leader ≥ 5k with like < 75 % → same fantasy, the complaint fixed;
-   - **import**: a Steam or mobile hit ≤ 60 days old with a one-action core.
+   - **import**: a Steam or mobile hit with a one-action core that Roblox lacks or does badly: fresh (≤ 60 days) rides the wave, older needs a live audience now;
+   - **premise**: a film or series rule turned into a loop, best when two titles of the last 90 days share it ([premise-sources.md](premise-sources.md)).
 5. **Counter-check** every draft: the same move that failed (name, number), because the search hides dead games. Seen failing: same noun again, same verb with a new target, «Illegal X» without the shooting, height without skill.
 6. **Cover and audience**: one frame readable without text; the Kids/Select default bans free-form drawing and chat needs an age check, so those ideas reach fewer players.
 
 Done when every ★ root has a row (origin, window, move taken or refused with the reason) in the report.
 
 ## 5. Ideas
-At least 8 drafts, at least 2 from each of the moves of step 4 where the roots allow it, plus typed phrases without a good game. Mix by step 2 of SKILL.md when a draft needs a loop. One line per draft: formula + numbers.
+At least 10 drafts, at least 2 from each of the moves of step 4 where the roots allow it, plus typed phrases without a good game. Mix by step 2 of SKILL.md when a draft needs a loop. One line per draft: formula + numbers.
 Then `scout_compete.py "<3+ kw>" --roblox-only` for all drafts, gate «Small online» from SKILL.md. Drop «забито» and «узкая ниша» into the report's «Отсеяно».
 
 ## 6. Judge and store

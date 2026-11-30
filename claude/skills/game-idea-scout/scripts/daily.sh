@@ -21,4 +21,10 @@ RR="$HOME/.local/bin/resource-run"; [ -x "$RR" ] || RR=""
   # Roblox idea base (no AI): every 3 days numbers, diagnosis, inbox, signals, cleaning.
   for i in $(seq 1 40); do $RR $PY "$K/roblox_ideas.py" refresh --if-older 3; rc=$?; [ $rc -ne 75 ] && break; sleep 60; done
   echo "ideas rc=$rc"
+  # Released Steam hits (monthly) and screen premises (weekly), no AI.
+  if [ -z "$(find "$S/steam-hits.json" -mtime -30 2>/dev/null)" ]; then for i in $(seq 1 40); do $RR $PY "$K/scout_hits.py" collect --max 120; rc=$?; [ $rc -ne 75 ] && break; sleep 60; done; echo "hits rc=$rc"; fi
+  SC="$GF/DesignLibrary/scout/daily/screen.md"
+  if [ -z "$(find "$SC" -mtime -7 2>/dev/null)" ]; then
+    for i in $(seq 1 40); do $RR bash -c "{ echo '# Screen $(date +%F)'; $PY '$K/scout_screen.py' netflix --top 40; $PY '$K/scout_screen.py' anime --top 30; $PY '$K/scout_screen.py' premieres --days 14; } > '$SC.tmp' && mv '$SC.tmp' '$SC'"; rc=$?; [ $rc -ne 75 ] && break; sleep 60; done; echo "screen rc=$rc"
+  fi
 } >> "$S/daily.log" 2>&1
