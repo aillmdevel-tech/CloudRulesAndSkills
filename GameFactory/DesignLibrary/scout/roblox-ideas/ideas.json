@@ -1957,5 +1957,492 @@
    "total": 23,
    "stop": []
   }
+ },
+ {
+  "status": "top",
+  "added": "2026-11-30",
+  "id": "launch-friend-space",
+  "title": "Запусти друга в космос (Launch A Friend Into Space)",
+  "pitch": "Сажаешь друга (или смешной манекен) на катапульту, жмёшь в момент, он летит сквозь облака к Луне и дальше. Чем выше, тем реже инопланетянин, которого он приводит назад. Инопланетяне приносят деньги, за них катапульта и сила.",
+  "derived": "Факты: (1) Throw Food For Animals 24.10 ≥10k задала цикл «дальше = реже существо → доход → тренировка → дальше». (2) Её наследники с другой вещью живы: Throw a Friend for Monsters 20k, 97 %. (3) Throw An Egg Into Space 10,7k на 20-й день, 0,8M визитов: сменили направление, вместо вдаль стало вверх. Шаг: скрещиваю два живых изменения: бросаем друга + вверх. Прямой игры нет.",
+  "refs": [
+   {
+    "name": "Throw An Egg Into Space",
+    "url": "https://www.roblox.com/games/128516664027669",
+    "take": "полёт вверх, шкала точного броска, арены Луна/Солнце",
+    "skip": "яйцо, питомцы, карта"
+   },
+   {
+    "name": "Throw a Friend for Monsters",
+    "url": "https://www.roblox.com/games/135753683017288",
+    "take": "друг как снаряд, бонус удачи за живого друга",
+    "skip": "монстры, бросок вдаль, обложка"
+   },
+   {
+    "name": "Launch Into Space Simulator (81M визитов, 2 онлайн)",
+    "url": "https://www.roblox.com/games/15535115259",
+    "take": "урок: высота без коллекции и дохода не держит",
+    "skip": "всё остальное"
+   }
+  ],
+  "sources": [
+   {
+    "what": "Throw a Friend for Monsters, 27 дн., 97 %",
+    "url": "https://www.roblox.com/games/135753683017288",
+    "number": "20 037 онлайн",
+    "date": "2026-11-30"
+   },
+   {
+    "what": "Throw An Egg Into Space, 20 дн., 92 % (700 голосов)",
+    "url": "https://www.roblox.com/games/128516664027669",
+    "number": "10 667 онлайн",
+    "date": "2026-11-30"
+   }
+  ],
+  "keywords": [
+   "launch a friend into space",
+   "throw a friend into space",
+   "launch friend",
+   "yeet a friend"
+  ],
+  "also": [
+   "135753683017288",
+   "128516664027669"
+  ],
+  "skip": [],
+  "questions": {
+   "1": [
+    2,
+    "кричащий друг летит мимо Луны, сверху рот инопланетянина"
+   ],
+   "2": [
+    2,
+    "один тап в момент"
+   ],
+   "3": [
+    2,
+    "друг улетает, высота растёт, назад приходит инопланетянин"
+   ],
+   "4": [
+    2,
+    "силуэты инопланетян на лестнице высот"
+   ],
+   "5": [
+    1,
+    "копить на катапульту или тренироваться"
+   ],
+   "6": [
+    2,
+    "запуск → инопланетянин → доход → сила → выше"
+   ],
+   "7": [
+    2,
+    "загон с редким инопланетянином виден всем"
+   ],
+   "8": [
+    1,
+    "инопланетянин = доход и коллекция"
+   ],
+   "9": [
+    2,
+    "Луна, Марс, чёрная дыра видны сверху"
+   ],
+   "10": [
+    2,
+    "редкость случайна, крик и рэгдолл смешные"
+   ],
+   "11": [
+    2,
+    "живой друг летит сам и видит полёт своими глазами, двоим удача"
+   ],
+   "12": [
+    1,
+    "промах = смешное падение и мелочь"
+   ],
+   "13": [
+    1,
+    "офлайн-доход, индекс"
+   ],
+   "14": [
+    1,
+    "планета в неделю"
+   ],
+   "15": [
+    2,
+    "один экран, один снаряд, 5 дней"
+   ]
+  },
+  "demand": 3,
+  "demand_why": "Throw a Friend for Monsters (+2); Egg Into Space (+1: 700 голосов, нет истории по дням). Вне Roblox не проверял.",
+  "mvp_days": 5,
+  "first_minute": "0–3 с манекен в катапульте, над ней планеты. 3–10 с тап, полёт с камерой. 10–30 с первый инопланетянин спускается в загон, капают деньги. 30–60 с штанга, сила, второй запуск выше облаков. 60–120 с силуэт лунного зверя, ценник катапульты.",
+  "goals": {
+   "now": "перелететь облака",
+   "session": "Луна и первый редкий",
+   "week": "чёрная дыра, полный индекс, ребиты"
+  },
+  "twist": "Друг видит полёт сам и ловит инопланетянина в конце (тап при касании). Соло — манекен.",
+  "retention": "Офлайн-доход, ребиты, новая планета раз в неделю. Друг рядом = удача.",
+  "risks": "Throw A Friend For Animals 829, Throw Your Friends For Animals 24, +1 Fat to Launch Your Friend 3 онлайн: замена слова без качества не держит. У Egg Into Space нет истории по дням и всего 700 голосов, часть онлайна может быть рекламной. Волна стареет: корень ≥10k уже 37 дней.",
+  "verdict": "Прототип за 5 дней, выпуск не позже 12.12; если позже или Egg Into Space упадёт ниже 4k, не брать.",
+  "reviewed": "2026-11-30",
+  "diag": {
+   "code": "лидер",
+   "gap": 2,
+   "text": "спрос доказан, нужен заметный твист: [👹W2] Throw a Friend for Mon 20251 онлайн, 97%, 9.8M визитов, 27 д; Throw An Egg Into Space 10740 онлайн, 92%, 0.8M визитов, 20 д",
+   "date": "2026-11-30"
+  },
+  "competitors": [
+   {
+    "name": "[👹W2] Throw a Friend for Monsters",
+    "playing": 20251,
+    "like": 97,
+    "visits": 9807647,
+    "age_d": 27,
+    "url": "https://www.roblox.com/games/135753683017288"
+   },
+   {
+    "name": "Throw An Egg Into Space",
+    "playing": 10740,
+    "like": 92,
+    "visits": 765240,
+    "age_d": 20,
+    "url": "https://www.roblox.com/games/128516664027669"
+   },
+   {
+    "name": "Throw A Friend For Animals!",
+    "playing": 793,
+    "like": 90,
+    "visits": 837035,
+    "age_d": 22,
+    "url": "https://www.roblox.com/games/123774517801177"
+   },
+   {
+    "name": "Yeet A Friend! ✨",
+    "playing": 293,
+    "like": 95,
+    "visits": 519776829,
+    "age_d": 1461,
+    "url": "https://www.roblox.com/games/11708967881"
+   },
+   {
+    "name": "Fly Into Space",
+    "playing": 55,
+    "like": 60,
+    "visits": 33874,
+    "age_d": 6,
+    "url": "https://www.roblox.com/games/114153622968597"
+   },
+   {
+    "name": "Jump Into Space 🚀",
+    "playing": 30,
+    "like": 89,
+    "visits": 1805901,
+    "age_d": 247,
+    "url": "https://www.roblox.com/games/126451437973929"
+   },
+   {
+    "name": "Throw Your Friends For Animals",
+    "playing": 19,
+    "like": 88,
+    "visits": 37759,
+    "age_d": 15,
+    "url": "https://www.roblox.com/games/101049341476533"
+   },
+   {
+    "name": "[🎯] Throw Friends for Animals! ",
+    "playing": 19,
+    "like": 96,
+    "visits": 14550,
+    "age_d": 12,
+    "url": "https://www.roblox.com/games/100178976736242"
+   }
+  ],
+  "base": {
+   "https://www.roblox.com/games/135753683017288": 20251,
+   "https://www.roblox.com/games/128516664027669": 10667
+  },
+  "history": [
+   {
+    "date": "2026-11-30T13:15",
+    "diag": "лидер",
+    "sources": {
+     "https://www.roblox.com/games/135753683017288": 20251,
+     "https://www.roblox.com/games/128516664027669": 10667
+    },
+    "low": false
+   },
+   {
+    "date": "2026-11-30T13:16",
+    "diag": "лидер",
+    "sources": {
+     "https://www.roblox.com/games/135753683017288": 20331,
+     "https://www.roblox.com/games/128516664027669": 10740
+    },
+    "low": false
+   },
+   {
+    "date": "2026-11-30T13:17",
+    "diag": "лидер",
+    "sources": {
+     "https://www.roblox.com/games/135753683017288": 20331,
+     "https://www.roblox.com/games/128516664027669": 10740
+    },
+    "low": false
+   }
+  ],
+  "checked": "2026-11-30",
+  "score": {
+   "questions": 19,
+   "demand": 3,
+   "gap": 2,
+   "speed": 3,
+   "total": 27,
+   "stop": []
+  }
+ },
+ {
+  "status": "new",
+  "added": "2026-11-30",
+  "id": "crystal-dragons",
+  "title": "+1: разбей кристалл и освободи дракона (+1 Break Crystal for Dragons)",
+  "pitch": "В прозрачных кристаллах застыли драконы. Каждый тап +1 к силе, кристалл трескается, дракон выходит, ведёшь его домой, он приносит деньги и даёт прокатиться.",
+  "derived": "Факты: (1) +1 Melt Ice for Dinos: с 3.11 около 1–2k, с 20.11 рост ×5, 27.11 ≥10k, лайк 99 %. Главное в ней: награда видна внутри преграды с первой секунды. (2) +1 Drain Water for Treasure: тот же приём, пик 7,3k, лайк 98 %. (3) Melt Ice for Treasure 86: та же преграда с другой наградой не держит. Шаг: меняю и преграду (прозрачный кристалл), и существо (дракон, на нём летают).",
+  "refs": [
+   {
+    "name": "+1 Melt Ice for Dinos",
+    "url": "https://www.roblox.com/games/135771443416012",
+    "take": "существо видно в преграде, несёшь домой, доход офлайн",
+    "skip": "лёд, факел, динозавры, карта"
+   },
+   {
+    "name": "+1 Drain Water for Treasure",
+    "url": "https://www.roblox.com/games/129172691103247",
+    "take": "преграда уходит на глазах, индекс, миры",
+    "skip": "вода, сундуки"
+   },
+   {
+    "name": "+1 Break Crystal For Brainrots (15 онлайн, 46 %)",
+    "url": "https://www.roblox.com/games/134697281876416",
+    "take": "урок: слабое исполнение и чужая тема, разобрать перед стартом",
+    "skip": "всё"
+   }
+  ],
+  "sources": [
+   {
+    "what": "+1 Melt Ice for Dinos, ≥10k 27.11, 99 %",
+    "url": "https://www.roblox.com/games/135771443416012",
+    "number": "9 479 онлайн",
+    "date": "2026-11-30"
+   },
+   {
+    "what": "+1 Drain Water for Treasure, 41 дн., 98 %",
+    "url": "https://www.roblox.com/games/129172691103247",
+    "number": "2 849 онлайн",
+    "date": "2026-11-30"
+   }
+  ],
+  "keywords": [
+   "break crystal for dragons",
+   "crystal dragons",
+   "free dragons",
+   "+1 break crystal",
+   "melt ice for dinos"
+  ],
+  "also": [
+   "135771443416012",
+   "129172691103247"
+  ],
+  "skip": [],
+  "questions": {
+   "1": [
+    2,
+    "дракон светится внутри кристалла"
+   ],
+   "2": [
+    2,
+    "тап по кристаллу"
+   ],
+   "3": [
+    2,
+    "трещины, осколки, дракон расправляет крылья"
+   ],
+   "4": [
+    2,
+    "дракон виден внутри до начала"
+   ],
+   "5": [
+    1,
+    "сила или инструмент"
+   ],
+   "6": [
+    2,
+    "разбил → дом → доход → глубже пещера"
+   ],
+   "7": [
+    2,
+    "дракон на базе и полёт над сервером"
+   ],
+   "8": [
+    2,
+    "дракон = доход + полёт + коллекция"
+   ],
+   "9": [
+    2,
+    "за стеной огромный кристалл с боссом-драконом"
+   ],
+   "10": [
+    1,
+    "мутации драконов"
+   ],
+   "11": [
+    1,
+    "большой кристалл бьют вместе"
+   ],
+   "12": [
+    1,
+    "проиграть нельзя"
+   ],
+   "13": [
+    1,
+    "офлайн-доход"
+   ],
+   "14": [
+    1,
+    "новая пещера в неделю"
+   ],
+   "15": [
+    1,
+    "полёт и несколько драконов, 7 дней"
+   ]
+  },
+  "demand": 4,
+  "demand_why": "Корень ≥10k 27.11 и растёт (+2), второй успех приёма (+2, сейчас слабеет).",
+  "mvp_days": 7,
+  "first_minute": "0–3 с пещера, дракон в кристалле рядом. 3–10 с тапы, трещины. 10–30 с кристалл лопнул, дракончик идёт следом. 30–60 с дома капают деньги, кирка лучше. 60–120 с кристалл крупнее, за ним силуэт гиганта; прокатился.",
+  "goals": {
+   "now": "первый дракончик",
+   "session": "летающий дракон",
+   "week": "гигант в конце пещеры, ребиты, индекс"
+  },
+  "twist": "На освобождённом летают: он и доход, и транспорт до дальних кристаллов. Гигант — общий на сервер.",
+  "retention": "Офлайн-доход, ребиты, мутации, общий гигант раз в час.",
+  "risks": "Слово dragon само не продаёт: Throw Food For Dragons 407, Launch for Dragons 87, Steal a Dragon and Ride It 180 онлайн. Потолок шаблона «+1 … for» обычно 2–7k: 71 игра, ≥1k только 3.",
+  "verdict": "Прототип; сильнее по удержанию, слабее по потолку. Выпуск до 14–16.12.",
+  "reviewed": "2026-11-30",
+  "diag": {
+   "code": "лидер",
+   "gap": 2,
+   "text": "спрос доказан, нужен заметный твист: [W3] +1 Melt Ice for Dinos! 9598 онлайн, 99%, 6.0M визитов, 79 д",
+   "date": "2026-11-30"
+  },
+  "competitors": [
+   {
+    "name": "[W3] +1 Melt Ice for Dinos!",
+    "playing": 9598,
+    "like": 99,
+    "visits": 6017108,
+    "age_d": 79,
+    "url": "https://www.roblox.com/games/135771443416012"
+   },
+   {
+    "name": "[W6] +1 Drain Water for Treasure",
+    "playing": 2791,
+    "like": 98,
+    "visits": 6033402,
+    "age_d": 41,
+    "url": "https://www.roblox.com/games/129172691103247"
+   },
+   {
+    "name": "+1 Melt Ice for Treasure 🔥",
+    "playing": 100,
+    "like": 80,
+    "visits": 37773,
+    "age_d": 66,
+    "url": "https://www.roblox.com/games/77370281386991"
+   },
+   {
+    "name": "[UPD]Melt All The Ice!🧊",
+    "playing": 73,
+    "like": 97,
+    "visits": 21809904,
+    "age_d": 78,
+    "url": "https://www.roblox.com/games/98940528508770"
+   },
+   {
+    "name": "[🚨WORLD 8!] +1 Melt the Ice Adventure",
+    "playing": 47,
+    "like": 90,
+    "visits": 2099033,
+    "age_d": 102,
+    "url": "https://www.roblox.com/games/124569379724368"
+   },
+   {
+    "name": "[🎄UPDATE] +1 Break Crystal For Brainrots!",
+    "playing": 14,
+    "like": 46,
+    "visits": 8490,
+    "age_d": 48,
+    "url": "https://www.roblox.com/games/134697281876416"
+   },
+   {
+    "name": "Melt The Ice",
+    "playing": 3,
+    "like": 93,
+    "visits": 2765072,
+    "age_d": 146,
+    "url": "https://www.roblox.com/games/124317063595994"
+   },
+   {
+    "name": "Melt an Iceberg 🧊",
+    "playing": 1,
+    "like": 70,
+    "visits": 37212,
+    "age_d": 20,
+    "url": "https://www.roblox.com/games/93971741833148"
+   }
+  ],
+  "base": {
+   "https://www.roblox.com/games/135771443416012": 9479,
+   "https://www.roblox.com/games/129172691103247": 2791
+  },
+  "history": [
+   {
+    "date": "2026-11-30T13:15",
+    "diag": "лидер",
+    "sources": {
+     "https://www.roblox.com/games/135771443416012": 9479,
+     "https://www.roblox.com/games/129172691103247": 2791
+    },
+    "low": false
+   },
+   {
+    "date": "2026-11-30T13:16",
+    "diag": "лидер",
+    "sources": {
+     "https://www.roblox.com/games/135771443416012": 9538,
+     "https://www.roblox.com/games/129172691103247": 2791
+    },
+    "low": false
+   },
+   {
+    "date": "2026-11-30T13:17",
+    "diag": "лидер",
+    "sources": {
+     "https://www.roblox.com/games/135771443416012": 9598,
+     "https://www.roblox.com/games/129172691103247": 2808
+    },
+    "low": false
+   }
+  ],
+  "checked": "2026-11-30",
+  "score": {
+   "questions": 17,
+   "demand": 4,
+   "gap": 2,
+   "speed": 1,
+   "total": 24,
+   "stop": []
+  }
  }
 ]

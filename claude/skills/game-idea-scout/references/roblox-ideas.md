@@ -59,3 +59,11 @@ For the survivors fill every field (all 15 questions with evidence, 20 bans, onl
 
 ## 7. Answer
 Report `$S/YYYY-MM-DD-roblox-ideas.md` (lists of steps 2–3, root table of step 4, drafts, rejected with the diagnosis, no data). Chat ≤ 20 lines, per idea: warning first if the gap ≤ 0 · formula · total (questions + demand + gap + speed) · proof numbers with date · 2–3 reference links · how derived in one sentence (root + move) · the window and its last sensible release date · the weakest link. Then what changed in the base: added, updated, archived. If no idea reaches 16/24 with gap > 0, say «сильной идеи сейчас нет» and name the best prototype candidate.
+
+## Stock simulators (tap → number → world change → pets, rebirths, offline income)
+Alex asks for «стандартную Roblox-игру», «адаптацию популярной механики» → run steps 1, 4–7 with these changes. Evidence: `$S/2026-11-30-stock-sims.md`.
+- **Source:** `scout_templates.py report` (scan older than 3 days → `scan`, ~20 min). Pick a family by its 15–45-day cohort, never by 0–14 (take-off median 16 days: Fish for Secret Animals had 35 online on day 9, 12k on day 18).
+- **Two formulas:** *distance* (one timed verb → further = rarer creature → pen income → train stat → zones; ceiling 10–50k, short wave) and *+1* (tap = number → obstacle visibly goes → reward seen inside it → pets, rebirth, worlds; usual ceiling 2–7k, like 94–99 %, lives for weeks).
+- **Move:** change ≥ 2 of four parts: verb · direction (far → up → down → inside) · what appears · why friends. One changed word fails (Throw Food For Dragons 407, Melt Ice for Treasure 86). Winners' verbs already exist dead under other teams (Whistle For Animals 213 vs Wake Up An Animal 10k), so quality and cover decide too: `--verbs "word"` shows both.
+- **Cover:** one projectile or creature fills the frame, plain sky, giant mouth or «?», no scene.
+- **IP:** Evolution leaders ride Venom, Iron Man, Jutsu; take the ladder of forms, not the franchise.

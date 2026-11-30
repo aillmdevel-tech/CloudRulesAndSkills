@@ -21,6 +21,8 @@ RR="$HOME/.local/bin/resource-run"; [ -x "$RR" ] || RR=""
   # Roblox idea base (no AI): every 3 days numbers, diagnosis, inbox, signals, cleaning.
   for i in $(seq 1 40); do $RR $PY "$K/roblox_ideas.py" refresh --if-older 3; rc=$?; [ $rc -ne 75 ] && break; sleep 60; done
   echo "ideas rc=$rc"
+  # Stock-simulator templates every 3 days, no AI.
+  if [ -z "$(find "$S/templates" -name '*.json' -mtime -3 2>/dev/null)" ]; then for i in $(seq 1 40); do $RR $PY "$K/scout_templates.py" scan; rc=$?; [ $rc -ne 75 ] && break; sleep 60; done; echo "templates rc=$rc"; fi
   # Released Steam hits (monthly) and screen premises (weekly), no AI.
   if [ -z "$(find "$S/steam-hits.json" -mtime -30 2>/dev/null)" ]; then for i in $(seq 1 40); do $RR $PY "$K/scout_hits.py" collect; rc=$?; [ $rc -ne 75 ] && break; sleep 60; done; echo "hits rc=$rc"; fi
   SC="$GF/DesignLibrary/scout/daily/screen.md"
