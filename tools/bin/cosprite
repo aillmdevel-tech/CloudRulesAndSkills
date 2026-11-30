@@ -1,0 +1,11 @@
+#!/bin/sh
+# cosprite launcher: cosprite [project-folder] [--port N] [--no-open]
+APP=/Users/mac/Downloads/WebAIGames/Rules/cosprite
+if [ -n "$1" ] && [ "${1#--}" = "$1" ]; then WS="$(cd "$1" && pwd)"; shift; set -- --workspace "$WS" "$@"; fi
+if [ -z "$CLAUDE_BIN" ] && ! command -v claude >/dev/null 2>&1; then
+  for b in "$HOME/.local/bin/claude" "$HOME/.claude/local/claude" /opt/homebrew/bin/claude; do [ -x "$b" ] && export CLAUDE_BIN="$b" && break; done
+fi
+[ -z "$CODEX_BIN" ] && [ -x "$HOME/.local/bin/codex" ] && export CODEX_BIN="$HOME/.local/bin/codex"
+cd "$APP" || exit 1
+[ -f dist/index.html ] || npm run build || exit 1
+exec node server/index.mjs "$@"

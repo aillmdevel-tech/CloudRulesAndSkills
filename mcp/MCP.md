@@ -6,6 +6,7 @@
 |---|---|---|
 | blender | живой Blender: bpy, `look`, поиск/импорт ассетов, `generate_3d` | `claude mcp add --scope user blender -- uvx blender-mcp` + аддон (ниже) |
 | afk-rig | авториг GLB/FBX, анимации по типу тела, модель из картинки | `claude mcp add --scope user afk-rig -- npx -y afk-rig mcp`; ключ/аккаунт — afk.ai/developers, по запросу инструмента |
+| Roblox_Studio | официальный MCP Roblox Studio | установить Roblox Studio, затем `claude mcp add --scope user Roblox_Studio -- /Applications/RobloxStudio.app/Contents/MacOS/StudioMCP` |
 | playgama-developer-cabinet | кабинет разработчика Playgama | в папке игры: `claude mcp add --transport http --scope local playgama-developer-cabinet https://developer.playgama.com/api/mcp`, вход в браузере |
 
 Первые два ставит `scripts/install.sh --with-mcp`.

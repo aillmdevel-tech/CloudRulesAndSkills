@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Deploy Alex's Claude Code setup from this repo onto THIS machine (macOS / Linux; Windows: Git Bash/WSL).
-#   scripts/install.sh [--games-dir DIR] [--with-mcp] [--skip-third-party] [--skip-playwright]
+#   scripts/install.sh [--games-dir DIR] [--with-mcp] [--with-media] [--skip-third-party] [--skip-playwright]
 #   --with-mcp (= old --with-blender-mcp): Blender MCP + its Blender addon, afk-rig MCP
 # Defaults: games dir = ~/WebAIGames, GameFactory = <this repo>/GameFactory (used in place, so edits
 # can be committed back with scripts/sync.sh).
@@ -8,10 +8,10 @@
 set -euo pipefail
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
 C="$HOME/.claude"
-GAMES="$HOME/WebAIGames"; BLENDER=0; TP=1; PW=1
+GAMES="$HOME/WebAIGames"; BLENDER=0; TP=1; PW=1; MEDIA=0
 while [ $# -gt 0 ]; do case "$1" in
   --games-dir) GAMES="$2"; shift 2 ;; --with-mcp|--with-blender-mcp) BLENDER=1; shift ;;
-  --skip-third-party) TP=0; shift ;; --skip-playwright) PW=0; shift ;;
+  --skip-third-party) TP=0; shift ;; --skip-playwright) PW=0; shift ;; --with-media) MEDIA=1; shift ;;
   *) echo "unknown arg $1"; exit 1 ;; esac; done
 GAMES="${GAMES/#\~/$HOME}"; GF="$REPO/GameFactory"
 for t in git python3; do command -v $t >/dev/null || { echo "missing: $t"; exit 1; }; done
@@ -70,12 +70,18 @@ fi
 # roblox-brain skills parked in spares (off by default)
 [ -d "$REPO/claude/spares/roblox" ] && rsync -a "$REPO/claude/spares/roblox/" "$C/spares/roblox/" \
   && cp "$REPO/claude/spares/roblox.list" "$C/spares/roblox.list" && bash "$HOME/.local/bin/roblox-skills" off || true
+for n in grill-me studioigor; do [ -d "$REPO/claude/spares/$n" ] && rsync -a "$REPO/claude/spares/$n/" "$C/spares/$n/"; done
+# cosprite (pixel-art editor, MIT) -> <games>/Rules/cosprite, pinned commit
+if [ ! -d "$GAMES/Rules/cosprite" ] && command -v npm >/dev/null; then
+  git clone -q https://github.com/gracelungu/cosprite "$GAMES/Rules/cosprite" && git -C "$GAMES/Rules/cosprite" checkout -q e0d82ce \
+    && (cd "$GAMES/Rules/cosprite" && npm install --no-fund --no-audit >/dev/null && npm run build >/dev/null) && echo "cosprite ok" || echo "WARN: cosprite install failed"
+fi
 case ":$PATH:" in *":$HOME/.local/bin:"*) ;; *) echo "WARN: add ~/.local/bin to PATH (e.g. echo 'export PATH=\$HOME/.local/bin:\$PATH' >> ~/.zshrc)";; esac
 
 # 4. own skills (overwrite) + path rewrite inside them
 for s in "$REPO"/claude/skills/*/; do
   n="$(basename "$s")"; rm -rf "$C/skills/$n"; cp -R "$s" "$C/skills/$n"
-  { grep -rlF -e "$OLD_GF" -e "$OLD_REPO" "$C/skills/$n" 2>/dev/null || true; } | while read -r f; do rewrite "$f"; done
+  { grep -rlF -e "$OLD_GF" -e "$OLD_REPO" -e "$OLD_GAMES" "$C/skills/$n" "$HOME/.local/bin/cosprite" 2>/dev/null || true; } | while read -r f; do rewrite "$f"; done
 done
 chmod +x "$C"/skills/*/scripts/* 2>/dev/null || true
 ln -sfn "$C/skills/game-project-workflow/templates" "$GF/templates" 2>/dev/null || true
@@ -87,6 +93,9 @@ if [ -d "$REPO/PromoLibrary" ]; then
   echo "PromoLibrary (text) -> $GAMES/PromoLibrary"
 fi
 
+# 4c. reference media from the private repo (needs gh login aillmdevel-tech)
+if [ "$MEDIA" = 1 ]; then bash "$REPO/scripts/media_sync.sh" pull || echo "WARN: media not pulled (gh auth login as aillmdevel-tech, then scripts/media_sync.sh pull)"; fi
+
 # 5. tools
 if [ "$PW" = 1 ]; then
   python3 -m pip install --user -q playwright Pillow && python3 -m playwright install chromium \
@@ -97,6 +106,8 @@ fi
 # 6. MCP (optional)
 if [ "$BLENDER" = 1 ]; then
   if command -v claude >/dev/null; then
+    RS=/Applications/RobloxStudio.app/Contents/MacOS/StudioMCP
+    [ -x "$RS" ] && { claude mcp add --scope user Roblox_Studio -- "$RS" || true; } || echo "Roblox Studio MCP: install Roblox Studio, then re-run (mcp/MCP.md)"
     claude mcp add --scope user blender -- uvx blender-mcp || true
     claude mcp add --scope user afk-rig -- npx -y afk-rig mcp || true
   else echo "add MCP manually: see mcp/MCP.md"; fi

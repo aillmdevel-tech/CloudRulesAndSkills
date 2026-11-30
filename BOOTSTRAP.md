@@ -10,6 +10,11 @@
 (`claude/CLAUDE.md`), собственные скиллы (`claude/skills/`), хуки контроля контекста (`claude/hooks/`,
 `claude/settings.json`), список сторонних скиллов (`third-party/`), утилиты (`tools/bin/`), MCP и аддон Blender (`mcp/`),
 алгоритм, шаблоны, StyleLibrary и UIFX (`GameFactory/`).
+Видео и кадры референсов лежат во втором приватном репо `aillmdevel-tech/GameFactoryMedia` (~0,6 ГБ, только для анализа).
+Где код каждой игры и что есть только на исходном Mac: `docs/GAMES.md`.
+
+**Порядок чтения, чтобы работать как на исходной машине:** `docs/SYSTEM_MAP.md` → `claude/CLAUDE.md` → `GameFactory/WORKFLOW.md` →
+`docs/GAMES.md`. В каждой игре: `docs/PROJECT_STATE.md` и `.claude/memory-bank/`, затем Alex пишет «продолжи работу».
 
 ## 1. Клонировать
 Если репо ещё не на диске — склонируй (он приватный, нужен аккаунт **aillmdevel-tech** в `gh`):
@@ -26,23 +31,21 @@ gh repo clone aillmdevel-tech/CloudRulesAndSkills ~/WebAIGames/Rules/CloudRulesA
 
 ## 3. Развернуть
 ```bash
-bash <клон>/scripts/install.sh --games-dir <папка игр> --with-mcp
+bash <клон>/scripts/install.sh --games-dir <папка игр> --with-mcp --with-media
 ```
 Скрипт: ставит `~/.claude/CLAUDE.md` с путями этой машины (старый → `.bak`), сливает `settings.json`
 (хуки + outputStyle, чужие настройки не трогает), копирует хуки и свои скиллы, ставит сторонние скиллы
 официальным `npx skills` (PlayCanvas сразу убирает в `~/.claude/spares`), утилиты в `~/.local/bin`
 (`resource-run` — заглушка, если своей политики нет), Python Playwright + Chromium, зависимости UIFX.
-`--with-mcp`: MCP blender и afk-rig + аддон в Blender. Playgama MCP — вручную по `mcp/MCP.md`, когда понадобится.
+`--with-media`: видео и кадры референсов в PromoLibrary и RobloxLibrary. cosprite (пиксель-арт) клонируется в `<игры>/Rules/cosprite`.
+`--with-mcp`: MCP blender, afk-rig и Roblox Studio (если Studio установлена) + аддон в Blender. Playgama MCP — вручную по `mcp/MCP.md`, когда понадобится.
 Если что-то упало — исправь причину и перезапусти (скрипт идемпотентный).
 Ежедневная разведка идей (по желанию Alex): `sed "s#/Users/mac#$HOME#g" ~/.claude/skills/game-idea-scout/scripts/com.gamefactory.scout.plist > ~/Library/LaunchAgents/com.gamefactory.scout.plist && launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.gamefactory.scout.plist` (снимки Steam/Roblox/YouTube в 10:00).
 
 ## 4. Проверить
-- `ls ~/.claude/skills` → 25 папок: frontend-design, webapp-testing, grilling, frontend-visual-qa + 21 свой (character-animation, game-idea-scout, roblox-game-builder, game-design-library,
-  chat-handoff, diagnosing-bugs, game-art-first, game-autotest, game-project-workflow, game-promo-kit, game-reference-analysis,
-  game-ui-motion-sound, game-visual-comparison, github-account-router, levelcopier-asset-pipeline, playgama-crazy-publisher, retro,
-  save-context, threejs-aaa-graphics-builder, threejs-debug-profiler, writing-for-agents). `playcanvas-skills status` → 0 / 16. `roblox-skills status` → 0 / 34 (хук включит в Roblox-чате).
-- `ls <папка игр>/PromoLibrary` → батчи с `.md`-разбивками (видео-оригиналы туда можно доложить вручную — тогда refs.py сделает листы кадров).
-- `claude mcp list` → blender, afk-rig. В Blender: N-панель «BlenderMCP» → Connect.
+- В `~/.claude/skills` есть каждая папка из `claude/skills/` плюс frontend-design, webapp-testing, grilling, frontend-visual-qa. `playcanvas-skills status` → 0 / 16. `roblox-skills status` → 0 / 34 (хук включит в Roblox-чате).
+- `ls <папка игр>/PromoLibrary` → батчи с `.md`-разбивками и видео (без `--with-media` только текст).
+- `claude mcp list` → blender, afk-rig, Roblox_Studio (если установлена Studio). В Blender: N-панель «BlenderMCP» → Connect.
 - `echo '{"cwd":"/tmp"}' | python3 ~/.claude/hooks/context_guard.py start` — без ошибок.
 - `python3 -c "from playwright.sync_api import sync_playwright"`.
 - Скажи Alex: открыть **новый чат** (правила, скиллы и хуки загружаются при старте сессии) и спросить
@@ -50,9 +53,11 @@ bash <клон>/scripts/install.sh --games-dir <папка игр> --with-mcp
 
 ## 5. Дальше (обновления)
 - Изменения пришли из репо: `git -C <клон> pull && bash <клон>/scripts/install.sh --skip-playwright`.
+- Изменились видео и кадры: `bash <клон>/scripts/media_sync.sh push` (на другой машине `pull`).
 - Изменили правила/скиллы на этой машине: `bash <клон>/scripts/sync.sh --commit "что изменилось" && git -C <клон> push`
   (правило уже есть в CLAUDE.md — Claude делает это сам).
 
 ## Чего нет в репо (и не должно быть)
+Папки `references/` отдельных игр (~5 ГБ) и `Characters/Hero`, `CharacterKit` (на Hero ссылается `character-animation`): переносятся диском.
 Токены, пароли, ключи API, логины `gh` / afk.ai / Playgama (входишь сам при первом вызове), история чатов, `node_modules`, сами игры (у каждой свой репо — `gh repo clone`). LevelCopier — отдельный приватный репо
 `aillmdevel-tech/LevelCopier`, ставится по запросу.

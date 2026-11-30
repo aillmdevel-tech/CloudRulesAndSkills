@@ -1,7 +1,7 @@
 # SYSTEM_MAP — схема настройки Claude Code Alex (GameFactory)
 
 > Для агента: прочитай первым, он заменяет брифинг. Для Alex: карта того, что есть и где лежит.
-> Обновлено: 2026-11-20. Репо: `aillmdevel-tech/CloudRulesAndSkills` (приватный).
+> Обновлено: 2026-12-01. Репо: `aillmdevel-tech/CloudRulesAndSkills` и `aillmdevel-tech/GameFactoryMedia` (оба приватные).
 
 ## 1. Слои
 
@@ -14,6 +14,8 @@
 | Утилиты | `~/.local/bin/` | `tools/bin/` (+ `resource-run` создаёт install) |
 | MCP | `~/.claude.json` | `mcp/MCP.md`, `mcp/servers.json`, `mcp/blender/` (аддон) |
 | GameFactory | `<игры>/Rules/GameFactory` | `GameFactory/` |
+| Медиа-референсы | `<игры>/PromoLibrary`, `GameFactory/RobloxLibrary/{refs,media,transcripts}` | репо `GameFactoryMedia`, `scripts/media_sync.sh` |
+| Игры | `<игры>/*` | карта `docs/GAMES.md` |
 | Перенос | — | `BOOTSTRAP.md`, `scripts/install.sh`, `scripts/sync.sh` |
 
 ## 2. Алгоритм разработки игры
@@ -43,16 +45,20 @@
 | `character-animation` | риг, анимации, герой Alex |
 | `levelcopier-asset-pipeline` | импорт дампов LevelCopier |
 | `chat-handoff`, `save-context` | «упакуй контекст» / «продолжи работу», memory-bank |
+| `pixel-art-cosprite` | пиксель-арт, живой редактор cosprite (`<игры>/Rules/cosprite`, MIT) |
 | `github-account-router` | нужный аккаунт gh на репо, глобальный не трогает |
 | `threejs-debug-profiler`, `threejs-aaa-graphics-builder` | адаптированные копии majidmanzarpour/threejs-game-skills: баги/лаги/бюджет; графика и пост после A (без платных генераторов) |
 
 **Сторонние (`npx skills`, версии в `third-party/skill-lock.json`):** frontend-design, webapp-testing (anthropics), grilling (mattpocock), frontend-visual-qa (daymade), PlayCanvas ×16 — выключены, `playcanvas-skills on|off`.
+
+**roblox-brain (34 `roblox-*`, MIT, `claude/spares/roblox`, версия в `SOURCE`):** хук `roblox_skills_hook.py` включает их в чате про Roblox или в Roblox-проекте и выключает в новом чате вне Roblox; вручную `roblox-skills on|off|status`. В `claude/spares` также лежат выключенные `grill-me`, `studioigor`.
 
 ## 4. MCP
 | Сервер | Зачем | Установка |
 |---|---|---|
 | blender | живой Blender: bpy, `look`, ассеты Poly Haven/Sketchfab/Poly Pizza, `generate_3d` | `install.sh --with-mcp` (сервер + аддон в Blender) |
 | afk-rig | авториг моделей (человек, паук, змея…), анимации; платно сверх бесплатных | `install.sh --with-mcp` |
+| Roblox_Studio | живая работа в Roblox Studio (входит в Studio) | `install.sh --with-mcp` после установки Studio |
 | playgama-developer-cabinet | кабинет Playgama (проектный, SpiderArm) | вручную в папке игры, см. `mcp/MCP.md` |
 
 Встроенные в Claude Desktop (браузер, Chrome, артефакты, docs, терминал) ставятся с приложением. По правилам MCP включаются только под задачу.
@@ -60,6 +66,7 @@
 ## 5. Утилиты (`~/.local/bin`)
 - `resource-run` / `resource-status` — на исходном Mac лимитирует нагрузку Python/Node; на новой машине install ставит прозрачную заглушку.
 - `playcanvas-skills on|off|status` — включить/выключить PlayCanvas-скиллы.
+- `roblox-skills on|off|status`, `cosprite <папка>` (редактор на :4777).
 - `claude-profiles` — несколько аккаунтов Claude в одном Claude Desktop (macOS).
 - CLI: node/npm, git, gh, python3, ffmpeg/ffprobe, yt-dlp, uv/uvx, Blender 5.2; Python Playwright + Chromium, Pillow.
 
@@ -68,7 +75,7 @@
 
 ## 7. Перенос
 - Забрать изменения с машины: `scripts/sync.sh --commit "что"` → `git push` (аккаунт aillmdevel-tech привязан к клону). sync проверяет секреты и прерывается.
-- Развернуть: по `BOOTSTRAP.md` → `scripts/install.sh --games-dir <папка> --with-mcp`. Идемпотентен.
+- Развернуть: по `BOOTSTRAP.md` → `scripts/install.sh --games-dir <папка> --with-mcp --with-media`. Идемпотентен.
 - Не переносится: токены, ключи, логины gh/afk.ai/Playgama, история чатов, `node_modules`, сами игры (у каждой свой репо), LevelCopier (отдельный репо `aillmdevel-tech/LevelCopier`).
 
 ## 8. Ограничения

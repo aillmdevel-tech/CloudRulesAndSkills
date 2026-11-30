@@ -37,7 +37,7 @@ done
 
 # helper tools, PlayCanvas list (skills themselves come from npx), MCP inventory (no env/headers), Blender addon
 mkdir -p "$REPO/tools/bin" "$REPO/claude/spares" "$REPO/mcp/blender"
-for t in playcanvas-skills roblox-skills claude-profiles; do [ -f "$HOME/.local/bin/$t" ] && cp "$HOME/.local/bin/$t" "$REPO/tools/bin/$t"; done
+for t in playcanvas-skills roblox-skills claude-profiles cosprite; do [ -f "$HOME/.local/bin/$t" ] && cp "$HOME/.local/bin/$t" "$REPO/tools/bin/$t"; done
 [ -f "$C/spares/playcanvas.list" ] && cp "$C/spares/playcanvas.list" "$REPO/claude/spares/playcanvas.list"
 # roblox-brain (MIT, not from npx): keep the parked copy itself in the repo
 [ -f "$C/spares/roblox.list" ] && cp "$C/spares/roblox.list" "$REPO/claude/spares/roblox.list"
@@ -66,8 +66,12 @@ if [ "$(cd "$GF_SRC" && pwd)" != "$REPO/GameFactory" ]; then
   rsync -a --delete --exclude node_modules --exclude backup/ --exclude demo-dist \
     --exclude .DS_Store --exclude __pycache__ --exclude 'DesignLibrary/inbox/*/' --exclude 'RobloxLibrary/transcripts/' --exclude 'RobloxLibrary/refs/*/' --exclude 'RobloxLibrary/media/' "$GF_SRC/" "$REPO/GameFactory/"
 fi
+# parked skills that are not from npx
+for n in grill-me studioigor; do [ -d "$C/spares/$n" ] && rsync -a --delete --exclude node_modules --exclude __pycache__ "$C/spares/$n/" "$REPO/claude/spares/$n/"; done
+# map of games: folder, git remote, size
+python3 "$REPO/scripts/games_map.py" "$GAMES_SRC" > "$REPO/docs/GAMES.md"
 # PromoLibrary: only our own text (breakdowns, genre patterns, catalogues, cut stats). Other people's
-# videos, covers and frame sheets stay on this machine (analysis only, not ours to redistribute).
+# videos, covers and frame sheets go only to the PRIVATE repo GameFactoryMedia (scripts/media_sync.sh).
 if [ -n "$GAMES_SRC" ] && [ -d "$GAMES_SRC/PromoLibrary" ]; then
   rsync -a --delete --prune-empty-dirs --exclude '_index/' --include '*/' --include '*.md' --include 'stats.json' \
     --exclude '*' "$GAMES_SRC/PromoLibrary/" "$REPO/PromoLibrary/"

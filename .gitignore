@@ -1,3 +1,7 @@
 node_modules/
 .DS_Store
 __pycache__/
+GameFactory/RobloxLibrary/refs/*/
+GameFactory/RobloxLibrary/media/
+GameFactory/RobloxLibrary/transcripts/
+GameFactory/DesignLibrary/inbox/*/
