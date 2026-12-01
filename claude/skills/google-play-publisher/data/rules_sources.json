@@ -1,0 +1,107 @@
+[
+ {
+  "set": "play",
+  "id": "target-api",
+  "url": "https://support.google.com/googleplay/android-developer/answer/11926878?hl=en"
+ },
+ {
+  "set": "play",
+  "id": "aab-size",
+  "url": "https://support.google.com/googleplay/android-developer/answer/9859372?hl=en"
+ },
+ {
+  "set": "play",
+  "id": "listing-graphics",
+  "url": "https://support.google.com/googleplay/android-developer/answer/9866151?hl=en"
+ },
+ {
+  "set": "play",
+  "id": "metadata",
+  "url": "https://support.google.com/googleplay/android-developer/answer/9898842?hl=en"
+ },
+ {
+  "set": "play",
+  "id": "closed-test",
+  "url": "https://support.google.com/googleplay/android-developer/answer/14151465?hl=en"
+ },
+ {
+  "set": "play",
+  "id": "preregistration",
+  "url": "https://support.google.com/googleplay/android-developer/answer/9859047?hl=en"
+ },
+ {
+  "set": "play",
+  "id": "create-app",
+  "url": "https://support.google.com/googleplay/android-developer/answer/9859152?hl=en"
+ },
+ {
+  "set": "play",
+  "id": "user-data",
+  "url": "https://support.google.com/googleplay/android-developer/answer/10144311?hl=en"
+ },
+ {
+  "set": "play",
+  "id": "families",
+  "url": "https://support.google.com/googleplay/android-developer/answer/9893335?hl=en"
+ },
+ {
+  "set": "play",
+  "id": "ads-policy",
+  "url": "https://support.google.com/googleplay/android-developer/answer/9857753?hl=en"
+ },
+ {
+  "set": "play",
+  "id": "page-size",
+  "url": "https://developer.android.com/guide/practices/page-sizes"
+ },
+ {
+  "set": "play",
+  "id": "dev-verification",
+  "url": "https://developer.android.com/developer-verification"
+ },
+ {
+  "set": "play",
+  "id": "publishing-edits",
+  "url": "https://developers.google.com/android-publisher/edits"
+ },
+ {
+  "set": "play",
+  "id": "cmp",
+  "url": "https://support.google.com/admob/answer/13554116?hl=en"
+ },
+ {
+  "set": "networks",
+  "id": "google-playable",
+  "url": "https://support.google.com/google-ads/answer/9981650?hl=en"
+ },
+ {
+  "set": "networks",
+  "id": "google-app-specs",
+  "url": "https://support.google.com/google-ads/answer/17091671?hl=en"
+ },
+ {
+  "set": "networks",
+  "id": "google-prereg-ads",
+  "url": "https://support.google.com/google-ads/answer/9441344?hl=en"
+ },
+ {
+  "set": "networks",
+  "id": "google-h5-validator",
+  "url": "https://support.google.com/google-ads/answer/12771973?hl=en"
+ },
+ {
+  "set": "networks",
+  "id": "unity-playable",
+  "url": "https://docs.unity.com/en-us/grow/acquire/creatives/playable/specifications"
+ },
+ {
+  "set": "networks",
+  "id": "unity-video",
+  "url": "https://docs.unity.com/en-us/grow/acquire/creatives/video/specifications"
+ },
+ {
+  "set": "networks",
+  "id": "applovin-specs",
+  "url": "https://support.applovin.com/en/growth/promoting-your-apps/welcome-to-applovin/creative-specs-and-guidelines"
+ }
+]

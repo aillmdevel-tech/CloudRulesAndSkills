@@ -1,0 +1,70 @@
+{
+ "title": "My Game",
+ "concepts": [
+  "dodge",
+  "throw"
+ ],
+ "orientation": "portrait,landscape",
+ "store_android": "https://play.google.com/store/apps/details?id=com.example.game",
+ "store_ios": "",
+ "cta_color": "#22b455",
+ "theme": {
+  "sky": "#6cc6ee",
+  "ground": "#7fbf5a",
+  "hero": "#3f7fe0",
+  "heroDark": "#28406e",
+  "danger": "#ff6a2b",
+  "accent": "#e8412f",
+  "hazard": "#6b4a3a"
+ },
+ "texts": {
+  "en": {
+   "cta": "PLAY",
+   "again": "Try again",
+   "win": "You survived!",
+   "lose": "So close!",
+   "hint": "DRAG TO DODGE",
+   "hint2": "HOLD & RELEASE",
+   "pick": "CHOOSE YOUR IDEA",
+   "idea1": "METEOR",
+   "idea2": "BOMB",
+   "idea3": "VOLCANO"
+  },
+  "ru": {
+   "cta": "ИГРАТЬ",
+   "again": "Ещё раз",
+   "win": "Ты выжил!",
+   "lose": "Почти получилось!",
+   "hint": "ВЕДИ И УВОРАЧИВАЙСЯ",
+   "hint2": "ЗАЖМИ И ОТПУСТИ",
+   "pick": "ВЫБЕРИ ИДЕЮ",
+   "idea1": "МЕТЕОР",
+   "idea2": "БОМБА",
+   "idea3": "ВУЛКАН"
+  },
+  "pt": {
+   "cta": "JOGAR",
+   "again": "De novo",
+   "win": "Você sobreviveu!",
+   "lose": "Quase!",
+   "hint": "ARRASTE E DESVIE",
+   "hint2": "SEGURE E SOLTE",
+   "pick": "ESCOLHA SUA IDEIA",
+   "idea1": "METEORO",
+   "idea2": "BOMBA",
+   "idea3": "VULCÃO"
+  },
+  "es": {
+   "cta": "JUGAR",
+   "again": "Otra vez",
+   "win": "¡Sobreviviste!",
+   "lose": "¡Casi!",
+   "hint": "ARRASTRA Y ESQUIVA",
+   "hint2": "MANTÉN Y SUELTA",
+   "pick": "ELIGE TU IDEA",
+   "idea1": "METEORO",
+   "idea2": "BOMBA",
+   "idea3": "VOLCÁN"
+  }
+ }
+}

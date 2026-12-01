@@ -1,5 +1,5 @@
 """Check functions: fn(P, rule) -> (status, detail). P = dict of probe results. status: pass | fail | manual."""
-import re
+import re, os, glob
 
 PASS, FAIL, MANUAL = 'pass', 'fail', 'manual'
 EMOJI = re.compile('[\U0001F300-\U0001FAFF☀-⛿✀-➿\U0001F000-\U0001F2FF]')
@@ -81,7 +81,9 @@ def bridge_required_steps(P, r):
     sub.append(('4 сохранения только через storage', not g['storage'] and not [x for x in b['ls'] if not re.match(r'(bridge|spiderarm\.)', x[1])]))
     sub.append(('5 audio/pause: isAudioEnabled + события', bool(g['audio_enabled'] and g['pause_event'] and g['audio_event'])))
     sub.append(('6 game_ready отправлен', ready is not None))
-    sub.append(('7 interstitial через showInterstitial без своих таймеров', True))
+    src = ''.join(open(f, encoding='utf-8', errors='ignore').read() for f in glob.glob(os.path.join(os.path.dirname(__file__), '..', '..', 'src', '**', '*.ts'), recursive=True))
+    sub.append(('6 прогресс загрузки через setGameLoadingProgress', 'setGameLoadingProgress' in src))
+    sub.append(('7 interstitial без своих таймеров и кулдаунов', not re.search(r'adGap|AD_GAP|lastAdAt', src)))
     sub.append(('8 rewarded скрывается если не поддержан', bool(g['rewarded_supported'])))
     bad = [n for n, ok in sub if not ok]
     return (FAIL if bad else PASS), ('не выполнено: ' + '; '.join(bad)) if bad else 'шаги 1–8: ' + ', '.join(n.split(' ')[0] for n, _ in sub) + ' — ок'

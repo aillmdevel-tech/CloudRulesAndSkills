@@ -11,8 +11,9 @@
 | Enot | нет git | — | — |
 | NoAsteroid | нет git | — | docs/PROJECT_STATE.md, .claude/memory-bank, README.md |
 | RaccoonGang | локальный git, без удалённого | 20 | docs/PROJECT_STATE.md, .claude/memory-bank, README.md |
-| Ragdoll Physics | https://github.com/AlexDevJSRB/ragdoll-lab.git | 21 | docs/PROJECT_STATE.md, .claude/memory-bank |
+| Ragdoll Physics | https://github.com/AlexDevJSRB/ragdoll-lab.git | 7 | docs/PROJECT_STATE.md, .claude/memory-bank |
 | ShiftMidnight | https://github.com/aillmdevel-tech/ShiftMidnight.git | 2 | README.md |
 | SpiderArm | https://github.com/AlexDevJSRB/-1SpiderArm.git | 31 | docs/PROJECT_STATE.md, .claude/memory-bank, README.md |
-| Survive Your Ideas | https://github.com/AlexDevJSRB/survive-your-ideas.git | 27 | docs/PROJECT_STATE.md, .claude/memory-bank |
+| Survive Your Ideas | https://github.com/AlexDevJSRB/survive-your-ideas.git | 36 | docs/PROJECT_STATE.md, .claude/memory-bank |
 | ThrowSeed | нет git | — | docs/PROJECT_STATE.md, .claude/memory-bank |
+| publish-output | нет git | — | — |

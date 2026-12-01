@@ -1,0 +1,86 @@
+{
+ "target-api": {
+  "hash": "ef6e20ca6b5f0f99da8c7f8949f7a8a466952dd90ca009ed08fe8789c2c2439e",
+  "date": "2026-12-01"
+ },
+ "aab-size": {
+  "hash": "fe5de04546bceac159d9dd5ceea95b7664ba124fbb8df994fe168831c59de02f",
+  "date": "2026-12-01"
+ },
+ "listing-graphics": {
+  "hash": "aaeab632548faa2e737f4230bfecb17d646b56dd99ac57dc17e8bf11d475f2f1",
+  "date": "2026-12-01"
+ },
+ "metadata": {
+  "hash": "9f1de872c819ba2d0c2e3a36f153ca31ed28963f92ef761e7242e50830638145",
+  "date": "2026-12-01"
+ },
+ "closed-test": {
+  "hash": "a2353ee7419929a222d489315313e4369af78781400a7febd64d3a2ba47b46fb",
+  "date": "2026-12-01"
+ },
+ "preregistration": {
+  "hash": "179d98b2014ba5293b8f8104dd0aaf0525672bcf43b358abc3caea607024ff2a",
+  "date": "2026-12-01"
+ },
+ "create-app": {
+  "hash": "6ad1c6996fdf58626a3f00d5b298354d43b80b186af1fedd8158b681a26c4064",
+  "date": "2026-12-01"
+ },
+ "user-data": {
+  "hash": "7a3263a5710051a366aa44a416a06ca922efb596ffab27b20d3ed54088b74989",
+  "date": "2026-12-01"
+ },
+ "families": {
+  "hash": "db6685c975f8f86bd61bf84db57ecd482971f409bea4c12667d6cf6d32ffd894",
+  "date": "2026-12-01"
+ },
+ "ads-policy": {
+  "hash": "6ab8d2204cf567dccaa1ae0a87e77c2bebd92b8b2c56af31929f03ea38604309",
+  "date": "2026-12-01"
+ },
+ "page-size": {
+  "hash": "5562439eb69d567c3f07830b05871914de4d806c474f2e5b8546019879334e22",
+  "date": "2026-12-01"
+ },
+ "dev-verification": {
+  "hash": "d6f137568cb54c97c549c0797c97ac269f5150c91a49d9d0d0f125ef21f40b54",
+  "date": "2026-12-01"
+ },
+ "publishing-edits": {
+  "hash": "ab51ef43acee85776862c0d31d9cbbd66b95f94bfc2539fedc9bd774e2be67b1",
+  "date": "2026-12-01"
+ },
+ "cmp": {
+  "hash": "57f813c513df2547e1679c0881182aa0e44bcff31138ee494e046cb89d4b3b08",
+  "date": "2026-12-01"
+ },
+ "google-playable": {
+  "hash": "6e3dbcd44a25d442ed1b836ed88e40d2d0443bc7f1ac41bd6a326f2634bb4443",
+  "date": "2026-12-01"
+ },
+ "google-app-specs": {
+  "hash": "7d6785359a3d2e97247884f66d56676b3ae9f543f8d76809d898eeedb00e7ded",
+  "date": "2026-12-01"
+ },
+ "google-prereg-ads": {
+  "hash": "f8e3e9447588474f257eafafd7d47391b5e1509922d50054464fb13da630c20f",
+  "date": "2026-12-01"
+ },
+ "google-h5-validator": {
+  "hash": "462805e769b2ed7c4121362a21e15778f23b65a487f56829ad808a4b7ce30d95",
+  "date": "2026-12-01"
+ },
+ "unity-playable": {
+  "hash": "e8d554b2d4751a1b5882ba7e0ff80721ea9344121b208671d4bc549f37b89eb3",
+  "date": "2026-12-01"
+ },
+ "unity-video": {
+  "hash": "50a986fb0bf2e1851d0b8b1e7400a9940d7e9a63d9a21a941bd50497fd9d4f23",
+  "date": "2026-12-01"
+ },
+ "applovin-specs": {
+  "hash": "bcd795c014b5851da0a8e1a0497c12b32fde02a7dae40f9919730bcb7f3ec55d",
+  "date": "2026-12-01"
+ }
+}

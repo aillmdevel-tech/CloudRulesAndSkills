@@ -1,0 +1,27 @@
+{
+  "game": {"name": "My Game", "package_id": "com.example.game", "slug": "my-game", "genre": "obby"},
+  "languages": ["en", "ru"],
+  "font": "",
+  "colors": {"accent": "#ff3b30", "text": "#ffffff", "cta": "#22c55e"},
+  "icon": "",
+  "music": "",
+  "concepts": [
+    {
+      "id": "fail_rescue",
+      "meaning": "провал и шанс отыграться",
+      "hypothesis": "ясная угроза с первой секунды удержит лучше, чем показ прокачки",
+      "evidence": ["creative_id из creative-library.jsonl"],
+      "mechanic_in_game": "где в игре это действие есть (файл или экран)",
+      "caption": {"en": "ONE MORE STEP…", "ru": "ЕЩЁ ОДИН ШАГ…"},
+      "payoff": {"en": "RUN!", "ru": "БЕГИ!"},
+      "cta": {"en": "PLAY", "ru": "ИГРАТЬ"},
+      "segments": [
+        {"beat": "hook", "file": "promo/raw/take.mp4", "in": 12.0, "out": 14.5},
+        {"beat": "conflict", "file": "promo/raw/take.mp4", "in": 20.0, "out": 25.0},
+        {"beat": "payoff", "file": "promo/raw/take.mp4", "in": 31.0, "out": 34.5}
+      ],
+      "durations": [15, 25],
+      "ratios": ["16:9", "9:16", "1:1"]
+    }
+  ]
+}

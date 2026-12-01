@@ -1,0 +1,10 @@
+{
+ "_about": "Состояние релиза. Значения: done / todo / fail. Заполнять по факту.",
+ "slug": "my-game", "project": "", "package": "com.studio.mygame", "version_name": "", "ads_enabled": false, "iap_enabled": false,
+ "aab": {}, "artifacts": [],
+ "privacy": {"policy_url": "", "cmp": "todo", "sdk_list": [], "data_collected": []},
+ "console": {"account_type": "", "app_created": "todo", "data_safety": "todo", "content_rating": "todo", "target_audience": "todo", "ads_declaration": "todo", "closed_test": {"testers": 0, "days": 0}, "production_access": "todo"},
+ "qa": {"physical_device": "todo", "upgrade_save": "todo", "offline": "todo", "back_pause": "todo", "emulation": "todo", "notes": ""},
+ "preregistration": {"decision": "", "reason": "", "countries": [], "reward": ""},
+ "rollout": {"track": "internal", "status": "draft", "steps": [0.05, 0.2, 0.5, 1], "halt_if": "crash-free < 99%, ANR > 0.47%, резкий рост 1★"}
+}

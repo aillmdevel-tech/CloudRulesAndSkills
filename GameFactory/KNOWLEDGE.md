@@ -20,6 +20,8 @@
 | UI, анимации, звуки | скилл `game-ui-motion-sound` | `GF/UIFX` |
 | Перед правками и после бага | `GF/LESSONS/<тема>.md` | допиши урок |
 | Публикация на площадках | скилл `playgama-crazy-publisher` | `GF/LESSONS/platforms.md` |
+| Google Play, ASO, предрегистрация, закупка | скилл `google-play-publisher` | `GF/docs/google-play/` (доступы, карта скиллов) → `WebAIGames/publish-output/<slug>` |
+| UA-реклама, playable, реклама конкурентов | скилл `ad-creative-factory` | `GF/marketing-intel/` (57 просмотренных роликов, `studies/`, `competitors.csv`) |
 
 ## Как Alex любит работать (из прошлых проектов)
 - Кадры для согласования быстрые и простые (вьюпорт или EEVEE, 800 px, камера игрока) плюс план сверху с подписями. Финальный рендер только по просьбе.

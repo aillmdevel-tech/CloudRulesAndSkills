@@ -1,0 +1,10 @@
+{
+ "verified": "2026-12-01",
+ "sources": ["https://support.google.com/googleplay/android-developer/answer/11926878", "https://support.google.com/googleplay/android-developer/answer/9866151", "https://support.google.com/googleplay/android-developer/answer/14151465", "https://support.google.com/googleplay/android-developer/answer/9859372"],
+ "target_api": 36, "target_api_since": "2026-08-31", "existing_min_api": 35, "max_version_code": 2100000000, "base_max_mb": 200,
+ "text": {"title": 30, "short": 80, "full": 4000, "release_notes": 500},
+ "icon": {"size": [512, 512], "max_kb": 1024}, "feature": {"size": [1024, 500], "max_mb": 15},
+ "screens": {"min": 2, "max": 8, "side_min": 320, "side_max": 3840, "max_ratio": 2.3, "max_mb": 8, "promo_min_count": 3, "promo_min_side": 1080, "alt_max": 140},
+ "closed_test": {"personal_after": "2023-11-13", "testers": 12, "days": 14},
+ "prereg": {"max_days": 90, "max_apps": 2, "ads_weeks": [3, 6]}
+}

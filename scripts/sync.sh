@@ -66,7 +66,7 @@ ADDON="$(ls -t "$HOME/Library/Application Support/Blender"/*/scripts/addons/blen
 [ -f "$GF_SRC/tools/collect_refs.py" ] && { "$HOME/.local/bin/resource-run" python3 "$GF_SRC/tools/collect_refs.py" || echo "WARN: ReferenceNotes not refreshed"; }
 if [ "$(cd "$GF_SRC" && pwd)" != "$REPO/GameFactory" ]; then
   rsync -a --delete --exclude node_modules --exclude backup/ --exclude demo-dist \
-    --exclude .DS_Store --exclude __pycache__ --exclude 'DesignLibrary/inbox/*/' --exclude 'RobloxLibrary/transcripts/' --exclude 'RobloxLibrary/refs/*/' --exclude 'RobloxLibrary/media/' --exclude 'ReferenceNotes/*/storyboard/' "$GF_SRC/" "$REPO/GameFactory/"
+    --exclude .DS_Store --exclude __pycache__ --exclude 'DesignLibrary/inbox/*/' --exclude 'RobloxLibrary/transcripts/' --exclude 'RobloxLibrary/refs/*/' --exclude 'RobloxLibrary/media/' --exclude 'ReferenceNotes/*/storyboard/' --exclude 'marketing-intel/evidence/sheets/' "$GF_SRC/" "$REPO/GameFactory/"
 fi
 # parked skills that are not from npx
 for n in grill-me studioigor; do [ -d "$C/spares/$n" ] && rsync -a --delete --exclude node_modules --exclude __pycache__ "$C/spares/$n/" "$REPO/claude/spares/$n/"; done

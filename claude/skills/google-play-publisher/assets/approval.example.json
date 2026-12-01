@@ -1,0 +1,6 @@
+{
+ "example": true,
+ "_about": "Образец. Настоящий файл пишется ТОЛЬКО после слов Alex в чате про эти же параметры; statement — дословная цитата. Поля зависят от action: release (package, aab_sha256, track, status, user_fraction), rollout (package, track, version_code, user_fraction), halt (package, track, version_code), listing (package, listing_sha256), campaign (package, plan_sha256, networks, countries, total, daily_cap, currency, period_days).",
+ "action": "release", "package": "com.studio.mygame", "aab_sha256": "…", "track": "internal", "status": "draft", "user_fraction": null,
+ "approved_by": "Alex", "approved_at": "2026-12-01T12:00:00+00:00", "expires_at": "2026-12-03T12:00:00+00:00", "statement": "дословные слова Alex"
+}

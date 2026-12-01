@@ -1,0 +1,12 @@
+{
+ "slug": "my-game", "package": "com.studio.mygame", "phase": "soft_launch", "period_days": 5, "child_directed": false,
+ "_about": "Пример первого теста 300–500 USD. Все CPI — допущения: source и source_type обязательны.",
+ "budget": {"total": 400, "daily_cap": 80, "currency": "USD"},
+ "economics": {"max_cpi": null, "cpi_high": 0.6, "min_installs": 50, "min_spend": 20, "min_d1": null, "d1_expected": 0.3, "d1_precision": 0.05, "note": "max_cpi = свой LTV × доля; пока LTV нет, null"},
+ "countries": ["BR", "PH"],
+ "cells": [
+  {"network": "google_ads", "country": "BR", "budget": 200, "cpi": {"low": 0.1, "mid": 0.25, "high": 0.6, "source": "гипотеза до первых данных", "source_type": "hypothesis"}, "creatives": ["videos/chase_9x16_15s_en.mp4", "playables/google-ads/dodge.zip"]},
+  {"network": "unity_ads", "country": "PH", "budget": 200, "cpi": {"low": 0.1, "mid": 0.25, "high": 0.6, "source": "гипотеза до первых данных", "source_type": "hypothesis"}, "creatives": ["videos/chase_9x16_15s_en.mp4", "playables/unity-ads/dodge/index.html"]}
+ ],
+ "extra_stops": []
+}

@@ -1,0 +1,28 @@
+{
+  "_about": "Требования сетей. verified = дата сверки с официальной страницей; обновляй через google-play-publisher/scripts/rules_watch.py --set networks. Сеть без verified не считается проверенной.",
+  "google_ads_app": {
+    "verified": "2026-12-01",
+    "source": ["https://support.google.com/google-ads/answer/17091671", "https://support.google.com/google-ads/answer/9981650", "https://support.google.com/google-ads/answer/12771973"],
+    "video": {"ratios": ["16:9", "9:16", "1:1"], "min_s": 10, "max_s": 60, "note": "загрузка через YouTube, до 20 роликов на группу"},
+    "image": {"1.91:1": [600, 314], "4:5": [320, 400], "1:1": [200, 200], "max_mb": 5},
+    "text": {"headline": 30, "description": 90, "each_max": 5},
+    "playable": {"pack": "zip", "max_bytes": 5000000, "max_files": 512, "zips_per_adgroup": 20, "orientation_meta": true, "exitapi": "https://tpc.googlesyndication.com/pagead/gadgets/html5/api/exitapi.js", "muted_before_interaction": true, "local_storage": false, "sandbox": "allow-scripts", "filename_chars": "A-Za-z0-9._-", "not_for": ["preregistration", "engagement"]}
+  },
+  "unity_ads": {
+    "verified": "2026-12-01",
+    "source": ["https://docs.unity.com/en-us/grow/acquire/creatives/playable/specifications", "https://docs.unity.com/en-us/grow/acquire/creatives/video/specifications"],
+    "video": {"ratios": ["16:9", "9:16"], "max_s": 60, "max_mb": 100, "recommended_mb": 10, "vcodec": ["h264"], "ext": ["mp4"], "note": "нужна end card; 30–60 с — бета"},
+    "playable": {"pack": "html", "max_bytes": 4999999, "single_file": true, "mraid": "3.0", "both_orientations": true, "start_after_viewable": true, "open_after_gameplay": true, "reserved_top_bottom": true, "webaudio_primary": true, "min_os": "Android 5 / iOS 13"}
+  },
+  "applovin": {
+    "verified": "2026-12-01",
+    "source": ["https://support.applovin.com/en/growth/promoting-your-apps/welcome-to-applovin/creative-specs-and-guidelines"],
+    "video": {"ratios": ["9:16"], "max_s": 60, "max_mb": 1000, "ext": ["mp4", "mov"]},
+    "playable": {"pack": "html", "max_bytes": 5000000, "single_file": true, "mraid": "2.0", "both_orientations": true, "first_tap_not_store": true, "muted_before_interaction": true, "webgl_fallback": true, "timer_after_interaction": true}
+  },
+  "google_play_listing": {
+    "verified": "2026-12-01",
+    "source": ["https://support.google.com/googleplay/android-developer/answer/9866151"],
+    "video": {"ratios": ["16:9"], "note": "одна ссылка YouTube: public/unlisted, без рекламы и возрастных ограничений; автоплей без звука до 30 с; геймплей в первые 10 с, ≥80% реального опыта"}
+  }
+}

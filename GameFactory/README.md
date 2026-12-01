@@ -16,6 +16,7 @@
 | Визуальный вкус Alex: игры-референсы, жанровые шаблоны графики/анимаций/VFX/UI | [StyleLibrary/](StyleLibrary/README.md) |
 | Анимации и звуки UI | [UIFX/](UIFX/README.md) — 32 эффекта, 43 звука CC0, 5 стилей, демо `npm run demo` |
 | Сторонние скиллы | `~/.claude/skills/` (список и источники — [THIRD_PARTY_SKILLS.md](THIRD_PARTY_SKILLS.md)) |
+| Google Play и реклама: скиллы `google-play-publisher`, `ad-creative-factory`, база рекламы | [docs/google-play/](docs/google-play/integration-map.md), [marketing-intel/](marketing-intel/benchmark-report.md) |
 | Шаблоны проекта и документов | [templates/](templates) → ссылка на `~/.claude/skills/game-project-workflow/templates` |
 | Процесс | [WORKFLOW.md](WORKFLOW.md) |
 | Перенос на другой компьютер | [SETUP_NEW_PC.md](SETUP_NEW_PC.md), `scripts/backup.sh`, `scripts/restore.sh` |
