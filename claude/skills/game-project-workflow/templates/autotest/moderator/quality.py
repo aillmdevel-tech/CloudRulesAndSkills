@@ -36,6 +36,14 @@ HERO_JS = """(mode) => { const g = window.__game, h = g.hero || g.player?.avatar
     if (o.renderOrder !== undefined) o.renderOrder = mode === 'top' ? 9999 : o.__r; }); return true; }"""
 
 
+BOX_JS = """() => { const g = window.__game, cam = g.camera, h = g.hero || g.player?.avatar?.root; if (!h || !cam) return null; let x0 = 9, y0 = 9, x1 = -9, y1 = -9; const v = cam.position.clone();
+  const add = () => { v.project(cam); x0 = Math.min(x0, v.x); x1 = Math.max(x1, v.x); y0 = Math.min(y0, v.y); y1 = Math.max(y1, v.y); };
+  let bones = 0; h.traverse(o => { if (o.isBone) bones++; });
+  h.traverse(o => { if (bones ? o.isBone : o.isMesh) { const bb = !bones && (o.geometry.boundingBox || (o.geometry.computeBoundingBox(), o.geometry.boundingBox));
+    if (!bb) { v.setFromMatrixPosition(o.matrixWorld); add(); } else for (let i = 0; i < 8; i++) { v.set(i & 1 ? bb.max.x : bb.min.x, i & 2 ? bb.max.y : bb.min.y, i & 4 ? bb.max.z : bb.min.z).applyMatrix4(o.matrixWorld); add(); } } });
+  const k = bones ? .45 : .1, px = (x1 - x0) * k + .02, py = (y1 - y0) * k + .02; return [x0 - px, -(y1 + py), x1 + px, -(y0 - py)].map(n => (n + 1) / 2); }"""
+
+
 def _px(pg):
     from PIL import Image
     import io, numpy as np
@@ -46,13 +54,18 @@ def _hero(pg):
     """share of the hero silhouette not covered by scenery: hero hidden vs shown vs drawn on top (hero shadow off: it is not the silhouette)"""
     import numpy as np
     if not pg.evaluate(HERO_JS, 'show'): return None
+    box = pg.evaluate(BOX_JS)
     time.sleep(.4); a = _px(pg); time.sleep(.3); a2 = _px(pg)
-    pg.evaluate(HERO_JS, 'hide'); time.sleep(.5); b = _px(pg)
+    pg.evaluate(HERO_JS, 'hide'); time.sleep(.5); b = _px(pg); time.sleep(.3); b2 = _px(pg)
     pg.evaluate(HERO_JS, 'top'); time.sleep(.8); c = _px(pg)
     pg.evaluate(HERO_JS, 'restore')
-    still = np.abs(a - a2).max(2) < 14
-    shown = (np.abs(a2 - b).max(2) > 26) & still; full = np.abs(c - b).max(2) > 26
-    n = int((full & still).sum())
+    # only the hero's own screen box, only pixels that do not move by themselves (grass, animals, late-loaded scenery)
+    m = np.zeros(a.shape[:2], bool)
+    if box: x0, y0, x1, y1 = box; m[max(0, int(y0 * 360)):max(0, int(y1 * 360) + 1), max(0, int(x0 * 640)):max(0, int(x1 * 640) + 1)] = True
+    else: m[:] = True
+    still = m & (np.abs(a - a2).max(2) < 14) & (np.abs(b - b2).max(2) < 14)
+    shown = (np.abs(a2 - b).max(2) > 26) & still; full = (np.abs(c - b).max(2) > 26) & still
+    n = int(full.sum())
     return {'ratio': round(float((shown & full).sum()) / n, 2) if n > 60 else None, 'frame_pct': round(100 * float(n) / (640 * 360), 2)}
 
 
