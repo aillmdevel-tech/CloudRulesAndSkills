@@ -20,6 +20,9 @@
 - Сохранения только через `bridge.storage`.
 - Interstitial в логических паузах, rewarded с наградой только после `rewarded`, баннер не закрывает кнопки.
 
+## Качество
+`acceptance.md` и `cases.md`; самые частые возвраты — живая страница game-self-check (`rules_watch.py`).
+
 ## Проверка
 - QA Tool: https://developer.playgama.com/qa-tool. Он **не грузит localhost** (Chrome Local Network Access): нужен публичный URL или ручная проверка Alex.
 - Ручное за Alex: interstitial, rewarded, баннер, пауза и звук, живой телефон.

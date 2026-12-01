@@ -11,6 +11,7 @@ description: Use when the user asks to check/test a browser game with the factor
 - **Смоук** `npm run smoke` — «игра вообще работает?» (~30–60 с, PASS/FAIL, exit 0/1, скриншоты `tools/out/smoke/`). Визуал не оценивает.
 - **Модератор** `npm run moderate -- --platform <имя>` — «пройдём модерацию площадки?». Правила `tools/moderator/rules/<площадка>.json`, живой отчёт `docs/moderation/REPORT.md`, вердикт «можно / нельзя отправлять», exit 0/1.
 
+  Приёмка `accept.*` (`quality.py`): первый кадр, подсказка, цель, табличка, обложка, двойники, свежесть правил. Ворота `gate` закрываются доказательством в `docs/moderation/manual.json`; критерии — `playgama-crazy-publisher/references/acceptance.md`. Данные игры — `tools/moderator/game.json` (образец `game.example.json`).
 - **Тесты механик** `npm run mechanics` — «каждая механика делает то, что обещает?» (настроить → действие как игрок → ждать результат в `window.__game`; `tools/mechanics.py`, библиотека `tools/lib/mechanics.py`, кадры `tools/out/mechanics/`).
 - **Первая минута** `npm run first-minute` — первые 120 с новичка: кадры 1…120 с, лист `tools/out/first_minute/sheet.jpg`, события воронки, время загрузки. Затем **холодный взгляд**: сабагент (Agent, без контекста проекта) получает только путь к `sheet.jpg` и промпт из `GameFactory/DESIGN/FIRST_MINUTE.md`; ведущий сверяет ответы со скелетом и пишет `docs/FIRST_MINUTE.md` (таблица PASS/FAIL по порогам). Провалы → `docs/TASKS.md` с секундой и кадром.
 

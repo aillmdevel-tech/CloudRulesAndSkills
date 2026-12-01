@@ -1,9 +1,184 @@
 {
  "platform": "playgama",
  "title": "Playgama",
- "source": "https://wiki.playgama.com/playgama/game-requirements.md (get_game_checklist, 2026-11-07)",
+ "source": "https://wiki.playgama.com/playgama/game-requirements.md (2026-12-01)",
  "note": "Номера — из официальных Game Requirements Playgama. Правила 1.4.x/1.6.6 — только если в заявке выбраны мобильные устройства.",
  "rules": [
+  {
+   "id": "accept.rules-fresh",
+   "title": "Правила площадки сверены с живыми страницами",
+   "type": "auto",
+   "check": "rules_fresh",
+   "needs": [
+    "static"
+   ],
+   "fix": "прочитать изменённые страницы, обновить rules/*.json, затем rules_watch.py accept",
+   "note": "",
+   "params": {
+    "platform": "playgama"
+   }
+  },
+  {
+   "id": "accept.hero-visible",
+   "title": "Старт: герой виден, не за декорацией",
+   "type": "auto",
+   "check": "hero_visible",
+   "needs": [
+    "first"
+   ],
+   "fix": "src/player (точка старта, камера)",
+   "note": "",
+   "gate": true
+  },
+  {
+   "id": "accept.no-giant-sprite",
+   "title": "Табличка или значок не закрывает экран (≤ 12%)",
+   "type": "auto",
+   "check": "no_giant_sprites",
+   "needs": [
+    "first"
+   ],
+   "fix": "затухание спрайта вблизи камеры",
+   "note": "",
+   "gate": true
+  },
+  {
+   "id": "accept.controls-hint",
+   "title": "Старт: управление показано для текущего устройства",
+   "type": "auto",
+   "check": "controls_hint",
+   "needs": [
+    "first"
+   ],
+   "fix": "src/ui/tutorial.ts",
+   "note": ""
+  },
+  {
+   "id": "accept.goal",
+   "title": "Старт: на экране постоянная понятная цель",
+   "type": "auto",
+   "check": "goal_visible",
+   "needs": [
+    "first"
+   ],
+   "fix": "src/ui/tutorial.ts",
+   "note": ""
+  },
+  {
+   "id": "accept.first-minute",
+   "title": "Первая минута пройдена холодным взглядом на текущей сборке",
+   "type": "auto",
+   "check": "first_minute_doc",
+   "needs": [
+    "static"
+   ],
+   "fix": "docs/FIRST_MINUTE.md",
+   "note": ""
+  },
+  {
+   "id": "accept.distinct",
+   "title": "Непохожесть: герой, HUD, обложка, карта, тематика",
+   "type": "auto",
+   "check": "distinct_doc",
+   "needs": [
+    "static"
+   ],
+   "fix": "docs/DISTINCT.md",
+   "note": ""
+  },
+  {
+   "id": "accept.title",
+   "title": "Название своё и одно: <title> = заявка",
+   "type": "auto",
+   "check": "title_own",
+   "needs": [
+    "boot"
+   ],
+   "fix": "index.html, tools/moderator/game.json",
+   "note": ""
+  },
+  {
+   "id": "accept.twins",
+   "title": "В каталогах CG и Playgama нет игры-двойника",
+   "type": "auto",
+   "check": "catalog_twin",
+   "needs": [
+    "static"
+   ],
+   "fix": "сменить сеттинг, название, героя или механику",
+   "note": ""
+  },
+  {
+   "id": "accept.cover",
+   "title": "Обложка: размеры, название, резкость, честность",
+   "type": "auto",
+   "check": "covers_ok",
+   "needs": [
+    "static"
+   ],
+   "fix": "обложка",
+   "note": "",
+   "gate": true,
+   "params": {
+    "platform": "playgama",
+    "sizes": [
+     [
+      1920,
+      1080
+     ],
+     [
+      1080,
+      1920
+     ],
+     [
+      800,
+      800
+     ]
+    ],
+    "noText": false
+   }
+  },
+  {
+   "id": "accept.kids",
+   "title": "Нет позиционирования «для детей»",
+   "type": "auto",
+   "check": "kids_wording",
+   "needs": [
+    "static"
+   ],
+   "fix": "publish/",
+   "note": ""
+  },
+  {
+   "id": "accept.newbies",
+   "title": "3–5 новых игроков без подсказок поняли цель за минуту",
+   "type": "manual",
+   "check": null,
+   "needs": [],
+   "fix": "",
+   "note": "Запись или заметки: кто, секунда первого действия и награды, где растерялся → docs/PLAYTEST.md",
+   "gate": true
+  },
+  {
+   "id": "accept.weak-device",
+   "title": "Слабый ноутбук (Chromebook 4 ГБ) и средний телефон: ≥ 30 FPS, загрузка ≤ 10 с",
+   "type": "manual",
+   "check": null,
+   "needs": [],
+   "fix": "",
+   "note": "Реальное устройство или CDP CPU ×4; цифры и кадр → docs/moderation/weak-device.md",
+   "gate": true
+  },
+  {
+   "id": "accept.cases",
+   "title": "Сверка с 3 ближайшими принятыми играми (references/cases.md)",
+   "type": "manual",
+   "check": null,
+   "needs": [],
+   "fix": "",
+   "note": "Первый кадр, подсказка, цель, обложка рядом: наша не слабее → docs/moderation/cases.md",
+   "gate": true
+  },
   {
    "id": "1.1.1",
    "title": "Игра использует актуальную версию Bridge SDK",
@@ -24,6 +199,15 @@
     "boot"
    ],
    "fix": "src/platform/Platform.ts, index.html, public/playgama-bridge-config.json"
+  },
+  {
+   "id": "1.1.3",
+   "title": "Всё заявленное в заявке (лидерборд, покупки, мультиплеер) есть в игре через Bridge",
+   "type": "manual",
+   "check": null,
+   "needs": [],
+   "fix": "",
+   "note": "Заявляй только то, что есть"
   },
   {
    "id": "1.2.1",
@@ -922,6 +1106,53 @@
    "needs": [],
    "fix": "",
    "note": "Не Unity — не применимо."
+  },
+  {
+   "id": "1.4.7",
+   "title": "Мобильные: нет клавиатурных и мышиных подсказок",
+   "type": "auto",
+   "check": "mobile_no_keys",
+   "needs": [
+    "first"
+   ],
+   "fix": "подсказки по device.type",
+   "note": ""
+  },
+  {
+   "id": "1.5.4",
+   "title": "Десктоп: нет сенсорных кнопок и джойстика",
+   "type": "manual",
+   "check": null,
+   "needs": [],
+   "fix": "",
+   "note": "Схема по device.type, не по ширине"
+  },
+  {
+   "id": "1.5.5",
+   "title": "Pointer lock отпускается в меню, паузе, рекламе",
+   "type": "manual",
+   "check": null,
+   "needs": [],
+   "fix": "",
+   "note": ""
+  },
+  {
+   "id": "4.1.11",
+   "title": "Нет азартных игр, казино, биржевых симуляций",
+   "type": "manual",
+   "check": null,
+   "needs": [],
+   "fix": "",
+   "note": ""
+  },
+  {
+   "id": "4.1.12",
+   "title": "Чат и ники игроков фильтруются",
+   "type": "manual",
+   "check": null,
+   "needs": [],
+   "fix": "",
+   "note": "Нет чата — не применимо"
   }
  ]
 }

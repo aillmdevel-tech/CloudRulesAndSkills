@@ -1,0 +1,7 @@
+{
+  "title": "Hungry Zoo: Throw Food For Animals",
+  "originals": ["Throw Food For Animals"],
+  "twinWords": ["throw food", "feed animals", "hungry zoo"],
+  "ownSlugs": ["hungry-zoo-throw-food-for-animals", "snack-toss-zoo"],
+  "covers": { "crazygames": "publish/covers_final/crazygames_v2", "playgama": "publish/covers_final/playgama" }
+}

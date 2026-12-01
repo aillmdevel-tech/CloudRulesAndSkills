@@ -1,9 +1,204 @@
 {
  "platform": "crazygames",
  "title": "CrazyGames",
- "source": "https://docs.crazygames.com/requirements/intro/ (technical, gameplay, ads, account-integration, quality), прочитано 2026-11-07",
+ "source": "https://docs.crazygames.com/requirements/intro/ (technical, gameplay, ads, account-integration, quality), прочитано 2026-12-01",
  "note": "У CrazyGames нет нумерации требований — id = «раздел.пункт» по заголовкам официальной документации. Режим Full Launch (монетизация) — по умолчанию.",
  "rules": [
+  {
+   "id": "accept.rules-fresh",
+   "title": "Правила площадки сверены с живыми страницами",
+   "type": "auto",
+   "check": "rules_fresh",
+   "needs": [
+    "static"
+   ],
+   "fix": "прочитать изменённые страницы, обновить rules/*.json, затем rules_watch.py accept",
+   "note": "",
+   "params": {
+    "platform": "crazygames"
+   }
+  },
+  {
+   "id": "accept.hero-visible",
+   "title": "Старт: герой виден, не за декорацией",
+   "type": "auto",
+   "check": "hero_visible",
+   "needs": [
+    "first"
+   ],
+   "fix": "src/player (точка старта, камера)",
+   "note": "",
+   "gate": true
+  },
+  {
+   "id": "accept.no-giant-sprite",
+   "title": "Табличка или значок не закрывает экран (≤ 12%)",
+   "type": "auto",
+   "check": "no_giant_sprites",
+   "needs": [
+    "first"
+   ],
+   "fix": "затухание спрайта вблизи камеры",
+   "note": "",
+   "gate": true
+  },
+  {
+   "id": "accept.controls-hint",
+   "title": "Старт: управление показано для текущего устройства",
+   "type": "auto",
+   "check": "controls_hint",
+   "needs": [
+    "first"
+   ],
+   "fix": "src/ui/tutorial.ts",
+   "note": ""
+  },
+  {
+   "id": "accept.goal",
+   "title": "Старт: на экране постоянная понятная цель",
+   "type": "auto",
+   "check": "goal_visible",
+   "needs": [
+    "first"
+   ],
+   "fix": "src/ui/tutorial.ts",
+   "note": ""
+  },
+  {
+   "id": "accept.first-minute",
+   "title": "Первая минута пройдена холодным взглядом на текущей сборке",
+   "type": "auto",
+   "check": "first_minute_doc",
+   "needs": [
+    "static"
+   ],
+   "fix": "docs/FIRST_MINUTE.md",
+   "note": ""
+  },
+  {
+   "id": "accept.distinct",
+   "title": "Непохожесть: герой, HUD, обложка, карта, тематика",
+   "type": "auto",
+   "check": "distinct_doc",
+   "needs": [
+    "static"
+   ],
+   "fix": "docs/DISTINCT.md",
+   "note": ""
+  },
+  {
+   "id": "accept.title",
+   "title": "Название своё и одно: <title> = заявка",
+   "type": "auto",
+   "check": "title_own",
+   "needs": [
+    "boot"
+   ],
+   "fix": "index.html, tools/moderator/game.json",
+   "note": ""
+  },
+  {
+   "id": "accept.twins",
+   "title": "В каталогах CG и Playgama нет игры-двойника",
+   "type": "auto",
+   "check": "catalog_twin",
+   "needs": [
+    "static"
+   ],
+   "fix": "сменить сеттинг, название, героя или механику",
+   "note": ""
+  },
+  {
+   "id": "accept.cover",
+   "title": "Обложка: размеры, название, резкость, честность",
+   "type": "auto",
+   "check": "covers_ok",
+   "needs": [
+    "static"
+   ],
+   "fix": "обложка",
+   "note": "",
+   "gate": true,
+   "params": {
+    "platform": "crazygames",
+    "sizes": [
+     [
+      1920,
+      1080
+     ],
+     [
+      800,
+      1200
+     ],
+     [
+      800,
+      800
+     ]
+    ],
+    "noText": true
+   }
+  },
+  {
+   "id": "accept.kids",
+   "title": "Нет позиционирования «для детей»",
+   "type": "auto",
+   "check": "kids_wording",
+   "needs": [
+    "static"
+   ],
+   "fix": "publish/",
+   "note": ""
+  },
+  {
+   "id": "accept.newbies",
+   "title": "3–5 новых игроков без подсказок поняли цель за минуту",
+   "type": "manual",
+   "check": null,
+   "needs": [],
+   "fix": "",
+   "note": "Запись или заметки: кто, секунда первого действия и награды, где растерялся → docs/PLAYTEST.md",
+   "gate": true
+  },
+  {
+   "id": "accept.weak-device",
+   "title": "Слабый ноутбук (Chromebook 4 ГБ) и средний телефон: ≥ 30 FPS, загрузка ≤ 10 с",
+   "type": "manual",
+   "check": null,
+   "needs": [],
+   "fix": "",
+   "note": "Реальное устройство или CDP CPU ×4; цифры и кадр → docs/moderation/weak-device.md",
+   "gate": true
+  },
+  {
+   "id": "accept.cases",
+   "title": "Сверка с 3 ближайшими принятыми играми (references/cases.md)",
+   "type": "manual",
+   "check": null,
+   "needs": [],
+   "fix": "",
+   "note": "Первый кадр, подсказка, цель, обложка рядом: наша не слабее → docs/moderation/cases.md",
+   "gate": true
+  },
+  {
+   "id": "accept.resubmit",
+   "title": "Повторная подача: заметная переделка, новая заявка",
+   "type": "manual",
+   "check": null,
+   "needs": [],
+   "fix": "",
+   "note": "Таблица «что видел ревьюер → что стало» → docs/moderation/resubmit.md; первая подача: отметь pass с этой пометкой",
+   "gate": true
+  },
+  {
+   "id": "accept.refresh-rate",
+   "title": "Физика и темп одинаковы на 60/144/165 Гц",
+   "type": "manual",
+   "check": null,
+   "needs": [],
+   "fix": "",
+   "note": "Замер хода и броска при разном dt",
+   "gate": true
+  },
   {
    "id": "technical.initial-size",
    "title": "Начальная загрузка ≤ 50 MB (≤ 20 MB — для главной мобильной)",
@@ -171,7 +366,7 @@
    "check": null,
    "needs": [],
    "fix": "src/game/PlayerController.ts",
-   "note": "Проверить вручную на мониторе 144 Гц (фиксированный шаг?)."
+   "note": "См. accept.refresh-rate."
   },
   {
    "id": "gameplay.english",
@@ -217,7 +412,7 @@
     "boot"
    ],
    "fix": "",
-   "note": "Название «+1 Spider Arm» = игра Roblox; визуал частично из слепка."
+   "note": "Автоматика — accept.title, accept.twins, accept.distinct; остаток (ассеты, музыка) оценить вручную."
   },
   {
    "id": "gameplay.fullscreen",
