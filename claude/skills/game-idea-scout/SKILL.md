@@ -48,6 +48,10 @@ If Alex says «сам реши» or does not answer: web = CrazyGames + Playgama
     - Google Play / App Store new trending casual.
     - CrazyGames/Poki «new / trending».
     - Keep only items with a link and a date; no number → «нет данных».
+- **Ledger first (no silent drops).** Every game you collected a number for, or that Alex named, gets a row in `$S/candidates/YYYY-MM-DD-<mode>.tsv` the moment it is collected (columns: `scout_ledger.py` docstring).
+  - Before scoring: `scout_ledger.py known "<name>"`; an earlier report exists → read it and state what changed.
+  - Every row ends with a verdict: full questions + competitors checked on the target, or «нет» with a reason. Deep dives come only after all rows have one.
+  - Before any report or answer: `scout_ledger.py check <ledger> --pool <names.txt>` (names.txt = every game from the collected outputs, dumped by script) exits 0.
 - **Pool:** 15–30 candidates. Drop at once and list in «Отсеяно» with the reason:
   - heavy genres (open world, MMO, extraction, RTS, big story);
   - licensed IP and official events;
