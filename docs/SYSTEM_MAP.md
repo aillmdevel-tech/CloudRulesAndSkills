@@ -14,7 +14,7 @@
 | Утилиты | `~/.local/bin/` | `tools/bin/` (+ `resource-run` создаёт install) |
 | MCP | `~/.claude.json` | `mcp/MCP.md`, `mcp/servers.json`, `mcp/blender/` (аддон) |
 | GameFactory | `<игры>/Rules/GameFactory` | `GameFactory/` |
-| Медиа-референсы | `<игры>/PromoLibrary`, `GameFactory/RobloxLibrary/{refs,media,transcripts}` | репо `GameFactoryMedia`, `scripts/media_sync.sh` |
+| Медиа-референсы | `<игры>/PromoLibrary`, `GameFactory/RobloxLibrary/{refs,media,transcripts}`, `GameFactory/ReferenceNotes/*/storyboard` | репо `GameFactoryMedia`, `scripts/media_sync.sh` |
 | Игры | `<игры>/*` | карта `docs/GAMES.md` |
 | Перенос | — | `BOOTSTRAP.md`, `scripts/install.sh`, `scripts/sync.sh` |
 
@@ -71,6 +71,7 @@
 - CLI: node/npm, git, gh, python3, ffmpeg/ffprobe, yt-dlp, uv/uvx, Blender 5.2; Python Playwright + Chromium, Pillow.
 
 ## 6. GameFactory
+**`KNOWLEDGE.md` — указатель «задача → что открыть»**, вкус и привычки Alex, главные референсы. `ReferenceNotes/` — разборы и раскадровки референсов всех игр (без кода).
 `WORKFLOW.md` (алгоритм), `THREEJS_STACK.md` (three 0.187, postprocessing, N8AO, three.quarks, GSAP, Rapier), `DESIGN/` (конституция, фильтр идеи, скелет, первая минута, воронка, ROBLOX.md), `DesignLibrary/` (разборы игр), `LESSONS/` (bug shield), `MECHANICS/` (механики с тестами), `StyleLibrary/` (вкус Alex + жанры), `UIFX/` (32 эффекта, 43 звука CC0, 5 стилей), `templates/` (CLAUDE проекта, docs, автотесты), `TOKEN_SAVING.md`, `THIRD_PARTY_SKILLS.md`.
 
 ## 7. Перенос

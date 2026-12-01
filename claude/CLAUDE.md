@@ -4,6 +4,7 @@
 
 - GameFactory: `/Users/mac/Downloads/WebAIGames/Rules/GameFactory`
 - Папка игр: `/Users/mac/Downloads/WebAIGames`
+- Где какое знание (вкус Alex, референсы, раскадровки, трейлеры, Roblox): `GameFactory/KNOWLEDGE.md`
 - Облачная копия `aillmdevel-tech/CloudRulesAndSkills` · клон `/Users/mac/Downloads/WebAIGames/Rules/CloudRulesAndSkills`. После изменений настроек синхронизируй согласованные файлы через `scripts/sync.sh --commit` и `github-account-router` в рамках разрешённого Git-процесса. Видео и кадры библиотек → приватный `aillmdevel-tech/GameFactoryMedia` через `scripts/media_sync.sh push|pull`. Оба репо держи приватными.
 
 ## Автоматический выбор скиллов

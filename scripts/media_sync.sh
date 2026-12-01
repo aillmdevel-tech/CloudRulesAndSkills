@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# Reference media (other people's promo videos, covers, Roblox key frames, transcripts) <-> PRIVATE repo GameFactoryMedia.
+# Reference media (other people's promo videos, covers, Roblox key frames, transcripts, storyboard sheets) <-> PRIVATE repo GameFactoryMedia.
 #   scripts/media_sync.sh push   # this machine -> repo (one commit per batch, then git push)
 #   scripts/media_sync.sh pull   # repo -> this machine (adds/updates files, deletes nothing)
-# Analysis only: the media repo must stay private; push refuses otherwise. Per-game references/ are not included.
+# Analysis only: the media repo must stay private; push refuses otherwise. From per-game references/ only storyboard sheets are included.
 set -euo pipefail
 OWNER="aillmdevel-tech"; NAME="GameFactoryMedia"
 C="$HOME/.claude/CLAUDE.md"
@@ -22,6 +22,7 @@ push)
   mkdir -p "$M/PromoLibrary" "$M/RobloxLibrary"
   rsync -a --exclude .DS_Store "$GAMES/PromoLibrary/" "$M/PromoLibrary/"
   for d in refs media transcripts; do [ -d "$GF/RobloxLibrary/$d" ] && rsync -a --exclude .DS_Store "$GF/RobloxLibrary/$d/" "$M/RobloxLibrary/$d/"; done
+  mkdir -p "$M/ReferenceNotes"; "$HOME/.local/bin/resource-run" python3 "$GF/tools/collect_refs.py" --boards "$M/ReferenceNotes"
   if find "$M" -path "$M/.git" -prune -o -type f -size +95M -print | grep .; then echo "ABORT: files above GitHub's 100 MB limit"; exit 1; fi
   # small packs: one big push dies with HTTP 408 on a slow uplink. --no-thin + window 0: media does not delta.
   export GIT_LITERAL_PATHSPECS=1; g config http.postBuffer 104857600; g config pack.window 0; g config gc.auto 0; g config diff.renames false
@@ -50,6 +51,7 @@ pull)
   mkdir -p "$GAMES/PromoLibrary" "$GF/RobloxLibrary"
   rsync -a --update "$M/PromoLibrary/" "$GAMES/PromoLibrary/"
   rsync -a --update "$M/RobloxLibrary/" "$GF/RobloxLibrary/"
-  echo "media -> $GAMES/PromoLibrary, $GF/RobloxLibrary" ;;
+  if [ -d "$M/ReferenceNotes" ]; then mkdir -p "$GF/ReferenceNotes"; rsync -a --update "$M/ReferenceNotes/" "$GF/ReferenceNotes/"; fi
+  echo "media -> $GAMES/PromoLibrary, $GF/RobloxLibrary, $GF/ReferenceNotes" ;;
 *) echo "usage: media_sync.sh push|pull"; exit 1 ;;
 esac

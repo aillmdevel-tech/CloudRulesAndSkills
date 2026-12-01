@@ -6,6 +6,7 @@
 
 | Что | Где |
 |---|---|
+| **Указатель знаний: задача → что открыть, вкус и привычки Alex** | [KNOWLEDGE.md](KNOWLEDGE.md) |
 | Глобальные правила (грузятся в каждой сессии) | `~/.claude/CLAUDE.md` |
 | Собственные скиллы | `~/.claude/skills/{game-project-workflow, game-reference-analysis, levelcopier-asset-pipeline, game-visual-comparison, game-ui-motion-sound, chat-handoff, github-account-router, game-autotest}` |
 | Геймдизайн: конституция, фильтр идеи (15 вопросов), скелет 17 колонок, первая минута, воронка, перенос на Roblox | [DESIGN/](DESIGN/README.md) |

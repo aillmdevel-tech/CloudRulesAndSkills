@@ -1,0 +1,40 @@
+A_1-59_s_bashni.png	туман/дальние холмы	#9DA790	#97A288–#A6B19B	L=0.64	S=0.14
+A_1-59_s_bashni.png	трава сверху (средний план)	#9BAC85	#918D7F–#AFB0A4	L=0.65	S=0.23
+A_1-59_s_bashni.png	бетонная дорожка	#D5D4CB	#CFCFC4–#D8D7CE	L=0.83	S=0.05
+A_1-59_s_bashni.png	машина красная	#AB7A71	#5C5254–#C78B7B	L=0.52	S=0.34
+A_1-59_s_bashni.png	кирпичная стена	#72635C	#685B53–#818280	L=0.40	S=0.19
+A_1-59_s_bashni.png	бассейн	#708992	#4E6067–#7EA2AB	L=0.52	S=0.23
+A_1-59_s_bashni.png	хвоя дальняя	#4F6558	#476052–#A0B190	L=0.37	S=0.22
+SA_0-00_tesla.png	небо (верх)	#CED4DA	#CCD3D8–#D0D6DB	L=0.83	S=0.06
+SA_0-00_tesla.png	холмы	#919F76	#5C815C–#9AA87E	L=0.60	S=0.26
+SA_0-00_tesla.png	трава на свету	#899D62	#758551–#9BB073	L=0.58	S=0.38
+SA_0-00_tesla.png	трава в тени	#415A38	#3B5431–#4D6441	L=0.32	S=0.38
+SA_0-00_tesla.png	медь (акцент)	#BA7F4C	#AA7242–#C08852	L=0.53	S=0.59
+SA_0-00_tesla.png	металл тёмно-зелёный (свет)	#636F5A	#576452–#6C7661	L=0.42	S=0.19
+SA_0-00_tesla.png	бетон кольца	#BAB9B0	#B3B0A9–#D3D2CA	L=0.72	S=0.06
+SA_0-00_tesla.png	ручка рычага чёрная	#323235	#161617–#7A7571	L=0.20	S=0.06
+SA_0-00_tesla.png	рука игрока (свет)	#EAEBE8	#7E8E57–#F3F3F1	L=0.92	S=0.01
+SB_0-31_rychag.png	небо	#C6D2DA	#C5D1D9–#CAD4DC	L=0.82	S=0.09
+SB_0-31_rychag.png	холмы дальние	#9EAB85	#9BA782–#A2AE89	L=0.65	S=0.22
+SB_0-31_rychag.png	трава ближняя	#8B9F64	#7B8C55–#9BAF74	L=0.59	S=0.37
+SB_0-31_rychag.png	бетон площадки (верх)	#C7C3BB	#C4C1B9–#C9C5BD	L=0.77	S=0.06
+SB_0-31_rychag.png	бетон бортика (боковая)	#636662	#51534F–#686B65	L=0.40	S=0.04
+SB_0-31_rychag.png	рычаг светлый металл	#979E9E	#979E9E–#989F9F	L=0.61	S=0.04
+SB_0-31_rychag.png	чёрная резина наконечника	#23282E	#21272C–#2F3439	L=0.15	S=0.24
+SB_0-31_rychag.png	крона дерева	#698751	#435F39–#9EB876	L=0.49	S=0.40
+VX_1-58_giro.png	небо (верх)	#A4C1D7	#A2BFD6–#AAC4D8	L=0.74	S=0.24
+VX_1-58_giro.png	небо (у горизонта)	#BDCEDA	#BCCDD9–#C0CFDB	L=0.80	S=0.13
+VX_1-58_giro.png	металл зелёный (опора)	#6F7A68	#515C4E–#717B69	L=0.46	S=0.15
+VX_1-58_giro.png	холмы	#A7B294	#6E7A63–#D1D6D9	L=0.68	S=0.17
+VX_1-58_giro.png	рука игрока	#F5EFB3	#CFC488–#FEFBD2	L=0.93	S=0.27
+VX_6-44_prostranstvo.png	небо/туман	#D2D6D9	#D0D4D8–#DADADA	L=0.84	S=0.03
+VX_6-44_prostranstvo.png	дальние холмы	#9CA78D	#8F9A80–#A3AD92	L=0.64	S=0.16
+VX_6-44_prostranstvo.png	земля ближняя	#84745B	#786A4F–#8F8068	L=0.46	S=0.31
+VX_6-44_prostranstvo.png	земля средняя	#8E8471	#8B816D–#918775	L=0.52	S=0.20
+VX_6-44_prostranstvo.png	плиты дороги	#D1CEC7	#CDCAC2–#D4D2CA	L=0.81	S=0.05
+VX_6-44_prostranstvo.png	танк зелёный	#22291F	#1D2319–#3B3F2F	L=0.15	S=0.24
+VX_6-44_prostranstvo.png	яма (тень)	#505352	#434A45–#5A5955	L=0.32	S=0.04
+V1_0-28_ploshchad.png	небо (верх)	#297BD4	#2376D2–#2F82D6	L=0.44	S=0.81
+V1_0-28_ploshchad.png	небо (у горизонта)	#A6CCDB	#A0CADA–#ADCEDB	L=0.77	S=0.24
+V1_0-28_ploshchad.png	плитка на свету	#BDAE84	#AD9E77–#D0C296	L=0.68	S=0.30
+V1_0-28_ploshchad.png	манекен свет	#82909E	#5A6F88–#B7B8C8	L=0.56	S=0.18
