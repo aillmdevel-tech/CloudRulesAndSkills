@@ -2,7 +2,7 @@
 """Publisher helper for CrazyGames + Playgama. Run: publisher.py <command> --project DIR. See ../SKILL.md."""
 import argparse, datetime, functools, hashlib, http.server, json, os, re, shutil, subprocess, sys, threading, zipfile
 
-STAGES = ['audit', 'sdk', 'localization', 'promo', 'drafts', 'media_upload', 'alex_playtest', 'local_moderation', 'fixes', 'submit']
+STAGES = ['audit', 'polish', 'covers', 'sdk', 'localization', 'promo', 'drafts', 'media_upload', 'alex_playtest', 'local_moderation', 'fixes', 'submit']
 LANGS = ['en', 'ru', 'es', 'pt-BR', 'tr']
 CHARS = {
     'en': 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789',

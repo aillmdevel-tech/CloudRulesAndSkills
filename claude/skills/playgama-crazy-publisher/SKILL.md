@@ -1,11 +1,11 @@
 ---
 name: playgama-crazy-publisher
-description: Use when Alex wants to take a finished browser game to CrazyGames and Playgama — "/playgama-crazy-publisher", "опубликуй игру на Crazy и Playgama", "оформи игру для площадок", "подготовь к публикации", "заполни кабинеты", "вот иконка и обложка, делай остальное", "отправь на локальную модерацию". Runs the whole cycle from Alex's icon and cover: audit → SDK stage (installs and configures Playgama Bridge and CrazyGames SDK, ads and in-app purchases by platform rules and launch status, a real loading screen) → localization (EN, RU, ES, PT-BR, TR via the platform SDK, fonts, overflow) → promo in a nested session → portal drafts in parallel → media upload → Alex plays → local moderator in a nested session → short per-platform report → fixes → submit only on Alex's explicit yes.
+description: Use when Alex wants to take a browser game to CrazyGames and Playgama or get it accepted there — "/playgama-crazy-publisher", "опубликуй игру на Crazy и Playgama", "оформи игру для площадок", "заполни кабинеты", "вот иконка и обложка, делай остальное", "доведи игру до приёмки", "игру отклонили, доработай", "обработай обложку через ChatGPT", "отправь на локальную модерацию". Runs the whole cycle from Alex's icon and cover: audit → polish to the acceptance bar (first screen, first minute, own mechanic, distinctness) → cover and icon cleaned in ChatGPT → SDK, ads, purchases, loading screen → localization (EN, RU, ES, PT-BR, TR) → promo in a nested session → portal drafts and media upload → Alex plays → local moderator in a nested session → fixes → submit only on Alex's explicit yes.
 ---
 
 # Playgama + CrazyGames Publisher
 
-Alex даёт **иконку и обложку**, всё остальное делаешь ты: от SDK, рекламы и загрузочного экрана до заполненных кабинетов. Пиши по-русски, на «ты», кратко.
+Alex даёт **иконку и обложку**, всё остальное делаешь ты: от доводки игры до приёмки, обработки обложки, SDK и загрузочного экрана до заполненных кабинетов. Пиши по-русски, на «ты», кратко.
 
 Ведущий чат один: держит состояние, локализацию, кабинеты и правки. Промо и модератор идут в отдельных вложенных сессиях. Это единственное разрешённое исключение из правила «сессии сам не запускай».
 
@@ -14,7 +14,7 @@ Alex даёт **иконку и обложку**, всё остальное де
 ~/.local/bin/resource-run /usr/local/bin/python3 ~/.claude/skills/playgama-crazy-publisher/scripts/publisher.py <команда> --project <папка игры>
 ```
 
-Читай по этапу: `references/sdk.md` (этап 1), `references/crazygames.md`, `references/playgama.md`, `references/localization.md`, `references/lessons.md`, `references/acceptance.md`, `references/cases.md` (три последних — обязательно перед этапом 0; `acceptance.md` ещё раз перед этапами 7 и 9), `templates/session-promo.md`, `templates/session-moderator.md`.
+Читай по этапу: `references/polish.md` (0а), `references/covers.md` (0б), `references/sdk.md` (этап 1), `references/crazygames.md`, `references/playgama.md`, `references/localization.md`, `references/lessons.md`, `references/acceptance.md`, `references/cases.md` (три последних — обязательно перед этапом 0; `acceptance.md` ещё раз перед этапами 7 и 9), `templates/session-promo.md`, `templates/session-moderator.md`.
 
 ## Сверка с правилами площадки (этапы 0, 7, 9 и перед любым ответом «пройдём / не пройдём»)
 
@@ -44,8 +44,16 @@ Alex даёт **иконку и обложку**, всё остальное де
 2. `pub init --icon <файл> --cover <файл>` создаёт `publish/STATE.json`.
 3. `pub audit`: SDK-слой, сборки, смоук, модератор, языки, диск, слоты. Плюс таблица `GameFactory/DESIGN/DISTINCT.md` (непохожесть): FAIL в названии, герое, HUD или обложке — сначала решение Alex.
 4. `pub media-check` на иконку и обложку. Мала или с мусором — сразу скажи, но не блокируй остальное.
-5. Сверка правил (выше). `scripts/catalog.py twins --words …`: двойник в каталоге или несколько провалов `acceptance.md` — сначала план переделки и «да» Alex, кабинеты потом. Проект без `tools/moderator/quality.py` и `game.json` — доставь из шаблона (`game-autotest`).
+5. Сверка правил (выше). `scripts/catalog.py twins --words …`. Проект без `tools/moderator/quality.py` и `game.json` — доставь из шаблона (`game-autotest`).
 6. Покажи Alex: что есть, чего нет, одним списком. Спрашивай только то, что нельзя узнать из проекта. Нет смоука или модератора — поставь через `game-autotest`.
+
+### 0а. Доводка до приёмки
+По `references/polish.md`: факты по каждой строке `acceptance.md` → один блок вопросов и план → «да» Alex → пакеты А–Г с показом после А и Б. Этап обязателен: если провалов нет, выход — таблица с доказательствами, без правок. Кабинеты и промо — после закрытия А–В.
+Выход: каждая строка `acceptance.md` ✓ или «ждёт: кто и что»; смоук PASS.
+
+### 0б. Обложка и иконка
+По `references/covers.md`, после пакета А (герой на обложке = герой игры), можно параллельно с В. Готовые файлы Alex без провалов `accept.cover` оставь как есть и скажи об этом.
+Выход: все размеры в `publish/covers_final/<игра>/`, Alex видел лист.
 
 ### 1. SDK, реклама, покупки, загрузочный экран
 По `references/sdk.md`. Интеграция соответствует правилам площадок **и статусу игры** (`STATE.json` → `sdk`: CG basic/full, реклама, покупки).
