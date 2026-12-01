@@ -7,7 +7,10 @@ import os, re, shutil, sys
 from pathlib import Path
 
 GF = Path(__file__).resolve().parent.parent
-GAMES = GF.parent.parent
+_m = re.search(r"^- Папка игр: `(.+?)`", (Path.home() / ".claude/CLAUDE.md").read_text(), re.M)  # GF depth differs per machine
+if not _m:
+    sys.exit("games folder not found in ~/.claude/CLAUDE.md")
+GAMES = Path(_m.group(1))
 OUT = GF / "ReferenceNotes"
 SKIP = {"Rules", "PromoLibrary", "Characters", "CharacterKit", "Enot"}
 TEXT = re.compile(
@@ -48,6 +51,7 @@ if len(sys.argv) > 2 and sys.argv[1] == "--boards":
     print("storyboard sheets:", n)
     sys.exit()
 
+OUT.mkdir(exist_ok=True)
 for g in games():
     for p in walk(g):
         rel = p.relative_to(g).as_posix()
