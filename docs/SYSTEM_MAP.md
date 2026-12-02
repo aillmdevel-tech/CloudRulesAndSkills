@@ -77,7 +77,8 @@
 ## 7. Перенос
 - Забрать изменения с машины: `scripts/sync.sh --commit "что"` → `git push` (аккаунт aillmdevel-tech привязан к клону). sync проверяет секреты и прерывается.
 - Развернуть: по `BOOTSTRAP.md` → `scripts/install.sh --games-dir <папка> --with-mcp --with-media`. Идемпотентен.
-- Не переносится: токены, ключи, логины gh/afk.ai/Playgama, история чатов, `node_modules`, сами игры (у каждой свой репо), LevelCopier (отдельный репо `aillmdevel-tech/LevelCopier`).
+- Диск владельца: `scripts/archive_sync.py push|pull` ↔ приватные `GameFactoryGames` (игры без репо, Characters, CharacterKit) и `GameFactoryRefs` (`references/` всех игр). Большие файлы частями `.gfpart000…`, склеиваются при pull. Установка: `--with-archive`.
+- Не переносится: токены, ключи, логины gh/afk.ai/Playgama, история чатов, `node_modules`, код игр с собственным репо, LevelCopier (отдельный репо `aillmdevel-tech/LevelCopier`).
 
 ## 8. Ограничения
 - Полная установка на втором реальном устройстве не проверялась.

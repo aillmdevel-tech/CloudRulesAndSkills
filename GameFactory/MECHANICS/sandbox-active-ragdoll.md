@@ -41,7 +41,7 @@
 
 ## Код
 - Проект-источник: `Ragdoll Physics` · коммит этапа 1 feel-rework (`git log --grep "Этап 1 feel-rework"`)
-- Файлы: `src/body/motors.ts`, `walker.ts`, `new.ts`, `index.ts` (`FEEL` — числа), `src/feel/{config,fx,index}.ts` (удары), `src/feel/grab.ts` (крюк), хуки в `src/dummy.ts`
+- Файлы: `src/body/motors.ts`, `walker.ts`, `new.ts`, `index.ts` (`FEEL` — числа), `riser.ts` (подъём), `src/feel/{config,fx,index}.ts` (удары), `src/feel/grab.ts` (крюк), хуки в `src/dummy.ts`
 - Зависимости: three 0.187, Rapier 0.21 (raw `jointConfigureMotorModel/Position`, закреплённая версия)
 - Контракт с `window.__game`: `BODY.mode`, `FEEL`, `advance(сек)`, `spawnDummy`, `dummies`, `dummy.ctl.goal/speed`
 
@@ -50,4 +50,4 @@ Node: `tools/body/run.sh all`; браузер: `python3 tools/audit/feel_arena.p
 
 ## Подводные камни
 - `LESSONS/physics.md` (IK ноги в воздухе раскачивает стойку; контакты ног одного тела; внешняя сила при подъёме), `LESSONS/testing.md` (мерить dist, перехват внешних записей).
-- Подъём с опорой на руку этим этапом не решён (заглушка с помощью 0,46 веса).
+- Подъём на руках и ногах без внешней силы — `src/body/riser.ts` (этап 4 feel-rework): перекат → живот → отжим → четвереньки → колено → стопа → стойка; лежит цел 1,45 с (цель 0,5–0,9 не достигнута), подъём 1,30 с, раненый 1,82 с и подлом на колени 0,22 с, внешняя сила 0.

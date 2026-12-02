@@ -4,6 +4,13 @@
 Раскадровки: `<игра>/storyboard/` (приходят через `media_sync.sh pull`; на исходном Mac лежат в самих проектах).
 `MEDIA.md` описывает, что Alex прислал и зачем; сами видео и скриншоты остаются на исходном Mac.
 
+## BarberImpire
+- [docs/spec/COMPETITORS.md](<BarberImpire/docs/spec/COMPETITORS.md>): BarberImpire · аналоги (4 + 2 на YouTube Playables)
+- [docs/spec/ORIGINAL_GAME.md](<BarberImpire/docs/spec/ORIGINAL_GAME.md>): Barber Empire (Roblox): факты об оригинале
+- [docs/spec/PLATFORM_REQUIREMENTS.md](<BarberImpire/docs/spec/PLATFORM_REQUIREMENTS.md>): BarberImpire · требования площадок (CrazyGames, YouTube Playables, Playgama)
+- [docs/spec/VIDEO_BREAKDOWN.md](<BarberImpire/docs/spec/VIDEO_BREAKDOWN.md>): Разбор ролика Quaaacks — Barber Empire
+- [references/transcript/QDs1nsMc4do.txt](<BarberImpire/references/transcript/QDs1nsMc4do.txt>)
+
 ## DO NOT STOP
 - [docs/spec/monster/MONSTER_V2.md](<DO NOT STOP/docs/spec/monster/MONSTER_V2.md>): Монстр v2 «Обочник» — разбор референсов Alex (2026-11-18)
 
@@ -88,6 +95,9 @@
 - [references/library/README.md](<Ragdoll Physics/references/library/README.md>): Эталон ощущения: оглавление и 20 главных моментов
 - [references/library/_audio/VX_transcript.txt](<Ragdoll Physics/references/library/_audio/VX_transcript.txt>)
 
+## SnipeForAnimal
+- [docs/spec/shot1_timing.md](<SnipeForAnimal/docs/spec/shot1_timing.md>): Первый выстрел и вылупление — разбор по таймкодам
+
 ## SpiderArm
 - [docs/ART_SPEC.md](<SpiderArm/docs/ART_SPEC.md>): ART_SPEC — технические требования к арту стиля D (2026-11-20)
 - [docs/research/REFERENCE_ANALYSIS.md](<SpiderArm/docs/research/REFERENCE_ANALYSIS.md>): Reference analysis — сводка (2026-11-05)
@@ -95,6 +105,7 @@
 - [docs/research/REFERENCE_V4_KEYS.md](<SpiderArm/docs/research/REFERENCE_V4_KEYS.md>): V4 — геймплей с клавишами (keyviz), 2026-11-06
 
 ## Survive Your Ideas
+- [docs/research/2026-12-02-analogs.md](<Survive Your Ideas/docs/research/2026-12-02-analogs.md>): Аналоги и паттерны для переработки (2026-12-02, веб-исследование сабагента)
 - [docs/spec/audio/audio.md](<Survive Your Ideas/docs/spec/audio/audio.md>): Звук — оригинал (разбор 2026-11-26)
 - [docs/spec/mechanics/match-loop.md](<Survive Your Ideas/docs/spec/mechanics/match-loop.md>): Матч и слова — оригинал
 - [docs/spec/ui/hud-and-screens.md](<Survive Your Ideas/docs/spec/ui/hud-and-screens.md>): UI — оригинал
@@ -102,4 +113,6 @@
 - [docs/spec/visual/environment.md](<Survive Your Ideas/docs/spec/visual/environment.md>): Окружение — оригинал
 
 ## ThrowSeed
+- [docs/spec/economy/milestones_average.md](<ThrowSeed/docs/spec/economy/milestones_average.md>)
+- [docs/spec/economy/milestones_optimal.md](<ThrowSeed/docs/spec/economy/milestones_optimal.md>)
 - [references/MEDIA.md](<ThrowSeed/references/MEDIA.md>): Медиа-референсы

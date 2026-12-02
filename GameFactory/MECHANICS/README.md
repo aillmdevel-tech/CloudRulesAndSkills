@@ -16,5 +16,6 @@
 ## Индекс
 | Механика | Жанр | Источник | Тест |
 |---|---|---|---|
+| [Подруливание броска через кольца удачи](throw-steered-rings.md) | бросок / симулятор | ThrowForAninals (Feed Animals) | `tests/rings.test.ts` |
 | [Спящий хозяин: шум → погоня → клетка](stealth-sleeping-owner.md) | стелс-кооп (Roblox) | RaccoonGang | сценарии Play (автотеста нет), формулы 62 |
 | [Активный рэгдолл на моторах: стойка, шаг, лестница, падение](sandbox-active-ragdoll.md) | песочница 3D (Rapier) | Ragdoll Physics | `feel_arena --only body`, Node-стенд |

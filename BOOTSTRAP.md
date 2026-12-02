@@ -15,7 +15,7 @@
 
 **Порядок чтения, чтобы работать как на исходной машине:** `docs/SYSTEM_MAP.md` → `claude/CLAUDE.md` → `GameFactory/WORKFLOW.md` →
 `GameFactory/KNOWLEDGE.md` (какое знание где: вкус Alex, референсы, раскадровки, трейлеры, Roblox).
-**Игры не переносятся: не клонируй их и не проси.** `docs/GAMES.md` — справка на случай, если Alex сам попросит игру.
+**Игры с собственным репо не клонируй сам**, только по просьбе Alex (`docs/GAMES.md`). Диск владельца (игры без репо, `Characters/Hero`, `CharacterKit`, все `references/` с исходными видео) — флаг `--with-archive`, см. шаг 3.
 
 ## 1. Клонировать
 Если репо ещё не на диске — склонируй (он приватный, нужен аккаунт **aillmdevel-tech** в `gh`):
@@ -39,6 +39,7 @@ bash <клон>/scripts/install.sh --games-dir <папка игр> --with-mcp --
 официальным `npx skills` (PlayCanvas сразу убирает в `~/.claude/spares`), утилиты в `~/.local/bin`
 (`resource-run` — заглушка, если своей политики нет), Python Playwright + Chromium, зависимости UIFX.
 `--with-media`: видео и кадры референсов в PromoLibrary и RobloxLibrary, раскадровки в ReferenceNotes. cosprite (пиксель-арт) клонируется в `<игры>/Rules/cosprite`.
+`--with-archive`: диск владельца из приватных `GameFactoryGames` (DO NOT STOP, RaccoonGang, NoAsteroid, ThrowSeed, Enot, Characters, CharacterKit; ~3 ГБ) и `GameFactoryRefs` (`references/` всех игр; ~6 ГБ). Нужно ~2× места на время распаковки; уже существующие локальные файлы не перезаписываются. Отдельно: `python3 <клон>/scripts/archive_sync.py pull`.
 `--with-mcp`: MCP blender, afk-rig и Roblox Studio (если Studio установлена) + аддон в Blender. Playgama MCP — вручную по `mcp/MCP.md`, когда понадобится.
 Если что-то упало — исправь причину и перезапусти (скрипт идемпотентный).
 Ежедневная разведка идей (по желанию Alex): `sed "s#/Users/mac#$HOME#g" ~/.claude/skills/game-idea-scout/scripts/com.gamefactory.scout.plist > ~/Library/LaunchAgents/com.gamefactory.scout.plist && launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.gamefactory.scout.plist` (снимки Steam/Roblox/YouTube в 10:00).
@@ -56,10 +57,11 @@ bash <клон>/scripts/install.sh --games-dir <папка игр> --with-mcp --
 ## 5. Дальше (обновления)
 - Изменения пришли из репо: `git -C <клон> pull && bash <клон>/scripts/install.sh --skip-playwright`.
 - Изменились видео и кадры: `bash <клон>/scripts/media_sync.sh push` (на другой машине `pull`).
+- Изменились игры без репо, герой или `references/`: `python3 <клон>/scripts/archive_sync.py push` (только новое и изменённое; на другой машине `pull`).
 - Изменили правила/скиллы на этой машине: `bash <клон>/scripts/sync.sh --commit "что изменилось" && git -C <клон> push`
   (правило уже есть в CLAUDE.md — Claude делает это сам).
 
 ## Чего нет в репо (и не должно быть)
-Исходные видео и скриншоты из `references/` отдельных игр (~5 ГБ; их разборы и раскадровки есть) и `Characters/Hero`, `CharacterKit` (на Hero ссылается `character-animation`): переносятся диском.
-Токены, пароли, ключи API, логины `gh` / afk.ai / Playgama (входишь сам при первом вызове), история чатов, `node_modules`, сами игры (у каждой свой репо — `gh repo clone`). LevelCopier — отдельный приватный репо
+Исходники `references/`, игры без репо, `Characters/Hero`, `CharacterKit` — не здесь, а в `GameFactoryGames` / `GameFactoryRefs` (`--with-archive`).
+Токены, пароли, ключи API, логины `gh` / afk.ai / Playgama (входишь сам при первом вызове), история чатов, `node_modules`, код игр с собственным репо (`gh repo clone`). LevelCopier — отдельный приватный репо
 `aillmdevel-tech/LevelCopier`, ставится по запросу.

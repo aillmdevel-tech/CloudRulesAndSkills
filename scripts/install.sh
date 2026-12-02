@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Deploy Alex's Claude Code setup from this repo onto THIS machine (macOS / Linux; Windows: Git Bash/WSL).
-#   scripts/install.sh [--games-dir DIR] [--with-mcp] [--with-media] [--skip-third-party] [--skip-playwright]
+#   scripts/install.sh [--games-dir DIR] [--with-mcp] [--with-media] [--with-archive] [--skip-third-party] [--skip-playwright]
+#   --with-archive: owner disk from private GameFactoryGames + GameFactoryRefs (~9 GB; needs ~2x free space while unpacking)
 #   --with-mcp (= old --with-blender-mcp): Blender MCP + its Blender addon, afk-rig MCP
 # Defaults: games dir = ~/WebAIGames, GameFactory = <this repo>/GameFactory (used in place, so edits
 # can be committed back with scripts/sync.sh).
@@ -8,10 +9,10 @@
 set -euo pipefail
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
 C="$HOME/.claude"
-GAMES="$HOME/WebAIGames"; BLENDER=0; TP=1; PW=1; MEDIA=0
+GAMES="$HOME/WebAIGames"; BLENDER=0; TP=1; PW=1; MEDIA=0; ARCHIVE=0
 while [ $# -gt 0 ]; do case "$1" in
   --games-dir) GAMES="$2"; shift 2 ;; --with-mcp|--with-blender-mcp) BLENDER=1; shift ;;
-  --skip-third-party) TP=0; shift ;; --skip-playwright) PW=0; shift ;; --with-media) MEDIA=1; shift ;;
+  --skip-third-party) TP=0; shift ;; --skip-playwright) PW=0; shift ;; --with-media) MEDIA=1; shift ;; --with-archive) ARCHIVE=1; shift ;;
   *) echo "unknown arg $1"; exit 1 ;; esac; done
 GAMES="${GAMES/#\~/$HOME}"; GF="$REPO/GameFactory"
 for t in git python3; do command -v $t >/dev/null || { echo "missing: $t"; exit 1; }; done
@@ -95,6 +96,8 @@ fi
 
 # 4c. reference media from the private repo (needs gh login aillmdevel-tech)
 if [ "$MEDIA" = 1 ]; then bash "$REPO/scripts/media_sync.sh" pull || echo "WARN: media not pulled (gh auth login as aillmdevel-tech, then scripts/media_sync.sh pull)"; fi
+# 4d. owner disk: games without own repo, Characters, CharacterKit, references/ of all games
+if [ "$ARCHIVE" = 1 ]; then python3 "$REPO/scripts/archive_sync.py" pull || echo "WARN: archive not pulled (gh auth login as aillmdevel-tech, then python3 scripts/archive_sync.py pull)"; fi
 
 # 5. tools
 if [ "$PW" = 1 ]; then
