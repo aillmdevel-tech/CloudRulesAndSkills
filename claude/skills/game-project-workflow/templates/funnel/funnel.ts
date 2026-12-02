@@ -1,14 +1,19 @@
 // Player funnel (GameFactory/DESIGN/FUNNEL.md). Copy to src/funnel.ts, import once in main.ts:
 //   import { funnel } from './funnel';  funnel.attach(window.__game);
 // In game code: funnel.mark('first_action') — each step counts once per session; goal_* / rewarded_* any time.
+// funnel.beat('dodge') — every player decision or meaningful feedback (choice, dodge, pickup, hit, reward, near-miss).
+//   first_minute.py measures «dead time» = the longest gap between beats/inputs (CONSTITUTION §4, GATES G3).
+// Match games also mark: gameplay_start (real play, not lobby), first_danger_seen, first_death {cause}, first_win, meta_seen.
 // Nothing leaves the browser until funnel.onEvent is set (own analytics or a platform's, after Alex's OK).
 export type FunnelEvent = { name: string; t: number; data?: Record<string, unknown> };
 const KEY = 'gf_funnel_v1';
-const ONCE = new Set(['first_frame', 'first_input', 'first_action', 'first_result', 'first_reward', 'next_goal_seen', 'loop_done']);
+const ONCE = new Set(['first_frame', 'first_input', 'gameplay_start', 'first_action', 'first_result', 'first_reward', 'next_goal_seen',
+  'first_danger_seen', 'first_death', 'first_win', 'loop_done', 'meta_seen']);
 const t0 = performance.now();
 
 class Funnel {
   events: FunnelEvent[] = [];
+  beats: [number, string][] = [];   // session-only, not stored: for dead-time measurement
   onEvent: ((e: FunnelEvent) => void) | null = null;
   private seen = new Set<string>();
 
@@ -34,6 +39,8 @@ class Funnel {
     if (import.meta.env?.DEV) console.debug('[funnel]', name, e.t, data ?? '');
     try { this.onEvent?.(e); } catch { /* analytics must never break the game */ }
   }
+
+  beat(kind: string) { if (this.beats.length < 5000) this.beats.push([Math.round(this.now() * 10) / 10, kind]); }
 
   attach(game: Record<string, unknown> | undefined) { if (game) game.funnel = this; }
 

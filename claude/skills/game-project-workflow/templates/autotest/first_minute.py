@@ -2,12 +2,17 @@
 Usage (project): python3 tools/first_minute.py [--url URL] [--dev] [--no-build] [--secs 120]
 Actions: tools/first_minute.actions.json = [{"t": 2, "do": "click", "x": 640, "y": 360},
   {"t": 4, "do": "hold", "key": "KeyW", "ms": 1500}, {"t": 8, "do": "key", "key": "KeyE"}] — like a newbie, no dev commands.
-Output: tools/out/first_minute/{t###.png, sheet.jpg, report.json}. Then the lead runs the cold-read subagent on sheet.jpg."""
+Output: tools/out/first_minute/{t###.png, sheet.jpg, report.json} + an automatic verdict against DESIGN/GATES.md G3
+(thresholds below; a project may override them in tools/first_minute.gates.json, e.g. {"dead_time": 6}).
+Then the lead runs the cold-read subagent on sheet.jpg. Exit 1 when a measured threshold fails."""
 import argparse, json, os, sys, time
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), 'lib'))
 from harness import ROOT, Server, Session, build, sync_playwright
 
-MARKS = [1, 3, 10, 20, 30, 45, 60, 90, 120]
+MARKS = [1, 3, 5, 10, 15, 20, 30, 45, 60, 90, 120]
+# seconds after first_frame (DESIGN/GATES.md G3); None = only reported
+GATES = {'load': 5, 'gameplay_start': 5, 'first_action': 10, 'first_result': 15, 'first_reward': 30,
+         'first_danger_seen': 30, 'next_goal_seen': 60, 'loop_done': 120, 'dead_time': 8}
 ap = argparse.ArgumentParser()
 ap.add_argument('--url'); ap.add_argument('--dev', action='store_true'); ap.add_argument('--no-build', action='store_true')
 ap.add_argument('--secs', type=int, default=120)
@@ -50,6 +55,7 @@ def go(url):
                     p = os.path.join(out, f't{marks[mi]:03d}.png'); s.shot(p); rep['frames'].append([marks[mi], p]); mi += 1; continue
                 time.sleep(0.05)
             rep['funnel'] = s.pg.evaluate('() => window.__game && window.__game.funnel ? window.__game.funnel.events : null')
+            rep['beats'] = s.pg.evaluate('() => window.__game && window.__game.funnel && window.__game.funnel.beats || null')
             rep['errors'] = s.errors[:10]
         finally:
             s.close()
@@ -69,9 +75,40 @@ try:
     sheet.save(os.path.join(out, 'sheet.jpg'), quality=82); rep['sheet'] = os.path.join(out, 'sheet.jpg')
 except ImportError:
     print('note: Pillow missing — no sheet.jpg')
-json.dump(rep, open(os.path.join(out, 'report.json'), 'w'), indent=1, ensure_ascii=False)
 ev = {e['name']: e['t'] for e in (rep['funnel'] or [])}
 print(f"load {rep.get('load_s')} s · frames {len(rep['frames'])} · console errors {len(rep['errors'])}")
 for k in ('first_frame', 'first_input', 'first_action', 'first_result', 'first_reward', 'next_goal_seen', 'loop_done'):
     print(f'  {k:15s} {ev.get(k, "—")}')
 print('sheet:', rep.get('sheet', '—'))
+
+gp = os.path.join(ROOT, 'tools', 'first_minute.gates.json')
+if os.path.exists(gp): GATES.update(json.load(open(gp)))
+ff = ev.get('first_frame', 0)
+verdict, fail = [], False
+def row(name, val, lim):
+    global fail
+    ok = None if val is None or lim is None else val <= lim
+    if ok is False: fail = True
+    verdict.append({'gate': name, 'value': val, 'limit': lim, 'ok': ok})
+row('load', rep.get('load_s'), GATES['load'])
+for k in ('gameplay_start', 'first_action', 'first_result', 'first_reward', 'first_danger_seen', 'next_goal_seen', 'loop_done'):
+    row(k, round(ev[k] - ff, 1) if k in ev else None, GATES.get(k))
+if rep.get('beats') is not None:
+    start = ev.get('gameplay_start', ev.get('first_action'))
+    ts = sorted(t for t, _ in rep['beats'] if start is None or t >= start)
+    end = (start or 0) + a.secs - 5
+    ts = [t for t in ts if t <= end]
+    gaps = [b - a_ for a_, b in zip([start or 0] + ts, ts + [end])] if start is not None else []
+    row('dead_time', round(max(gaps), 1) if gaps else None, GATES['dead_time'])
+for k in ('gameplay_start', 'first_action', 'first_result', 'first_reward', 'next_goal_seen', 'loop_done'):
+    if k not in ev and GATES.get(k) is not None and k != 'loop_done':
+        fail = True; next(v for v in verdict if v['gate'] == k)['ok'] = False   # never happened in the window = FAIL
+if rep['funnel'] is None: print('FAIL: window.__game.funnel not attached — copy templates/funnel/funnel.ts (DESIGN/FUNNEL.md)'); fail = True
+rep['verdict'] = verdict
+json.dump(rep, open(os.path.join(out, 'report.json'), 'w'), indent=1, ensure_ascii=False)
+print('G3 first-minute gates:')
+for v in verdict:
+    mark = '—' if v['ok'] is None else ('PASS' if v['ok'] else 'FAIL')
+    print(f"  {mark:4s} {v['gate']:17s} {v['value'] if v['value'] is not None else 'нет'} (≤ {v['limit']})")
+print('VERDICT:', 'FAIL' if fail else 'PASS (measured part) — next: cold read of sheet.jpg')
+sys.exit(1 if fail else 0)

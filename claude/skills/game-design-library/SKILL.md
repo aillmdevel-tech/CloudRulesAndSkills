@@ -20,7 +20,7 @@ Library: `<GameFactory>/DesignLibrary` (path from `~/.claude/CLAUDE.md`). Read i
 7. `python3 DesignLibrary/tools/index.py`. Report to Alex in ≤10 lines: cards added, top 3 new patterns/hooks, what this means for current projects.
 
 ## Mode 2: consult (other skills call this)
-For a project idea or skeleton: by genre and key words, `grep` `INDEX.md`, `mechanics/<жанр>.md`, `PATTERNS.md`, `HOOKS.md`, `BUNDLES.md`; return 3–5 similar games with online and why alive/dead, and the patterns that close [пробел] columns of `docs/GAME_SKELETON.md`, each with a `[[link]]`. Never present a pattern as proven if it has one source.
+For a project idea or skeleton: by genre and key words, `grep` `INDEX.md`, `mechanics/<жанр>.md`, `PATTERNS.md`, `HOOKS.md`, `BUNDLES.md`, and the researched benchmark `benchmark/GAMES.md` (54 hits with ids W/M/R) + `benchmark/PATTERNS.md` (43 cross-genre patterns, publisher-note answers in 30–43); return 3–5 similar games with online and why alive/dead, and the patterns that close [пробел] columns of `docs/GAME_SKELETON.md`, each with a `[[link]]`. Never present a pattern as proven if it has one source.
 
 ## Mode 3: our games after launch
 `games/our-<slug>.md` with funnel numbers (`DESIGN/FUNNEL.md`), the biggest drop and the change made. Lessons that hold across games are proposed for `CONSTITUTION.md` (Alex approves).

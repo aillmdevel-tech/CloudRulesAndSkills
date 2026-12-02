@@ -9,6 +9,9 @@
 | Вкус Alex: какие игры нравятся и почему | `GF/StyleLibrary/TASTE.md` (14 игр Steam) | `StyleLibrary/games/<игра>/CARD.md` + `img/`, `genres/` |
 | Что Alex нравится в игре своими словами | `GF/ReferenceNotes/Ragdoll Physics/docs/reference/hyper-realistic-ragdoll/2026-11-27_alex-voice-likes.md` | `GF/DesignLibrary/games/` (записи с голосом, строки «Alex сказал») |
 | Придумать или проверить идею | `GF/DESIGN/CONSTITUTION.md`, `IDEA_FILTER.md` | `GF/DesignLibrary/` (PATTERNS, HOOKS, BUNDLES, `scout/`), скилл `game-idea-scout` |
+| Правила жанра, площадки, ворота качества | `GF/DESIGN/GENRES.md`, `PLATFORMS.md`, `GATES.md` | `GF/DESIGN/PERFORMANCE.md`, `META.md`, `FIRST_MINUTE.md` |
+| Как устроены успешные игры порталов, мобилок, Roblox (FTUE, ядро, мета, монетизация, перф) | `GF/DesignLibrary/benchmark/PATTERNS.md` | `benchmark/GAMES.md` (таблица игр), `SOURCES.md`, `raw/` |
+| Игра тормозит или мыльная | `GF/DESIGN/PERFORMANCE.md` (бюджет, алгоритм) + `templates/autotest/perf_phone.py` | скилл `threejs-debug-profiler`, `GF/LESSONS/threejs.md` |
 | Вести игру от идеи до релиза | `GF/WORKFLOW.md` | скилл `game-project-workflow` |
 | Игра в Roblox | скилл `roblox-game-builder` + `SK/roblox-game-builder/references/` (советы авторов, реклама, live ops, кейсы) | `GF/DESIGN/ROBLOX.md`, затем 34 скилла `roblox-*` по этапу |
 | Как выглядят, затягивают и зарабатывают топ-игры Roblox | `GF/RobloxLibrary/STYLE.md` | `REFS.md` → кадры `refs/`, `notes/` (разборы каналов), `transcripts/` |
@@ -43,5 +46,5 @@
 | Хоррор на смене, проверка гостей | Animal Hospital (Roblox; механики, гайды thespike.gg, bloxguidesgg.com), Shift At Midnight (стиль) | `StyleLibrary/games/shift-at-midnight` |
 
 ## Чего здесь нет
-Код и планы игр, исходные видео из `references/` отдельных игр. Если разбор ссылается на такой файл, работай по тексту и раскадровке; исходник попроси у Alex.
+Код и планы игр, исходные видео из `references/` отдельных игр. Они в приватных `GameFactoryGames` / `GameFactoryRefs`: `python3 <CloudRulesAndSkills>/scripts/archive_sync.py pull` (~9 ГБ). Если их нет на диске, работай по тексту и раскадровке.
 Записи в `ReferenceNotes` датированы: это факты о референсах, а не текущие правила. Правила — `~/.claude/CLAUDE.md` и `WORKFLOW.md`.

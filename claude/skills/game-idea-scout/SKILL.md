@@ -7,7 +7,7 @@ description: Use when Alex wants ideas for the next game or trend research — "
 
 Principle: a trailer or game that takes off is a free test of a fantasy; the same fantasy with our loop ships in days. The best idea = **proven demand somewhere + free space on the target platform + one clear action + fast MVP**.
 
-Paths: `<GameFactory>` from `~/.claude/CLAUDE.md`; `S=<GameFactory>/DesignLibrary/scout`. Scripts in `~/.claude/skills/game-idea-scout/scripts/`, always via `~/.local/bin/resource-run /usr/local/bin/python3 <script>` (exit 75 = slots busy, wait and retry). Long output → file in the scratchpad, read only the summary. Filter: `<GameFactory>/DESIGN/IDEA_FILTER.md`, constitution `DESIGN/CONSTITUTION.md` (formula, 20 bans, web vs Roblox table), taste `StyleLibrary/TASTE.md`, similar games `DesignLibrary/` (consult mode of `game-design-library`).
+Paths: `<GameFactory>` from `~/.claude/CLAUDE.md`; `S=<GameFactory>/DesignLibrary/scout`. Scripts in `~/.claude/skills/game-idea-scout/scripts/`, always via `~/.local/bin/resource-run /usr/local/bin/python3 <script>` (exit 75 = slots busy, wait and retry). Long output → file in the scratchpad, read only the summary. Filter: `<GameFactory>/DESIGN/IDEA_FILTER.md`, constitution `DESIGN/CONSTITUTION.md` (formula, 10 laws, 28 bans, web vs Roblox table), genre rules `DESIGN/GENRES.md`, platforms `DESIGN/PLATFORMS.md`, benchmark `DesignLibrary/benchmark/GAMES.md` + `PATTERNS.md`, taste `StyleLibrary/TASTE.md`, similar games `DesignLibrary/` (consult mode of `game-design-library`).
 
 ## Collected automatically every day
 launchd `com.gamefactory.scout`, 10:00, `scripts/daily.sh` (log `$S/snapshots/daily.log`):
@@ -102,7 +102,7 @@ How to read it:
 - **«забито»:** only with a new verb or fantasy, otherwise reject.
 
 ## Step 4. Filter and rank
-- **15 questions** (0/1/2 with one line of evidence). Any of 1–3 = 0 → out (or fix the fantasy/action and re-score). Check the 20 bans: 1, 2, 3, 8, 14 and 18 kill most ideas.
+- **15 questions** (0/1/2 with one line of evidence). Any of 1–3 = 0 → out (or fix the fantasy/action and re-score). Check the 28 bans: 1, 2, 3, 8, 9, 14, 18 and 23 kill most ideas; question 7 needs a meta between matches (`DESIGN/META.md`).
 - **Final score** = questions 4–15 (0–24) + demand (0–6: +2 per independent source where the fantasy grows) + gap (Roblox: the diagnosis table; web: пусто +4, лидер +2, забито −4) + speed (MVP ≤ 5 d +3, ≤ 10 d +1).
 - **Web fit:** one input, ≤ 5 s load, single-player, rewarded-ad points.
 - **Roblox fit:** friends value, visible status/envy, impatience to sell.

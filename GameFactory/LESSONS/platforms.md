@@ -11,14 +11,14 @@
 - Симптом: ✗ по версии Bridge, title и подключению CrazyGames.
 - Причина: старый Playgama Bridge, title по умолчанию, CrazyGames не через Bridge.
 - Фикс: Bridge 2.4.4, свой title, CrazyGames через Bridge.
-- Правило: перед модерацией — актуальная версия Bridge, title игры, площадки через Bridge (`playgama-crazy-publisher`, этап SDK).
+- Правило: перед модерацией — актуальная версия Bridge (на 2026-12-02 — v2.5.0, сверять с changelog), title игры. Сборка CrazyGames — на CrazyGames SDK v3 (`templates/sdk/vite.snippet.ts`, режим `crazygames`), Playgama — на Bridge; Playgama сейчас сам на CrazyGames не публикует (`DESIGN/PLATFORMS.md`).
 - Проверка: модератор `game-autotest` по обеим площадкам.
 
 ### 2026-11 · DO NOT STOP · звук при скрытой вкладке
 - Симптом: игра играет звук в фоне вкладки (нарушение правил площадок).
 - Причина: не было обработки `visibilitychange`.
 - Фикс: пауза и тишина при скрытой вкладке.
-- Правило: в каждой игре `visibilitychange` → пауза + mute; то же на рекламе.
+- Правило: пауза + тишина при уходе со вкладки и на рекламе — через событие адаптера площадки: Яндекс `game_api_pause`, YouTube только `onPause/onResume` (Page Visibility API там запрещён), CrazyGames сам вызывает Stop — `visibilitychange` в адаптере web/Playgama; на iOS ещё `AudioContext.resume()` внутри жеста игрока (`DESIGN/PLATFORMS.md`, конфликты).
 - Проверка: проба модератора `pause`.
 
 ### 2026-12 · Hungry Zoo · отказ CrazyGames «overall quality»

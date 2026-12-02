@@ -49,7 +49,7 @@ At least 10 drafts, at least 2 from each of the moves of step 4 where the roots 
 Then `scout_compete.py "<3+ kw>" --roblox-only` for all drafts, gate «Small online» from SKILL.md. Drop «забито» and «узкая ниша» into the report's «Отсеяно».
 
 ## 6. Judge and store
-For the survivors fill every field (all 15 questions with evidence, 20 bans, online chain in `retention` and `risks`), then `add FILE.json`. The script refuses an idea without references, derivation, dated numbers or a question. Rules:
+For the survivors fill every field (all 15 questions with evidence, 28 bans, online chain in `retention` and `risks`), then `add FILE.json`. The script refuses an idea without references, derivation, dated numbers or a question. Rules:
 - `refs`: 2–4 games, what to take and what not; one of them a small competitor with the lesson why it stayed small.
 - `derived`: facts → step of thought → idea, so Alex can argue with it.
 - `sources`: the pages whose number is the demand proof; the script tracks Roblox and Steam ones.

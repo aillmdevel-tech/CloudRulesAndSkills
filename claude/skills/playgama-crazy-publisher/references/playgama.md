@@ -15,9 +15,10 @@
 - У черновика нет тестовой ссылки. Для телефона подними LAN-сервер с **тем же zip** (`preview_start` с конфигом вида `pg-lan`: `python3 -m http.server` на 0.0.0.0, IP Mac в сети) и проверь ссылку сам, прежде чем дать Alex.
 
 ## Сборка и SDK
-- Bridge локально, без CDN. `initialize` до игры, `game_ready` после загрузки мира, `gameplay_started/stopped`.
+- Bridge v2.5.0+ (01.12.2026) локально (`playgamaBridge({ mode: 'local' })`) — наш выбор ради офлайн-архива; площадка рекомендует CDN, локальная сборка разрешена. `initialize` до игры, `game_ready` после загрузки мира, `gameplay_started/stopped`.
 - Язык из `bridge.platform.language`, звук из `isAudioEnabled` + `AUDIO_STATE_CHANGED`, пауза на рекламу и `PAUSE_STATE_CHANGED`.
 - Сохранения только через `bridge.storage`.
+- Жёсткие пункты Requirements: звук обязателен — музыка и SFX файлами ogg/mp3, звук, синтезированный кодом, не принимают (3.3.1–3.3.3), кнопка mute обязательна; внешняя аналитика (GA4 и т. п.) запрещена, только `analytics` Bridge (1.2.4); Esc не использовать (1.5.2); пик памяти на старте < 2 ГБ (1.3.3), архив ≤ 300 МБ (1.3.1); иконки — не эмодзи; interstitial обязателен, частоту решает Bridge (`minimumDelayBetweenInterstitial` 60 с), своих кулдаунов нет; rewarded-оживление не чаще раза за попытку. Источник и URL — `GameFactory/DesignLibrary/benchmark/raw/platforms.md`.
 - Interstitial в логических паузах, rewarded с наградой только после `rewarded`, баннер не закрывает кнопки.
 
 ## Качество
