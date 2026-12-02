@@ -8,7 +8,9 @@ description: Use after the materials of a new or big-stage game project are stud
 Visual stage that always comes BEFORE gameplay logic. Output: checkpoint A of the MVP (`game-project-workflow` §7) — the starting zone in the approved style in Blender + exported GLB + an engine screenshot beside the Steam reference. Coordinates other skills; does not replace them.
 
 ## Rules
-- Main reference = the game/video/screenshots Alex gave (usually Roblox). It gets the biggest weight. Closeness applies to mechanics, game feel, camera behaviour, pacing and effects; everything visible (name, character, HUD, map plan, patterns, icon) is our own and passes `GameFactory/DESIGN/DISTINCT.md` (own models/assets, no ripped files). Do NOT simplify or drift to a looser style unless Alex picks it in step 2.
+- Main reference = the game/video/screenshots Alex gave. It is the target for the look as well as the feel: composition, proportions, camera, style, detail, HUD, menus, animation, VFX — as close as possible; every departure is Alex's decision. Name, logo, model and texture files are our own. `GameFactory/DESIGN/DISTINCT.md` is a risk report for Alex at style freeze; the look changes for it only if he chooses.
+- One package per turn: open the reference frames (again after compaction) → build one sample → sheet «reference | ours» via SendUserFile → Alex's «да» → the rest.
+- Visible models are detailed in Blender to the bar in [references/blender-rules.md](references/blender-rules.md).
 - The lead does map, location, models, style and camera itself; delegation rules: [references/delegation.md](references/delegation.md). Model and effort are Alex's choice.
 - Facts vs guesses: mark every gap in the reference as a hypothesis in `docs/ART_SPEC.md`.
 - Owner files (LevelCopier dumps, provided GLB) stay untouched; work on derived copies.
@@ -22,12 +24,12 @@ Read `GameFactory/StyleLibrary/README.md`, `TASTE.md` and the genre template clo
 2. Original game named by Alex: research it on the web (store page, wiki, gameplay), record in `docs/REFERENCE_ANALYSIS.md`: core look, palette, proportions, UI structure, camera.
 3. Extract numbers where possible: character height vs props/doors, camera FOV/angle, palette (5–8 hex), outline/shading style, UI layout grid.
 
-## 2. Adaptation = the approved Steam game
-The Steam board from §0 is the set of adaptation options: gameplay, elements, VFX and character behaviour follow the Roblox original; the look follows the one Steam game Alex approves. Record the pick in `docs/DECISIONS.md`.
+## 2. Style target
+Gameplay, elements, VFX and character behaviour follow Alex's reference. The look follows it too; the Steam board from §0 offers alternatives beside it, and Alex picks. Record the pick in `docs/DECISIONS.md`.
 
 ### Style freeze
-1. Check 0 (`DESIGN/DISTINCT.md`) on the board and text: PASS.
-2. Three variants of the SAME frame (one hero, one building or prop, ground, light, HUD mock): Blender viewport/EEVEE, 800 px, no beauty renders. For Roblox the frame is taken in Studio: Blender light does not survive the import.
+1. Check 0 (`DESIGN/DISTINCT.md`) on the board and text: show Alex each FAIL row with its risk (platform may reject); record his choice in `docs/DECISIONS.md`.
+2. Three variants of the SAME frame (one hero, one building or prop, ground, light, HUD mock), variant A as close to his reference as possible, each beside the reference frame: Blender viewport/EEVEE, 800 px, no beauty renders. For Roblox the frame is taken in Studio: Blender light does not survive the import.
 3. Alex says «да» to one → `docs/DECISIONS.md`: «СТИЛЬ ЗАМОРОЖЕН <date>, <frame path>»; frame copied to `docs/style/FROZEN.jpg`.
 4. Mass modelling starts after this line exists. A later wish to change the style → tell Alex in one line what gets redone (models, screens, days), change after his «да», write the new freeze line.
 

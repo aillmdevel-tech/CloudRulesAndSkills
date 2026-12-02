@@ -11,6 +11,9 @@
 - [docs/spec/VIDEO_BREAKDOWN.md](<BarberImpire/docs/spec/VIDEO_BREAKDOWN.md>): Разбор ролика Quaaacks — Barber Empire
 - [references/transcript/QDs1nsMc4do.txt](<BarberImpire/references/transcript/QDs1nsMc4do.txt>)
 
+## CheatDuringTheTest
+- [docs/ART_SPEC.md](<CheatDuringTheTest/docs/ART_SPEC.md>): Art spec — «Pssst! Exam Day» (стиль А «Тёплая глина»)
+
 ## DO NOT STOP
 - [docs/spec/monster/MONSTER_V2.md](<DO NOT STOP/docs/spec/monster/MONSTER_V2.md>): Монстр v2 «Обочник» — разбор референсов Alex (2026-11-18)
 

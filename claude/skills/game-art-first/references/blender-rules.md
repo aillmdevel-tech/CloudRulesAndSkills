@@ -9,6 +9,13 @@ Start: `get_addon_status` → `get_scene_info`. Everything scripted via `execute
 - Modular kit: reuse via linked duplicates; snap to grid (1 m / 0.5 m). Apply scale/rotation before export; pivots at bottom-centre for props.
 - Colliders: simple boxes named `COL_*` in `Colliders`, exported separately or tagged.
 
+## Detail bar (every visible model)
+- Start from the reference crop beside the viewport; match silhouette, proportions and part list.
+- Primitives are the blockout. A finished model has a shaped silhouette (edited mesh), bevels or smooth transitions, the reference's separate parts (face, hands, trims, accessories) and materials in its colours.
+- Check from the reference angle and 3/4 with `look` or a render; put «reference | model» side by side, fix, then export.
+- Order: one sample model → sheet to Alex → his «да» → the rest at the same bar.
+- Done = every model of the batch is on a sheet Alex saw.
+
 ## Materials / look
 - Match `ART_SPEC.md`: flat/toon → few Principled materials with solid colours; keep ≤ ~15 materials per scene; atlas or vertex colours for small props.
 - Look up nodes by type (`n.type == "BSDF_PRINCIPLED"`), never by name. Colours on node inputs, not `diffuse_color`.
@@ -16,6 +23,7 @@ Start: `get_addon_status` → `get_scene_info`. Everything scripted via `execute
 - Bake lighting only if the engine needs it; otherwise light in-engine.
 
 ## Budget (web)
+- Budgets are ceilings: spend triangles on silhouette and reference parts; save them with LOD, instancing and hidden faces.
 - Map ≤ ~150k tris, single props ≤ ~2k, hero ≤ ~10k (tune per game); textures ≤ 1024 (2048 for hero/atlas), KTX2/WebP if the stack supports.
 - Merge static meshes per material in the final export, keep dynamic/interactive objects separate.
 

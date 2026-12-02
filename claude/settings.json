@@ -39,6 +39,36 @@
           }
         ],
         "matcher": "mcp__Roblox_Studio__.*"
+      },
+      {
+        "matcher": "Edit|Write|SendUserFile|mcp__blender__execute_blender_code",
+        "hooks": [
+          {
+            "type": "command",
+            "timeout": 15,
+            "command": "python3 \"$HOME/.claude/hooks/visual_gate.py\" post"
+          }
+        ]
+      },
+      {
+        "matcher": "Read",
+        "hooks": [
+          {
+            "type": "command",
+            "timeout": 15,
+            "command": "i=$(cat); case \"$i\" in *.jpg*|*.jpeg*|*.png*|*.webp*|*.JPG*|*.PNG*) printf '%s' \"$i\" | python3 \"$HOME/.claude/hooks/visual_gate.py\" post;; esac; exit 0"
+          }
+        ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "timeout": 15,
+            "command": "i=$(cat); case \"$i\" in *lender*) printf '%s' \"$i\" | python3 \"$HOME/.claude/hooks/visual_gate.py\" post;; esac; exit 0"
+          }
+        ]
       }
     ],
     "PostToolUseFailure": [
@@ -83,6 +113,16 @@
           }
         ],
         "matcher": "startup|resume|compact|clear"
+      },
+      {
+        "matcher": "compact|clear",
+        "hooks": [
+          {
+            "type": "command",
+            "timeout": 15,
+            "command": "python3 \"$HOME/.claude/hooks/visual_gate.py\" reset"
+          }
+        ]
       }
     ],
     "Stop": [
@@ -101,6 +141,37 @@
             "type": "command",
             "timeout": 5,
             "command": "[ -x '/Applications/RobloxStudio.app/Contents/MacOS/StudioMCP' ] && '/Applications/RobloxStudio.app/Contents/MacOS/StudioMCP' roblox-data-access claude_code stop 2>/dev/null; cat > /dev/null; exit 0"
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "timeout": 15,
+            "command": "python3 \"$HOME/.claude/hooks/visual_gate.py\" stop"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write|mcp__blender__execute_blender_code",
+        "hooks": [
+          {
+            "type": "command",
+            "timeout": 15,
+            "command": "python3 \"$HOME/.claude/hooks/visual_gate.py\" pre"
+          }
+        ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "timeout": 15,
+            "command": "i=$(cat); case \"$i\" in *lender*) printf '%s' \"$i\" | python3 \"$HOME/.claude/hooks/visual_gate.py\" pre;; esac; exit 0"
           }
         ]
       }
