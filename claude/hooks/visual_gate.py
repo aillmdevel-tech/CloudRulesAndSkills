@@ -22,6 +22,12 @@ CODE = (".ts", ".tsx", ".js", ".jsx", ".mjs", ".css", ".html", ".glsl", ".vert",
 VISUAL = re.compile(r"\.(css|glsl|vert|frag)$|(ui|hud|render|vfx|fx|scene|world|map|model|art|mesh|material|light|post|camera|anim|level|style|screen|menu|loading)[^/]*\.|/(ui|render|vfx|art|world|scene|hud)/|blender", re.I)
 PRIMITIVE = re.compile(r"\b(Box|Sphere|Cylinder|Cone|Capsule|Torus|Dodecahedron|Icosahedron)(Buffer)?Geometry\s*\(")
 REFPATH = re.compile(r"/references/|/docs/style/|/(Roblox|Style|Promo|Design)Library/|/ReferenceNotes/", re.I)
+HEREDOC = re.compile(r"<<-?\s*(['\"]?)(\w+)\1.*?\n\s*\2(?=\n|$)", re.S)
+CD = re.compile(r"""(?:^|[;&|(\n]\s*)cd\s+(["']?)([^"';&|\n]+)\1""")
+BLENDER = re.compile(
+    r"""(?:^|[;&|(\n]|\bdo\s|\bthen\s)\s*(?:\w+=\S+\s+)*(?:\S*resource-run["']?\s+)?"""  # command position
+    r"""(?:"[^"\n]*[Bb]lender"|'[^'\n]*[Bb]lender'|\S*[Bb]lender|"\$\{?BLENDER\w*\}?"|\$\{?BLENDER\w*\}?)"""
+    r"""\s[^;&|\n]*?(?:-P|--python)\s+(?P<script>"[^"]+"|'[^']+'|\S+)""")
 SKIP = ("/node_modules/", "/dist/", "/tests/", "/test/", "/.claude/", "/docs/", "/scratchpad/")
 
 
@@ -69,6 +75,20 @@ def ref_frames(root):
     return found[:6]
 
 
+def blender_run(cmd, cwd):
+    """Paths to locate the project, only when the shell really starts Blender with a script.
+    Text that merely mentions it (heredoc body, echo, JSON, grep pattern) does not count."""
+    code = HEREDOC.sub("\n", cmd)
+    m = BLENDER.search(code)
+    if not m:
+        return []
+    base = cwd
+    for c in CD.finditer(code[:m.start() + 1]):
+        base = os.path.join(base, os.path.expanduser(c.group(2)))
+    script = m.group("script").strip("\"'")
+    return [os.path.join(base, os.path.expanduser(script)), base]
+
+
 def targets(d):
     """(project root, label) when the tool call changes the look of a game with references."""
     tool, inp, cwd = d.get("tool_name", ""), d.get("tool_input") or {}, d.get("cwd") or os.getcwd()
@@ -82,15 +102,9 @@ def targets(d):
             return None
         return root, rel[1:]
     if tool == "Bash":
-        cmd = str(inp.get("command", ""))
-        if not re.search(r"blender\b.*(\s-P\s|--python)", cmd, re.I | re.S):
-            return None
-        quoted = re.findall(r"""["'](/[^"']+)["']""", cmd)
-        for p in quoted + [cwd]:
-            root = project_of(p)
-            if root:
-                return root, "blender script"
-        return None
+        found = blender_run(str(inp.get("command", "")), cwd)
+        root = next((r for r in (project_of(p) for p in found) if r), None) if found else None
+        return (root, "blender script") if root else None
     if tool == "mcp__blender__execute_blender_code":
         root = project_of(cwd)
         return (root, "blender scene") if root else None
