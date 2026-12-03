@@ -110,3 +110,15 @@ ideas rc=0
 ! boomerang for animals https://apis.roblox.com/search-api/omni-search?searchQuery=boomerang%20for%20animals&sessi: <urlopen error [Errno 8] nodename nor servname provided, or not known>
 3048 игр
 templates rc=0
+== 2026-12-03 10:00:04
+2026-12-03: 200 games → /Users/mac/Downloads/WebAIGames/Rules/GameFactory/DesignLibrary/scout/snapshots/steam/2026-12-03.json
+/Users/mac/Downloads/WebAIGames/Rules/GameFactory/DesignLibrary/scout/snapshots/steam-new/2026-12-03T1001.json: 101 released games
+/Users/mac/Downloads/WebAIGames/Rules/GameFactory/DesignLibrary/scout/snapshots/roblox/2026-12-03T1002.json: 684 games in 20 lists
+95 videos from 10 queries → /Users/mac/Downloads/WebAIGames/Rules/GameFactory/DesignLibrary/scout/snapshots/youtube/2026-12-03.json
+rc=0
+digest rc=0 → /Users/mac/Downloads/WebAIGames/Rules/GameFactory/DesignLibrary/scout/daily/2026-12-03.md
+  ! weird-night-jobs 2026-12-03: диагноз изменился «забито» → «лидер»
+база: 17 идей, архив 3, входящих 202 (новых 50), фраз 37
+ideas rc=0
+3056 игр
+templates rc=0

@@ -27,6 +27,15 @@
             "command": "python3 \"$HOME/.claude/hooks/roblox_skills_hook.py\" prompt"
           }
         ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "timeout": 10,
+            "command": "python3 \"$HOME/.claude/hooks/benchmark_hint.py\""
+          }
+        ]
       }
     ],
     "PostToolUse": [

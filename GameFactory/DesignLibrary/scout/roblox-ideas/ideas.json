@@ -133,24 +133,24 @@
   "diag": {
    "code": "лидер",
    "gap": 2,
-   "text": "спрос доказан, нужен заметный твист: [UPD🎄] Lifeguard Sim🌊 21615 онлайн, 84%, 3.3M визитов, 18 д",
-   "date": "2026-11-30"
+   "text": "спрос доказан, нужен заметный твист: Lifeguard Sim🌊 13049 онлайн, 85%, 11.9M визитов, 21 д",
+   "date": "2026-12-03"
   },
   "competitors": [
    {
-    "name": "[UPD🎄] Lifeguard Sim🌊",
-    "playing": 21615,
-    "like": 84,
-    "visits": 3295488,
-    "age_d": 18,
+    "name": "Lifeguard Sim🌊",
+    "playing": 13049,
+    "like": 85,
+    "visits": 11880938,
+    "age_d": 21,
     "url": "https://www.roblox.com/games/87976997054785"
    },
    {
     "name": "[UPD] Clear the Avalanche: Dig & Rescue ❄️",
-    "playing": 330,
-    "like": 86,
-    "visits": 709889,
-    "age_d": 37,
+    "playing": 95,
+    "like": 85,
+    "visits": 741828,
+    "age_d": 40,
     "url": "https://www.roblox.com/games/80849965849467"
    }
   ],
@@ -169,9 +169,19 @@
      "https://store.steampowered.com/app/4493130/": 1910
     },
     "low": false
+   },
+   {
+    "date": "2026-12-03T10:03",
+    "diag": "лидер",
+    "sources": {
+     "https://www.roblox.com/games/87976997054785": 13049,
+     "https://www.roblox.com/games/129949708602192": 4972,
+     "https://store.steampowered.com/app/4493130/": 551
+    },
+    "low": false
    }
   ],
-  "checked": "2026-11-30",
+  "checked": "2026-12-03",
   "score": {
    "questions": 17,
    "demand": 3,
@@ -306,56 +316,56 @@
   "diag": {
    "code": "не доказано",
    "gap": 0,
-   "text": "⚠️ людям нравится, но онлайна нет ни у кого: [🐶] My Pet Salon!  100 онлайн, 87%, 0.4M визитов, 36 д",
-   "date": "2026-11-30"
+   "text": "⚠️ людям нравится, но онлайна нет ни у кого: [🐶] My Pet Salon!  26 онлайн, 87%, 0.4M визитов, 39 д",
+   "date": "2026-12-03"
   },
   "competitors": [
    {
     "name": "Shave a Sheep ✂️",
-    "playing": 211,
-    "like": 77,
-    "visits": 270683,
-    "age_d": 42,
+    "playing": 53,
+    "like": 76,
+    "visits": 308988,
+    "age_d": 45,
     "url": "https://www.roblox.com/games/100280084130350"
    },
    {
     "name": "[🐶] My Pet Salon! ",
-    "playing": 100,
+    "playing": 26,
     "like": 87,
-    "visits": 375733,
-    "age_d": 36,
+    "visits": 392426,
+    "age_d": 39,
     "url": "https://www.roblox.com/games/134135989047078"
    },
    {
     "name": "My Pet Salon",
     "playing": 0,
     "like": 77,
-    "visits": 100978,
-    "age_d": 28,
+    "visits": 101519,
+    "age_d": 31,
     "url": "https://www.roblox.com/games/101634016136884"
    },
    {
     "name": "Run A Pet Salon!",
     "playing": 0,
     "like": 79,
-    "visits": 19439,
-    "age_d": 20,
+    "visits": 19581,
+    "age_d": 23,
     "url": "https://www.roblox.com/games/75740297858038"
    },
    {
     "name": "Shave The Sheep 🐑 [Offline Rewards!]",
     "playing": 0,
     "like": 67,
-    "visits": 51854,
-    "age_d": 65,
+    "visits": 51860,
+    "age_d": 68,
     "url": "https://www.roblox.com/games/78382233068470"
    },
    {
     "name": "[🎃] Shave All the Sheep 🐑",
     "playing": 0,
     "like": 59,
-    "visits": 23260,
-    "age_d": 35,
+    "visits": 23288,
+    "age_d": 38,
     "url": "https://www.roblox.com/games/124661542537034"
    }
   ],
@@ -370,9 +380,17 @@
      "https://www.roblox.com/games/129516203408961": 30532
     },
     "low": false
+   },
+   {
+    "date": "2026-12-03T10:03",
+    "diag": "не доказано",
+    "sources": {
+     "https://www.roblox.com/games/129516203408961": 11169
+    },
+    "low": true
    }
   ],
-  "checked": "2026-11-30",
+  "checked": "2026-12-03",
   "score": {
    "questions": 13,
    "demand": 3,
@@ -517,73 +535,65 @@
   "diag": {
    "code": "лидер",
    "gap": 2,
-   "text": "спрос доказан, нужен заметный твист: Can You Pass A Driving Test? 17949 онлайн, 87%, 41.8M визитов, 43 д",
-   "date": "2026-11-30"
+   "text": "спрос доказан, нужен заметный твист: Can You Pass A Driving Test? 6185 онлайн, 87%, 45.8M визитов, 46 д",
+   "date": "2026-12-03"
   },
   "competitors": [
    {
     "name": "Can You Pass A Driving Test?",
-    "playing": 17949,
+    "playing": 6185,
     "like": 87,
-    "visits": 41786185,
-    "age_d": 43,
+    "visits": 45796890,
+    "age_d": 46,
     "url": "https://www.roblox.com/games/91652462379782"
    },
    {
     "name": "Can You Land A Plane?",
-    "playing": 4001,
+    "playing": 977,
     "like": 86,
-    "visits": 12071643,
-    "age_d": 24,
+    "visits": 13047661,
+    "age_d": 27,
     "url": "https://www.roblox.com/games/91786592083198"
    },
    {
     "name": "Obby But You Can't Jump",
-    "playing": 325,
+    "playing": 91,
     "like": 80,
-    "visits": 452228573,
-    "age_d": 1308,
+    "visits": 452352734,
+    "age_d": 1311,
     "url": "https://www.roblox.com/games/13326256431"
    },
    {
-    "name": "How High Can You Jump?",
-    "playing": 165,
-    "like": 88,
-    "visits": 13683863,
-    "age_d": 1495,
-    "url": "https://www.roblox.com/games/11392229559"
-   },
-   {
     "name": "You Can't Leave This Game",
-    "playing": 82,
+    "playing": 30,
     "like": 27,
-    "visits": 198050527,
-    "age_d": 1764,
+    "visits": 198279464,
+    "age_d": 1767,
     "url": "https://www.roblox.com/games/8697486179"
    },
    {
-    "name": "Can You Cook?",
-    "playing": 31,
-    "like": 34,
-    "visits": 345865,
-    "age_d": 50,
-    "url": "https://www.roblox.com/games/107050021549766"
+    "name": "can you make it?",
+    "playing": 12,
+    "like": 60,
+    "visits": 7834074,
+    "age_d": 1642,
+    "url": "https://www.roblox.com/games/9830131319"
    },
    {
     "name": "You Can’t Leave",
-    "playing": 17,
+    "playing": 5,
     "like": 25,
-    "visits": 15021007,
-    "age_d": 611,
+    "visits": 15076114,
+    "age_d": 614,
     "url": "https://www.roblox.com/games/122933070302829"
    },
    {
-    "name": "can you make it?",
-    "playing": 14,
-    "like": 60,
-    "visits": 7828723,
-    "age_d": 1639,
-    "url": "https://www.roblox.com/games/9830131319"
+    "name": "WarShip Captain",
+    "playing": 2,
+    "like": 52,
+    "visits": 4218,
+    "age_d": 19,
+    "url": "https://www.roblox.com/games/82127805975656"
    }
   ],
   "base": {
@@ -608,9 +618,18 @@
      "https://www.roblox.com/games/91786592083198": 4011
     },
     "low": false
+   },
+   {
+    "date": "2026-12-03T10:03",
+    "diag": "лидер",
+    "sources": {
+     "https://www.roblox.com/games/91652462379782": 6204,
+     "https://www.roblox.com/games/91786592083198": 993
+    },
+    "low": true
    }
   ],
-  "checked": "2026-11-30",
+  "checked": "2026-12-03",
   "score": {
    "questions": 17,
    "demand": 4,
@@ -772,16 +791,16 @@
   "diag": {
    "code": "цепляет, не держит",
    "gap": 0,
-   "text": "⚠️ визиты были, онлайн упал; без причины остаться повторим спад: 🪁 Highest Bungee Jump 522 онлайн, 58%, 20.4M визитов, 217 д",
-   "date": "2026-11-30"
+   "text": "⚠️ визиты были, онлайн упал; без причины остаться повторим спад: 🪁 Highest Bungee Jump 224 онлайн, 58%, 20.7M визитов, 220 д",
+   "date": "2026-12-03"
   },
   "competitors": [
    {
     "name": "🪁 Highest Bungee Jump",
-    "playing": 522,
+    "playing": 224,
     "like": 58,
-    "visits": 20373011,
-    "age_d": 217,
+    "visits": 20661692,
+    "age_d": 220,
     "url": "https://www.roblox.com/games/132861881454173"
    }
   ],
@@ -816,9 +835,18 @@
      "https://www.roblox.com/games/116884863643647": 6936
     },
     "low": false
+   },
+   {
+    "date": "2026-12-03T10:03",
+    "diag": "цепляет, не держит",
+    "sources": {
+     "https://www.roblox.com/games/87056435925124": 6024,
+     "https://www.roblox.com/games/116884863643647": 1931
+    },
+    "low": true
    }
   ],
-  "checked": "2026-11-30",
+  "checked": "2026-12-03",
   "score": {
    "questions": 18,
    "demand": 5,
@@ -971,74 +999,74 @@
   "verdict": "⚠️ Ниша «работа + аномалия» забита (−4). Повод свежий, отличие — другой глагол: соблюдай правила, а не ищи чужого. Брать только с тремя работами и механикой «каждый знает часть правил»; выпуск до конца декабря.",
   "reviewed": "2026-11-30",
   "diag": {
-   "code": "забито",
-   "gap": -4,
-   "text": "сильных ≥ 3: [🎄] Sell Fries! [Anomaly] 🍟 5563 онлайн, 86%, 132.5M визитов, 70 д; Cook Pizzas [Anomaly] 9388 онлайн, 75%, 30.8M визитов, 38 д; [🚇] Find The Anomaly 13328 онлайн, 88%, 10.5M визитов, 29 д",
-   "date": "2026-11-30"
+   "code": "лидер",
+   "gap": 2,
+   "text": "спрос доказан, нужен заметный твист: Cook Pizzas [Anomaly] 6256 онлайн, 75%, 33.0M визитов, 41 д; [🚇] Find The Anomaly 12434 онлайн, 88%, 17.9M визитов, 32 д",
+   "date": "2026-12-03"
   },
   "competitors": [
    {
     "name": "[🚇] Find The Anomaly",
-    "playing": 13328,
+    "playing": 12434,
     "like": 88,
-    "visits": 10524388,
-    "age_d": 29,
+    "visits": 17943685,
+    "age_d": 32,
     "url": "https://www.roblox.com/games/104950695908342"
    },
    {
     "name": "Cook Pizzas [Anomaly]",
-    "playing": 9388,
+    "playing": 6256,
     "like": 75,
-    "visits": 30781628,
-    "age_d": 38,
+    "visits": 32985386,
+    "age_d": 41,
     "url": "https://www.roblox.com/games/99905511294377"
    },
    {
     "name": "[🎄] Sell Fries! [Anomaly] 🍟",
-    "playing": 5563,
+    "playing": 4176,
     "like": 86,
-    "visits": 132493992,
-    "age_d": 70,
+    "visits": 133772400,
+    "age_d": 73,
     "url": "https://www.roblox.com/games/94891079210424"
    },
    {
     "name": "Night Shift at the Zoo",
-    "playing": 734,
-    "like": 83,
-    "visits": 2710542,
-    "age_d": 52,
+    "playing": 479,
+    "like": 84,
+    "visits": 3038300,
+    "age_d": 55,
     "url": "https://www.roblox.com/games/134381054636028"
    },
    {
     "name": "Kanto Night Shift (Anomaly) 🍝",
-    "playing": 587,
+    "playing": 474,
     "like": 93,
-    "visits": 142201,
-    "age_d": 39,
+    "visits": 220194,
+    "age_d": 42,
     "url": "https://www.roblox.com/games/96539716829165"
    },
    {
     "name": "[🎃] Scary Grocery: The Night Shift [HORROR]",
-    "playing": 491,
+    "playing": 326,
     "like": 88,
-    "visits": 108936493,
-    "age_d": 373,
+    "visits": 109101999,
+    "age_d": 376,
     "url": "https://www.roblox.com/games/96153864779911"
    },
    {
     "name": "Night At The Infirmary (Anomaly)",
-    "playing": 155,
+    "playing": 197,
     "like": 90,
-    "visits": 49354443,
-    "age_d": 316,
+    "visits": 49428954,
+    "age_d": 319,
     "url": "https://www.roblox.com/games/101610294550592"
    },
    {
     "name": "Midnight Shift (Anomaly) ⛽ ",
-    "playing": 115,
+    "playing": 110,
     "like": 84,
-    "visits": 4336319,
-    "age_d": 120,
+    "visits": 4374844,
+    "age_d": 123,
     "url": "https://www.roblox.com/games/127905486182237"
    }
   ],
@@ -1064,17 +1092,27 @@
      "https://www.roblox.com/games/99905511294377": 9327
     },
     "low": false
+   },
+   {
+    "date": "2026-12-03T10:04",
+    "diag": "лидер",
+    "sources": {
+     "https://www.roblox.com/games/104950695908342": 12507,
+     "https://www.roblox.com/games/99905511294377": 6215
+    },
+    "low": false
    }
   ],
-  "checked": "2026-11-30",
+  "checked": "2026-12-03",
   "score": {
    "questions": 20,
    "demand": 5,
-   "gap": -4,
+   "gap": 2,
    "speed": 1,
-   "total": 22,
+   "total": 28,
    "stop": []
-  }
+  },
+  "alert": "2026-12-03: диагноз изменился «забито» → «лидер»"
  },
  {
   "status": "new",
@@ -1213,72 +1251,72 @@
   "diag": {
    "code": "цепляет, не держит",
    "gap": 0,
-   "text": "⚠️ визиты были, онлайн упал; без причины остаться повторим спад:  [UPD] Paint To Hide! 9 онлайн, 73%, 85.0M визитов, 195 д; 🍎 Fly Hide & Seek 940 онлайн, 91%, 76.9M визитов, 385 д; [UPD🖌️] Paint to Hide and Se 357 онлайн, 83%, 46.1M визитов, 169 д",
-   "date": "2026-11-30"
+   "text": "⚠️ визиты были, онлайн упал; без причины остаться повторим спад:  [UPD] Paint To Hide! 10 онлайн, 73%, 85.0M визитов, 198 д; 🍎 Fly Hide & Seek 1369 онлайн, 91%, 77.6M визитов, 388 д; [UPD🖌️] Paint to Hide and Se 327 онлайн, 83%, 46.2M визитов, 172 д",
+   "date": "2026-12-03"
   },
   "competitors": [
    {
     "name": "Paint and Hide! 🎨",
-    "playing": 3876,
+    "playing": 4200,
     "like": 73,
-    "visits": 34795878,
-    "age_d": 80,
+    "visits": 36248497,
+    "age_d": 83,
     "url": "https://www.roblox.com/games/79439717806206"
    },
    {
     "name": "DON'T GET FOUND! [HIDE & SEEK]",
-    "playing": 2319,
+    "playing": 1396,
     "like": 83,
-    "visits": 6902794,
-    "age_d": 31,
+    "visits": 7897295,
+    "age_d": 34,
     "url": "https://www.roblox.com/games/82076375282808"
    },
    {
-    "name": "Hide and Seek Extreme",
-    "playing": 1384,
-    "like": 91,
-    "visits": 3437458042,
-    "age_d": 4334,
-    "url": "https://www.roblox.com/games/205224386"
-   },
-   {
-    "name": "[🐾 MAGIC PET] Fairy Hide & Seek",
-    "playing": 987,
-    "like": 88,
-    "visits": 1971182,
-    "age_d": 45,
-    "url": "https://www.roblox.com/games/80986766169278"
-   },
-   {
     "name": "🍎 Fly Hide & Seek",
-    "playing": 940,
+    "playing": 1369,
     "like": 91,
-    "visits": 76936115,
-    "age_d": 385,
+    "visits": 77580184,
+    "age_d": 388,
     "url": "https://www.roblox.com/games/95094324354820"
    },
    {
+    "name": "[🐾 MAGIC PET] Fairy Hide & Seek",
+    "playing": 1197,
+    "like": 88,
+    "visits": 2540187,
+    "age_d": 48,
+    "url": "https://www.roblox.com/games/80986766169278"
+   },
+   {
+    "name": "Hide and Seek Extreme",
+    "playing": 1105,
+    "like": 91,
+    "visits": 3438112290,
+    "age_d": 4337,
+    "url": "https://www.roblox.com/games/205224386"
+   },
+   {
     "name": "Mega Hide and Seek!",
-    "playing": 898,
+    "playing": 738,
     "like": 84,
-    "visits": 554989896,
-    "age_d": 2263,
+    "visits": 555339468,
+    "age_d": 2266,
     "url": "https://www.roblox.com/games/5708035517"
    },
    {
     "name": "[UPD🖌️] Paint to Hide and Seek!",
-    "playing": 357,
+    "playing": 327,
     "like": 83,
-    "visits": 46116087,
-    "age_d": 169,
+    "visits": 46214829,
+    "age_d": 172,
     "url": "https://www.roblox.com/games/138205182571367"
    },
    {
-    "name": "[Creative] Build Hide and Seek",
-    "playing": 122,
+    "name": "[Trade] Build Hide and Seek",
+    "playing": 105,
     "like": 68,
-    "visits": 1843315,
-    "age_d": 117,
+    "visits": 1934922,
+    "age_d": 120,
     "url": "https://www.roblox.com/games/85701951276426"
    }
   ],
@@ -1297,9 +1335,19 @@
      "https://www.roblox.com/games/82076375282808": 2319
     },
     "low": false
+   },
+   {
+    "date": "2026-12-03T10:04",
+    "diag": "цепляет, не держит",
+    "sources": {
+     "https://store.steampowered.com/app/4704690/": 899,
+     "https://www.roblox.com/games/79439717806206": 4200,
+     "https://www.roblox.com/games/82076375282808": 1396
+    },
+    "low": false
    }
   ],
-  "checked": "2026-11-30",
+  "checked": "2026-12-03",
   "score": {
    "questions": 18,
    "demand": 5,
@@ -1441,48 +1489,56 @@
   "diag": {
    "code": "лидер",
    "gap": 2,
-   "text": "спрос доказан, нужен заметный твист: Fake Sick! 6875 онлайн, 89%, 19.5M визитов, 31 д; [📝] Cheat During The Test 5899 онлайн, 84%, 3.6M визитов, 34 д",
-   "date": "2026-11-30"
+   "text": "спрос доказан, нужен заметный твист: [📝] Cheat During The Test 6498 онлайн, 83%, 7.4M визитов, 37 д",
+   "date": "2026-12-03"
   },
   "competitors": [
    {
-    "name": "Fake Sick!",
-    "playing": 6875,
-    "like": 89,
-    "visits": 19524347,
-    "age_d": 31,
-    "url": "https://www.roblox.com/games/116365602177114"
-   },
-   {
     "name": "[📝] Cheat During The Test",
-    "playing": 5899,
-    "like": 84,
-    "visits": 3624193,
-    "age_d": 34,
+    "playing": 6498,
+    "like": 83,
+    "visits": 7411680,
+    "age_d": 37,
     "url": "https://www.roblox.com/games/105124493334322"
    },
    {
-    "name": "Prank the Teacher",
-    "playing": 1258,
+    "name": "Fake Sick!",
+    "playing": 4996,
     "like": 89,
-    "visits": 1995915,
+    "visits": 23359690,
     "age_d": 34,
+    "url": "https://www.roblox.com/games/116365602177114"
+   },
+   {
+    "name": "Prank the Teacher",
+    "playing": 1161,
+    "like": 89,
+    "visits": 2562050,
+    "age_d": 37,
     "url": "https://www.roblox.com/games/95382819982122"
    },
    {
     "name": "Teachers VS Cheaters",
-    "playing": 230,
-    "like": 63,
-    "visits": 321105,
-    "age_d": 50,
+    "playing": 354,
+    "like": 60,
+    "visits": 513821,
+    "age_d": 53,
     "url": "https://www.roblox.com/games/117137321010390"
+   },
+   {
+    "name": "[❄️WINTER] Daycare: Babies vs. Teachers",
+    "playing": 1,
+    "like": 42,
+    "visits": 40871,
+    "age_d": 44,
+    "url": "https://www.roblox.com/games/77309899992883"
    },
    {
     "name": "Prank The Teacher",
     "playing": 0,
     "like": 28,
-    "visits": 54159,
-    "age_d": 40,
+    "visits": 54517,
+    "age_d": 43,
     "url": "https://www.roblox.com/games/126056134815465"
    }
   ],
@@ -1499,9 +1555,18 @@
      "https://www.roblox.com/games/95382819982122": 1287
     },
     "low": false
+   },
+   {
+    "date": "2026-12-03T10:04",
+    "diag": "лидер",
+    "sources": {
+     "https://store.steampowered.com/app/5175310/": 885,
+     "https://www.roblox.com/games/95382819982122": 1161
+    },
+    "low": false
    }
   ],
-  "checked": "2026-11-30",
+  "checked": "2026-12-03",
   "score": {
    "questions": 16,
    "demand": 5,
@@ -1647,24 +1712,24 @@
   "diag": {
    "code": "не доказано",
    "gap": 0,
-   "text": "⚠️ людям нравится, но онлайна нет ни у кого: [FLOWSTATE] Flood Escape 2 🌊 294 онлайн, 82%, 600.9M визитов, 3518 д",
-   "date": "2026-11-30"
+   "text": "⚠️ людям нравится, но онлайна нет ни у кого: [FLOWSTATE] Flood Escape 2 🌊 309 онлайн, 82%, 601.1M визитов, 3521 д",
+   "date": "2026-12-03"
   },
   "competitors": [
    {
     "name": "[FLOWSTATE] Flood Escape 2 🌊",
-    "playing": 294,
+    "playing": 309,
     "like": 82,
-    "visits": 600928039,
-    "age_d": 3518,
+    "visits": 601068731,
+    "age_d": 3521,
     "url": "https://www.roblox.com/games/738339342"
    },
    {
     "name": "[HARVEST] Survive The Flood",
-    "playing": 1,
-    "like": 50,
-    "visits": 13058,
-    "age_d": 28,
+    "playing": 0,
+    "like": 48,
+    "visits": 14864,
+    "age_d": 31,
     "url": "https://www.roblox.com/games/88567460275662"
    }
   ],
@@ -1699,9 +1764,18 @@
      "https://store.steampowered.com/app/1012880/": 127
     },
     "low": false
+   },
+   {
+    "date": "2026-12-03T10:04",
+    "diag": "не доказано",
+    "sources": {
+     "https://www.roblox.com/games/93349291960708": 8801,
+     "https://store.steampowered.com/app/1012880/": 83
+    },
+    "low": false
    }
   ],
-  "checked": "2026-11-30",
+  "checked": "2026-12-03",
   "score": {
    "questions": 20,
    "demand": 2,
@@ -1843,73 +1917,73 @@
   "diag": {
    "code": "лидер",
    "gap": 2,
-   "text": "спрос доказан, нужен заметный твист: [W3] +1 Melt Ice for Dinos! 9598 онлайн, 99%, 6.0M визитов, 79 д",
-   "date": "2026-11-30"
+   "text": "спрос доказан, нужен заметный твист: [UPD] +1 Melt Ice for Dinos! 7160 онлайн, 99%, 7.4M визитов, 82 д",
+   "date": "2026-12-03"
   },
   "competitors": [
    {
-    "name": "[W3] +1 Melt Ice for Dinos!",
-    "playing": 9598,
+    "name": "[UPD] +1 Melt Ice for Dinos!",
+    "playing": 7160,
     "like": 99,
-    "visits": 6017108,
-    "age_d": 79,
+    "visits": 7374752,
+    "age_d": 82,
     "url": "https://www.roblox.com/games/135771443416012"
    },
    {
     "name": "[W6] +1 Drain Water for Treasure",
-    "playing": 2791,
+    "playing": 2443,
     "like": 98,
-    "visits": 6033402,
-    "age_d": 41,
+    "visits": 6538768,
+    "age_d": 44,
     "url": "https://www.roblox.com/games/129172691103247"
    },
    {
     "name": "+1 Melt Ice for Treasure 🔥",
-    "playing": 100,
-    "like": 80,
-    "visits": 37773,
-    "age_d": 66,
+    "playing": 113,
+    "like": 75,
+    "visits": 63071,
+    "age_d": 69,
     "url": "https://www.roblox.com/games/77370281386991"
    },
    {
     "name": "[UPD]Melt All The Ice!🧊",
-    "playing": 73,
+    "playing": 53,
     "like": 97,
-    "visits": 21809904,
-    "age_d": 78,
+    "visits": 21836809,
+    "age_d": 81,
     "url": "https://www.roblox.com/games/98940528508770"
    },
    {
     "name": "[🚨WORLD 8!] +1 Melt the Ice Adventure",
-    "playing": 47,
+    "playing": 21,
     "like": 90,
-    "visits": 2099033,
-    "age_d": 102,
+    "visits": 2105736,
+    "age_d": 105,
     "url": "https://www.roblox.com/games/124569379724368"
    },
    {
-    "name": "[🎄UPDATE] +1 Break Crystal For Brainrots!",
-    "playing": 14,
-    "like": 46,
-    "visits": 8490,
-    "age_d": 48,
-    "url": "https://www.roblox.com/games/134697281876416"
-   },
-   {
-    "name": "Melt The Ice",
-    "playing": 3,
-    "like": 93,
-    "visits": 2765072,
-    "age_d": 146,
-    "url": "https://www.roblox.com/games/124317063595994"
+    "name": "[🍦] Melt All The Ice cream ",
+    "playing": 1,
+    "like": 80,
+    "visits": 7800,
+    "age_d": 20,
+    "url": "https://www.roblox.com/games/118885781361975"
    },
    {
     "name": "Melt an Iceberg 🧊",
-    "playing": 1,
+    "playing": 0,
     "like": 70,
-    "visits": 37212,
-    "age_d": 20,
+    "visits": 37491,
+    "age_d": 23,
     "url": "https://www.roblox.com/games/93971741833148"
+   },
+   {
+    "name": "+1 Ice Melting Simulator",
+    "playing": 0,
+    "like": 74,
+    "visits": 71826,
+    "age_d": 56,
+    "url": "https://www.roblox.com/games/83056630369783"
    }
   ],
   "base": {
@@ -1943,9 +2017,18 @@
      "https://www.roblox.com/games/129172691103247": 2808
     },
     "low": false
+   },
+   {
+    "date": "2026-12-03T10:05",
+    "diag": "лидер",
+    "sources": {
+     "https://www.roblox.com/games/135771443416012": 7160,
+     "https://www.roblox.com/games/129172691103247": 2455
+    },
+    "low": false
    }
   ],
-  "checked": "2026-11-30",
+  "checked": "2026-12-03",
   "score": {
    "questions": 17,
    "demand": 4,
@@ -2100,73 +2183,73 @@
   "diag": {
    "code": "лидер",
    "gap": 2,
-   "text": "спрос доказан, нужен заметный твист: Crash Engine 41183 онлайн, 85%, 16.4M визитов, 13 д; Realistic Plane Crashing [UP 8998 онлайн, 89%, 9.3M визитов, 20 д",
-   "date": "2026-11-30"
+   "text": "спрос доказан, нужен заметный твист: Crash Engine 20477 онлайн, 85%, 24.9M визитов, 16 д",
+   "date": "2026-12-03"
   },
   "competitors": [
    {
     "name": "Crash Engine",
-    "playing": 41183,
+    "playing": 20477,
     "like": 85,
-    "visits": 16394862,
-    "age_d": 13,
+    "visits": 24907500,
+    "age_d": 16,
     "url": "https://www.roblox.com/games/81268852194868"
    },
    {
     "name": "Realistic Plane Crashing [UPD 3.5]",
-    "playing": 8998,
+    "playing": 4207,
     "like": 89,
-    "visits": 9312996,
-    "age_d": 20,
+    "visits": 11812243,
+    "age_d": 23,
     "url": "https://www.roblox.com/games/120472670995857"
    },
    {
-    "name": "Blue Train Crash Physics",
-    "playing": 460,
-    "like": 71,
-    "visits": 26944981,
-    "age_d": 1053,
-    "url": "https://www.roblox.com/games/15952347018"
-   },
-   {
     "name": "Realistic Bike Crashes",
-    "playing": 394,
-    "like": 71,
-    "visits": 169273,
-    "age_d": 6,
+    "playing": 1295,
+    "like": 68,
+    "visits": 555917,
+    "age_d": 9,
     "url": "https://www.roblox.com/games/86643068378208"
    },
    {
-    "name": "Train Crash Survival",
-    "playing": 383,
-    "like": 65,
-    "visits": 16477817,
-    "age_d": 393,
-    "url": "https://www.roblox.com/games/133209214486796"
+    "name": "Blue Train Crash Physics",
+    "playing": 316,
+    "like": 71,
+    "visits": 27113552,
+    "age_d": 1056,
+    "url": "https://www.roblox.com/games/15952347018"
    },
    {
     "name": "🚅 Train Crash Simulator",
-    "playing": 298,
+    "playing": 272,
     "like": 75,
-    "visits": 20722969,
-    "age_d": 288,
+    "visits": 20827653,
+    "age_d": 291,
     "url": "https://www.roblox.com/games/84106928849831"
    },
    {
     "name": "Realistic Train Crashing [NEW]",
-    "playing": 253,
-    "like": 80,
-    "visits": 15612,
-    "age_d": 13,
+    "playing": 164,
+    "like": 79,
+    "visits": 72945,
+    "age_d": 16,
     "url": "https://www.roblox.com/games/121981314916974"
    },
    {
-    "name": "Survive a Train Crash!",
-    "playing": 82,
-    "like": 75,
-    "visits": 4989729,
-    "age_d": 636,
-    "url": "https://www.roblox.com/games/114960224526901"
+    "name": "Train Crash Survival",
+    "playing": 131,
+    "like": 65,
+    "visits": 16592235,
+    "age_d": 396,
+    "url": "https://www.roblox.com/games/133209214486796"
+   },
+   {
+    "name": "Realistic Car Crash",
+    "playing": 53,
+    "like": 51,
+    "visits": 105462,
+    "age_d": 35,
+    "url": "https://www.roblox.com/games/108021064807027"
    }
   ],
   "base": {
@@ -2184,9 +2267,19 @@
      "https://www.roblox.com/games/120472670995857": 9070
     },
     "low": false
+   },
+   {
+    "date": "2026-12-03T10:05",
+    "diag": "лидер",
+    "sources": {
+     "https://www.roblox.com/games/81268852194868": 20590,
+     "https://www.roblox.com/games/83784149502814": 14130,
+     "https://www.roblox.com/games/120472670995857": 4228
+    },
+    "low": false
    }
   ],
-  "checked": "2026-11-30",
+  "checked": "2026-12-03",
   "score": {
    "questions": 18,
    "demand": 5,
@@ -2354,73 +2447,73 @@
   "diag": {
    "code": "лидер",
    "gap": 2,
-   "text": "спрос доказан, нужен заметный твист: Clean The Ballpit!  28299 онлайн, 92%, 30.0M визитов, 30 д; [🧊] Clean The Stadium 6777 онлайн, 85%, 1.9M визитов, 15 д",
-   "date": "2026-11-30"
+   "text": "спрос доказан, нужен заметный твист: Clean The Ballpit!  14704 онлайн, 92%, 35.9M визитов, 33 д",
+   "date": "2026-12-03"
   },
   "competitors": [
    {
     "name": "Clean The Ballpit! ",
-    "playing": 28299,
+    "playing": 14704,
     "like": 92,
-    "visits": 29967275,
-    "age_d": 30,
+    "visits": 35880140,
+    "age_d": 33,
     "url": "https://www.roblox.com/games/126221718321318"
    },
    {
-    "name": "[🧊] Clean The Stadium",
-    "playing": 6777,
-    "like": 85,
-    "visits": 1947624,
-    "age_d": 15,
+    "name": "[🏀] Clean The Stadium",
+    "playing": 2802,
+    "like": 84,
+    "visits": 3742318,
+    "age_d": 18,
     "url": "https://www.roblox.com/games/132638777097541"
    },
    {
-    "name": "Tidy the Ark!",
-    "playing": 1060,
-    "like": 76,
-    "visits": 786928,
-    "age_d": 27,
+    "name": "[🦜JUNGLE!] Tidy the Ark!",
+    "playing": 186,
+    "like": 78,
+    "visits": 1068434,
+    "age_d": 30,
     "url": "https://www.roblox.com/games/73527877573310"
    },
    {
-    "name": "[UPD] Librarian: Tidy Up Roblox Library",
-    "playing": 24,
-    "like": 83,
-    "visits": 17905890,
-    "age_d": 187,
-    "url": "https://www.roblox.com/games/139937995319383"
-   },
-   {
     "name": "[CHRISTMAS] Clean the Room!",
-    "playing": 14,
+    "playing": 28,
     "like": 61,
-    "visits": 103656,
-    "age_d": 16,
+    "visits": 113074,
+    "age_d": 19,
     "url": "https://www.roblox.com/games/97090465771220"
    },
    {
-    "name": "Clean the Toy Shop",
-    "playing": 11,
-    "like": 85,
-    "visits": 856474,
-    "age_d": 155,
-    "url": "https://www.roblox.com/games/85957974777429"
+    "name": "[🗺️] Clean the Game Room",
+    "playing": 4,
+    "like": 80,
+    "visits": 2643893,
+    "age_d": 163,
+    "url": "https://www.roblox.com/games/99976299219902"
    },
    {
-    "name": "Clean a Toy Store",
-    "playing": 5,
-    "like": 89,
-    "visits": 298368,
-    "age_d": 153,
-    "url": "https://www.roblox.com/games/139868439697659"
+    "name": "Clean the Toy Shop",
+    "playing": 2,
+    "like": 85,
+    "visits": 863033,
+    "age_d": 158,
+    "url": "https://www.roblox.com/games/85957974777429"
    },
    {
     "name": "[💾 SAVES!] Clean the Toy Store!",
     "playing": 2,
     "like": 42,
-    "visits": 157964,
-    "age_d": 155,
+    "visits": 158650,
+    "age_d": 158,
     "url": "https://www.roblox.com/games/70694085892900"
+   },
+   {
+    "name": "[NEW MAP] Clean The Toy Store",
+    "playing": 2,
+    "like": 80,
+    "visits": 394534,
+    "age_d": 154,
+    "url": "https://www.roblox.com/games/86460736341169"
    }
   ],
   "base": {
@@ -2436,9 +2529,18 @@
      "https://www.roblox.com/games/132638777097541": 6777
     },
     "low": false
+   },
+   {
+    "date": "2026-12-03T10:05",
+    "diag": "лидер",
+    "sources": {
+     "https://www.roblox.com/games/126221718321318": 14704,
+     "https://www.roblox.com/games/132638777097541": 2802
+    },
+    "low": false
    }
   ],
-  "checked": "2026-11-30",
+  "checked": "2026-12-03",
   "score": {
    "questions": 19,
    "demand": 5,
@@ -2586,48 +2688,48 @@
   "diag": {
    "code": "лидер",
    "gap": 2,
-   "text": "спрос доказан, нужен заметный твист: [🚇] Find The Anomaly 18899 онлайн, 88%, 11.1M визитов, 29 д",
-   "date": "2026-11-30"
+   "text": "спрос доказан, нужен заметный твист: [🚇] Find The Anomaly 12507 онлайн, 88%, 17.9M визитов, 32 д",
+   "date": "2026-12-03"
   },
   "competitors": [
    {
     "name": "[🚇] Find The Anomaly",
-    "playing": 18899,
+    "playing": 12507,
     "like": 88,
-    "visits": 11099906,
-    "age_d": 29,
+    "visits": 17947256,
+    "age_d": 32,
     "url": "https://www.roblox.com/games/104950695908342"
    },
    {
     "name": "NOT A PASSENGER [ANOMALY]",
-    "playing": 210,
-    "like": 64,
-    "visits": 204188,
-    "age_d": 15,
+    "playing": 393,
+    "like": 57,
+    "visits": 321105,
+    "age_d": 18,
     "url": "https://www.roblox.com/games/106834664309279"
    },
    {
     "name": "Terminal 13: Not Human [HORROR]",
-    "playing": 65,
+    "playing": 46,
     "like": 89,
-    "visits": 110236520,
-    "age_d": 401,
+    "visits": 110259218,
+    "age_d": 404,
     "url": "https://www.roblox.com/games/126293024094985"
    },
    {
     "name": "[🎃] No im not a human RP",
-    "playing": 10,
+    "playing": 3,
     "like": 62,
-    "visits": 5290614,
-    "age_d": 427,
+    "visits": 5293814,
+    "age_d": 430,
     "url": "https://www.roblox.com/games/92900686583678"
    },
    {
     "name": "Find the Anomaly!",
     "playing": 0,
     "like": 58,
-    "visits": 58966,
-    "age_d": 83,
+    "visits": 59433,
+    "age_d": 86,
     "url": "https://www.roblox.com/games/100121127399822"
    }
   ],
@@ -2642,9 +2744,17 @@
      "https://www.roblox.com/games/104950695908342": 18781
     },
     "low": false
+   },
+   {
+    "date": "2026-12-03T10:06",
+    "diag": "лидер",
+    "sources": {
+     "https://www.roblox.com/games/104950695908342": 12507
+    },
+    "low": false
    }
   ],
-  "checked": "2026-11-30",
+  "checked": "2026-12-03",
   "score": {
    "questions": 19,
    "demand": 5,
@@ -2790,73 +2900,73 @@
   "diag": {
    "code": "лидер",
    "gap": 2,
-   "text": "спрос доказан, нужен заметный твист: One Block Horrors But Gun 87792 онлайн, 81%, 9.3M визитов, 13 д",
-   "date": "2026-11-30"
+   "text": "спрос доказан, нужен заметный твист: One Block Horrors But Gun 41757 онлайн, 79%, 22.9M визитов, 16 д",
+   "date": "2026-12-03"
   },
   "competitors": [
    {
     "name": "One Block Horrors But Gun",
-    "playing": 87792,
-    "like": 81,
-    "visits": 9251465,
-    "age_d": 13,
+    "playing": 41757,
+    "like": 79,
+    "visits": 22932521,
+    "age_d": 16,
     "url": "https://www.roblox.com/games/101616003958148"
    },
    {
     "name": "The Scary Elevator by Litrex",
-    "playing": 156,
+    "playing": 59,
     "like": 88,
-    "visits": 2071183,
-    "age_d": 300,
+    "visits": 2106909,
+    "age_d": 303,
     "url": "https://www.roblox.com/games/105128248335096"
    },
    {
-    "name": "[😱] Horror Elevator!",
-    "playing": 62,
-    "like": 89,
-    "visits": 59123308,
-    "age_d": 1922,
-    "url": "https://www.roblox.com/games/7331676440"
-   },
-   {
     "name": "Scary Baboon Elevator [ExJ]",
-    "playing": 61,
+    "playing": 49,
     "like": 86,
-    "visits": 23280435,
-    "age_d": 778,
+    "visits": 23304502,
+    "age_d": 781,
     "url": "https://www.roblox.com/games/90631481822430"
    },
    {
+    "name": "Horror Chicken Gun [2.0.1]",
+    "playing": 46,
+    "like": 73,
+    "visits": 9775352,
+    "age_d": 1550,
+    "url": "https://www.roblox.com/games/10828626938"
+   },
+   {
     "name": "Scary Elevator😱 [Survive the Killers!]",
-    "playing": 56,
+    "playing": 37,
     "like": 82,
-    "visits": 491172739,
-    "age_d": 6506,
+    "visits": 491204288,
+    "age_d": 6509,
     "url": "https://www.roblox.com/games/7783741"
    },
    {
+    "name": "[😱] Horror Elevator!",
+    "playing": 32,
+    "like": 89,
+    "visits": 59141560,
+    "age_d": 1925,
+    "url": "https://www.roblox.com/games/7331676440"
+   },
+   {
     "name": "Scary Elevator 2😱[Survive the Killer!]",
-    "playing": 22,
+    "playing": 17,
     "like": 80,
-    "visits": 329243689,
-    "age_d": 2120,
+    "visits": 329251425,
+    "age_d": 2123,
     "url": "https://www.roblox.com/games/6366316561"
    },
    {
     "name": "Shin Sonic Tapes Family Scary Elevator",
-    "playing": 11,
+    "playing": 10,
     "like": 58,
-    "visits": 12930865,
-    "age_d": 752,
+    "visits": 12942963,
+    "age_d": 755,
     "url": "https://www.roblox.com/games/123710305027181"
-   },
-   {
-    "name": "[ 🦃25% OFF ] The SUPER INTENSE Scary Elevator!",
-    "playing": 6,
-    "like": 81,
-    "visits": 28180,
-    "age_d": 58,
-    "url": "https://www.roblox.com/games/72828737369785"
    }
   ],
   "base": {
@@ -2898,9 +3008,18 @@
      "https://www.roblox.com/games/104094931084106": 15820
     },
     "low": false
+   },
+   {
+    "date": "2026-12-03T10:06",
+    "diag": "лидер",
+    "sources": {
+     "https://www.roblox.com/games/101616003958148": 41757,
+     "https://www.roblox.com/games/104094931084106": 5249
+    },
+    "low": false
    }
   ],
-  "checked": "2026-11-30",
+  "checked": "2026-12-03",
   "score": {
    "questions": 19,
    "demand": 5,
@@ -3041,73 +3160,73 @@
   "diag": {
    "code": "лидер",
    "gap": 2,
-   "text": "спрос доказан, нужен заметный твист: [👹W2] Throw a Friend for Mon 21990 онлайн, 97%, 10.1M визитов, 27 д; Throw An Egg Into Space 15186 онлайн, 92%, 0.9M визитов, 20 д",
-   "date": "2026-11-30"
+   "text": "спрос доказан, нужен заметный твист: [👹W2] Throw a Friend for Mon 15288 онлайн, 97%, 13.3M визитов, 30 д; Throw An Egg Into Space 28408 онлайн, 93%, 4.8M визитов, 23 д",
+   "date": "2026-12-03"
   },
   "competitors": [
    {
-    "name": "[👹W2] Throw a Friend for Monsters",
-    "playing": 21990,
-    "like": 97,
-    "visits": 10091719,
-    "age_d": 27,
-    "url": "https://www.roblox.com/games/135753683017288"
-   },
-   {
     "name": "Throw An Egg Into Space",
-    "playing": 15186,
-    "like": 92,
-    "visits": 930562,
-    "age_d": 20,
+    "playing": 28408,
+    "like": 93,
+    "visits": 4848351,
+    "age_d": 23,
     "url": "https://www.roblox.com/games/128516664027669"
    },
    {
+    "name": "[👹W2] Throw a Friend for Monsters",
+    "playing": 15288,
+    "like": 97,
+    "visits": 13311021,
+    "age_d": 30,
+    "url": "https://www.roblox.com/games/135753683017288"
+   },
+   {
     "name": "Throw A Friend For Animals!",
-    "playing": 933,
-    "like": 90,
-    "visits": 850189,
-    "age_d": 22,
+    "playing": 711,
+    "like": 91,
+    "visits": 1015983,
+    "age_d": 25,
     "url": "https://www.roblox.com/games/123774517801177"
    },
    {
     "name": "Yeet A Friend! ✨",
-    "playing": 298,
+    "playing": 167,
     "like": 95,
-    "visits": 519779749,
-    "age_d": 1461,
+    "visits": 519828766,
+    "age_d": 1464,
     "url": "https://www.roblox.com/games/11708967881"
    },
    {
     "name": "Fly Into Space",
-    "playing": 64,
+    "playing": 49,
     "like": 62,
-    "visits": 35149,
-    "age_d": 6,
+    "visits": 59095,
+    "age_d": 9,
     "url": "https://www.roblox.com/games/114153622968597"
    },
    {
-    "name": "Jump Into Space 🚀",
-    "playing": 45,
-    "like": 89,
-    "visits": 1806538,
-    "age_d": 247,
-    "url": "https://www.roblox.com/games/126451437973929"
-   },
-   {
     "name": "[🎯] Throw Friends for Animals! ",
-    "playing": 44,
-    "like": 92,
-    "visits": 15277,
-    "age_d": 12,
+    "playing": 27,
+    "like": 94,
+    "visits": 28696,
+    "age_d": 15,
     "url": "https://www.roblox.com/games/100178976736242"
    },
    {
-    "name": "Throw Your Friends For Animals",
-    "playing": 20,
-    "like": 87,
-    "visits": 38357,
-    "age_d": 15,
-    "url": "https://www.roblox.com/games/101049341476533"
+    "name": "❄️ Throw a Friend for Animals!",
+    "playing": 19,
+    "like": 91,
+    "visits": 19238,
+    "age_d": 21,
+    "url": "https://www.roblox.com/games/96880552632617"
+   },
+   {
+    "name": "Jump Into Space 🚀",
+    "playing": 12,
+    "like": 89,
+    "visits": 1817061,
+    "age_d": 250,
+    "url": "https://www.roblox.com/games/126451437973929"
    }
   ],
   "base": {
@@ -3150,9 +3269,18 @@
      "https://www.roblox.com/games/128516664027669": 15186
     },
     "low": false
+   },
+   {
+    "date": "2026-12-03T10:06",
+    "diag": "лидер",
+    "sources": {
+     "https://www.roblox.com/games/135753683017288": 15288,
+     "https://www.roblox.com/games/128516664027669": 28408
+    },
+    "low": false
    }
   ],
-  "checked": "2026-11-30",
+  "checked": "2026-12-03",
   "score": {
    "questions": 19,
    "demand": 3,
@@ -3298,73 +3426,73 @@
   "diag": {
    "code": "лидер",
    "gap": 2,
-   "text": "спрос доказан, нужен заметный твист: [CHAPTER 2] Flat the Mountai 5619 онлайн, 91%, 18.9M визитов, 27 д; [W3] +1 Melt Ice for Dinos! 10429 онлайн, 99%, 6.2M визитов, 79 д",
-   "date": "2026-11-30"
+   "text": "спрос доказан, нужен заметный твист: [UPD] +1 Melt Ice for Dinos! 7061 онлайн, 99%, 7.4M визитов, 82 д",
+   "date": "2026-12-03"
   },
   "competitors": [
    {
-    "name": "[W3] +1 Melt Ice for Dinos!",
-    "playing": 10429,
+    "name": "[UPD] +1 Melt Ice for Dinos!",
+    "playing": 7061,
     "like": 99,
-    "visits": 6226615,
-    "age_d": 79,
+    "visits": 7375321,
+    "age_d": 82,
     "url": "https://www.roblox.com/games/135771443416012"
    },
    {
     "name": "[CHAPTER 2] Flat the Mountain",
-    "playing": 5619,
+    "playing": 2312,
     "like": 91,
-    "visits": 18912076,
-    "age_d": 27,
+    "visits": 20037344,
+    "age_d": 30,
     "url": "https://www.roblox.com/games/99352685758267"
    },
    {
-    "name": "[UPD]Melt All The Ice!🧊",
-    "playing": 70,
-    "like": 97,
-    "visits": 21814000,
-    "age_d": 78,
-    "url": "https://www.roblox.com/games/98940528508770"
-   },
-   {
-    "name": "Destroy an Iceberg",
-    "playing": 67,
-    "like": 66,
-    "visits": 29973,
-    "age_d": 27,
-    "url": "https://www.roblox.com/games/88873156870041"
-   },
-   {
     "name": "+1 Melt Ice for Treasure 🔥",
-    "playing": 58,
-    "like": 80,
-    "visits": 41019,
-    "age_d": 66,
+    "playing": 117,
+    "like": 75,
+    "visits": 63075,
+    "age_d": 69,
     "url": "https://www.roblox.com/games/77370281386991"
    },
    {
-    "name": "Destroy the Iceberg",
-    "playing": 38,
-    "like": 62,
-    "visits": 38139,
-    "age_d": 32,
-    "url": "https://www.roblox.com/games/83223472478798"
+    "name": "[UPD]Melt All The Ice!🧊",
+    "playing": 53,
+    "like": 97,
+    "visits": 21836813,
+    "age_d": 81,
+    "url": "https://www.roblox.com/games/98940528508770"
    },
    {
     "name": "[🚨WORLD 8!] +1 Melt the Ice Adventure",
-    "playing": 36,
+    "playing": 22,
     "like": 90,
-    "visits": 2100138,
-    "age_d": 102,
+    "visits": 2105738,
+    "age_d": 105,
     "url": "https://www.roblox.com/games/124569379724368"
    },
    {
+    "name": "Destroy an Iceberg",
+    "playing": 20,
+    "like": 63,
+    "visits": 40884,
+    "age_d": 30,
+    "url": "https://www.roblox.com/games/88873156870041"
+   },
+   {
     "name": "[🎃UPD] Melt The Ice For Loot 🧊",
-    "playing": 32,
+    "playing": 19,
     "like": 93,
-    "visits": 9830026,
-    "age_d": 138,
+    "visits": 9835697,
+    "age_d": 141,
     "url": "https://www.roblox.com/games/95919006508862"
+   },
+   {
+    "name": "Destroy the Iceberg",
+    "playing": 2,
+    "like": 62,
+    "visits": 48612,
+    "age_d": 35,
+    "url": "https://www.roblox.com/games/83223472478798"
    }
   ],
   "base": {
@@ -3382,9 +3510,19 @@
      "https://www.roblox.com/games/99352685758267": 5619
     },
     "low": false
+   },
+   {
+    "date": "2026-12-03T10:06",
+    "diag": "лидер",
+    "sources": {
+     "https://store.steampowered.com/app/5527800/": 4828,
+     "https://www.roblox.com/games/135771443416012": 7179,
+     "https://www.roblox.com/games/99352685758267": 2312
+    },
+    "low": false
    }
   ],
-  "checked": "2026-11-30",
+  "checked": "2026-12-03",
   "score": {
    "questions": 17,
    "demand": 5,
@@ -3511,49 +3649,41 @@
   "diag": {
    "code": "лидер",
    "gap": 2,
-   "text": "спрос доказан, нужен заметный твист: [🚇] Find The Anomaly 15940 онлайн, 88%, 11.7M визитов, 29 д",
-   "date": "2026-11-30"
+   "text": "спрос доказан, нужен заметный твист: [🚇] Find The Anomaly 12460 онлайн, 88%, 17.9M визитов, 32 д",
+   "date": "2026-12-03"
   },
   "competitors": [
    {
     "name": "[🚇] Find The Anomaly",
-    "playing": 15940,
+    "playing": 12460,
     "like": 88,
-    "visits": 11679538,
-    "age_d": 29,
+    "visits": 17948533,
+    "age_d": 32,
     "url": "https://www.roblox.com/games/104950695908342"
    },
    {
-    "name": "Cable Car Race",
-    "playing": 83,
-    "like": 79,
-    "visits": 31531,
-    "age_d": 5,
-    "url": "https://www.roblox.com/games/103009234654733"
-   },
-   {
     "name": "[🚠] Cable Car Tycoon",
-    "playing": 73,
-    "like": 68,
-    "visits": 21666,
-    "age_d": 10,
+    "playing": 103,
+    "like": 73,
+    "visits": 48118,
+    "age_d": 13,
     "url": "https://www.roblox.com/games/82846276787789"
    },
    {
-    "name": "Cable Cars",
-    "playing": 7,
-    "like": 51,
-    "visits": 9537237,
-    "age_d": 1960,
-    "url": "https://www.roblox.com/games/7121871303"
+    "name": "Cable Car Race",
+    "playing": 70,
+    "like": 82,
+    "visits": 60695,
+    "age_d": 8,
+    "url": "https://www.roblox.com/games/103009234654733"
    },
    {
     "name": "Cable Cars",
-    "playing": 0,
-    "like": 78,
-    "visits": 599234,
-    "age_d": 1825,
-    "url": "https://www.roblox.com/games/8145753590"
+    "playing": 1,
+    "like": 51,
+    "visits": 9539299,
+    "age_d": 1963,
+    "url": "https://www.roblox.com/games/7121871303"
    }
   ],
   "base": {
@@ -3567,9 +3697,17 @@
      "https://www.roblox.com/games/104950695908342": 15940
     },
     "low": false
+   },
+   {
+    "date": "2026-12-03T10:06",
+    "diag": "лидер",
+    "sources": {
+     "https://www.roblox.com/games/104950695908342": 12460
+    },
+    "low": false
    }
   ],
-  "checked": "2026-11-30",
+  "checked": "2026-12-03",
   "score": {
    "questions": 20,
    "demand": 4,
@@ -3709,73 +3847,73 @@
   "diag": {
    "code": "лидер",
    "gap": 2,
-   "text": "спрос доказан, нужен заметный твист: [👹W2] Throw a Friend for Mon 13596 онлайн, 97%, 10.4M визитов, 27 д; Sling Sled 6732 онлайн, 71%, 2.3M визитов, 55 д",
-   "date": "2026-11-30"
+   "text": "спрос доказан, нужен заметный твист: [👹W2] Throw a Friend for Mon 15202 онлайн, 97%, 13.3M визитов, 30 д",
+   "date": "2026-12-03"
   },
   "competitors": [
    {
     "name": "[👹W2] Throw a Friend for Monsters",
-    "playing": 13596,
+    "playing": 15202,
     "like": 97,
-    "visits": 10380738,
-    "age_d": 27,
+    "visits": 13311021,
+    "age_d": 30,
     "url": "https://www.roblox.com/games/135753683017288"
    },
    {
+    "name": "DON'T TRUST YOUR FRIENDS [SKINWALKER]",
+    "playing": 4715,
+    "like": 83,
+    "visits": 629910,
+    "age_d": 34,
+    "url": "https://www.roblox.com/games/123104944483519"
+   },
+   {
     "name": "Sling Sled",
-    "playing": 6732,
+    "playing": 2288,
     "like": 71,
-    "visits": 2346151,
-    "age_d": 55,
+    "visits": 3878122,
+    "age_d": 58,
     "url": "https://www.roblox.com/games/99526908283224"
    },
    {
-    "name": "SLED SURFERS",
-    "playing": 1541,
+    "name": "SLED SURFERS [🐶PETS]",
+    "playing": 434,
     "like": 85,
-    "visits": 9784701,
-    "age_d": 49,
+    "visits": 10039748,
+    "age_d": 52,
     "url": "https://www.roblox.com/games/74630098184329"
    },
    {
     "name": "[🦃+❄️] +1 Ski Jump⛷️",
-    "playing": 1051,
-    "like": 94,
-    "visits": 1242119,
-    "age_d": 26,
+    "playing": 288,
+    "like": 95,
+    "visits": 1385523,
+    "age_d": 29,
     "url": "https://www.roblox.com/games/112820137255929"
-   },
-   {
-    "name": "+1 Fat to Launch Your Friend🍔",
-    "playing": 8,
-    "like": 76,
-    "visits": 533407,
-    "age_d": 63,
-    "url": "https://www.roblox.com/games/76252011808761"
    },
    {
     "name": "Mega Ski Jump 🏔️",
     "playing": 6,
-    "like": 58,
-    "visits": 28246,
-    "age_d": 29,
+    "like": 61,
+    "visits": 32597,
+    "age_d": 32,
     "url": "https://www.roblox.com/games/127348208152392"
+   },
+   {
+    "name": "+1 Fat to Launch Your Friend🍔",
+    "playing": 3,
+    "like": 75,
+    "visits": 537605,
+    "age_d": 66,
+    "url": "https://www.roblox.com/games/76252011808761"
    },
    {
     "name": "[🌋] +1 Ski Jump!",
     "playing": 0,
     "like": 77,
-    "visits": 20672,
-    "age_d": 16,
+    "visits": 20822,
+    "age_d": 19,
     "url": "https://www.roblox.com/games/78820444998289"
-   },
-   {
-    "name": "[🛷]Slingshot a Sled",
-    "playing": 0,
-    "like": 84,
-    "visits": 86553,
-    "age_d": 102,
-    "url": "https://www.roblox.com/games/138364730378658"
    }
   ],
   "base": {
@@ -3791,9 +3929,18 @@
      "https://www.roblox.com/games/135753683017288": 13596
     },
     "low": false
+   },
+   {
+    "date": "2026-12-03T10:07",
+    "diag": "лидер",
+    "sources": {
+     "https://www.roblox.com/games/99526908283224": 2288,
+     "https://www.roblox.com/games/135753683017288": 15288
+    },
+    "low": false
    }
   ],
-  "checked": "2026-11-30",
+  "checked": "2026-12-03",
   "score": {
    "questions": 20,
    "demand": 4,

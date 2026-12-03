@@ -99,6 +99,7 @@
 - [references/library/_audio/VX_transcript.txt](<Ragdoll Physics/references/library/_audio/VX_transcript.txt>)
 
 ## SnipeForAnimal
+- [docs/research/WEB_GRAPHICS.md](<SnipeForAnimal/docs/research/WEB_GRAPHICS.md>): Графика популярных 3D-веб-игр и что берём в Snipe Safari
 - [docs/spec/shot1_timing.md](<SnipeForAnimal/docs/spec/shot1_timing.md>): Первый выстрел и вылупление — разбор по таймкодам
 
 ## SpiderArm
