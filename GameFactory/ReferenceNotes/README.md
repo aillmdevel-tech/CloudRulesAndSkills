@@ -9,6 +9,7 @@
 - [docs/spec/ORIGINAL_GAME.md](<BarberImpire/docs/spec/ORIGINAL_GAME.md>): Barber Empire (Roblox): факты об оригинале
 - [docs/spec/PLATFORM_REQUIREMENTS.md](<BarberImpire/docs/spec/PLATFORM_REQUIREMENTS.md>): BarberImpire · требования площадок (CrazyGames, YouTube Playables, Playgama)
 - [docs/spec/VIDEO_BREAKDOWN.md](<BarberImpire/docs/spec/VIDEO_BREAKDOWN.md>): Разбор ролика Quaaacks — Barber Empire
+- [references/MEDIA.md](<BarberImpire/references/MEDIA.md>): Медиа-референсы
 - [references/transcript/QDs1nsMc4do.txt](<BarberImpire/references/transcript/QDs1nsMc4do.txt>)
 
 ## CheatDuringTheTest
@@ -98,6 +99,10 @@
 - [references/library/README.md](<Ragdoll Physics/references/library/README.md>): Эталон ощущения: оглавление и 20 главных моментов
 - [references/library/_audio/VX_transcript.txt](<Ragdoll Physics/references/library/_audio/VX_transcript.txt>)
 
+## SHREDBILLION
+- [docs/ART_SPEC.md](<SHREDBILLION/docs/ART_SPEC.md>): Art spec: 3 визуальных направления (на выбор Alex)
+- [docs/REFERENCE_ANALYSIS.md](<SHREDBILLION/docs/REFERENCE_ANALYSIS.md>): SHRED A BILLION: разбор оригинала
+
 ## SnipeForAnimal
 - [docs/research/WEB_GRAPHICS.md](<SnipeForAnimal/docs/research/WEB_GRAPHICS.md>): Графика популярных 3D-веб-игр и что берём в Snipe Safari
 - [docs/spec/shot1_timing.md](<SnipeForAnimal/docs/spec/shot1_timing.md>): Первый выстрел и вылупление — разбор по таймкодам
@@ -110,6 +115,7 @@
 
 ## Survive Your Ideas
 - [docs/research/2026-12-02-analogs.md](<Survive Your Ideas/docs/research/2026-12-02-analogs.md>): Аналоги и паттерны для переработки (2026-12-02, веб-исследование сабагента)
+- [docs/research/2026-12-03-tutorials.md](<Survive Your Ideas/docs/research/2026-12-03-tutorials.md>): Туториалы первой минуты: как хиты ведут новичка (2026-12-03)
 - [docs/spec/audio/audio.md](<Survive Your Ideas/docs/spec/audio/audio.md>): Звук — оригинал (разбор 2026-11-26)
 - [docs/spec/mechanics/match-loop.md](<Survive Your Ideas/docs/spec/mechanics/match-loop.md>): Матч и слова — оригинал
 - [docs/spec/ui/hud-and-screens.md](<Survive Your Ideas/docs/spec/ui/hud-and-screens.md>): UI — оригинал
