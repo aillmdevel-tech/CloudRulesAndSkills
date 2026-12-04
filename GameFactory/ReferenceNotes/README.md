@@ -10,6 +10,8 @@
 - [docs/spec/PLATFORM_REQUIREMENTS.md](<BarberImpire/docs/spec/PLATFORM_REQUIREMENTS.md>): BarberImpire · требования площадок (CrazyGames, YouTube Playables, Playgama)
 - [docs/spec/VIDEO_BREAKDOWN.md](<BarberImpire/docs/spec/VIDEO_BREAKDOWN.md>): Разбор ролика Quaaacks — Barber Empire
 - [references/MEDIA.md](<BarberImpire/references/MEDIA.md>): Медиа-референсы
+- [references/by_topic/01_mechanic_haircut/README.md](<BarberImpire/references/by_topic/01_mechanic_haircut/README.md>): Механика стрижки — главный референс
+- [references/by_topic/INDEX.md](<BarberImpire/references/by_topic/INDEX.md>): Референсы по темам
 - [references/transcript/QDs1nsMc4do.txt](<BarberImpire/references/transcript/QDs1nsMc4do.txt>)
 
 ## CheatDuringTheTest
@@ -106,6 +108,7 @@
 ## SnipeForAnimal
 - [docs/research/WEB_GRAPHICS.md](<SnipeForAnimal/docs/research/WEB_GRAPHICS.md>): Графика популярных 3D-веб-игр и что берём в Snipe Safari
 - [docs/spec/shot1_timing.md](<SnipeForAnimal/docs/spec/shot1_timing.md>): Первый выстрел и вылупление — разбор по таймкодам
+- [references/MEDIA.md](<SnipeForAnimal/references/MEDIA.md>): Медиа-референсы
 
 ## SpiderArm
 - [docs/ART_SPEC.md](<SpiderArm/docs/ART_SPEC.md>): ART_SPEC — технические требования к арту стиля D (2026-11-20)

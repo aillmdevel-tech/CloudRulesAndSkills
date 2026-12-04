@@ -1,0 +1,89 @@
+#!/bin/bash
+# codex-ask — Claude Code → Codex CLI bridge (art, UI/animation ideas, UI code in a worktree).
+#
+#   codex-ask art  -C <project> -o <out_dir> [-i ref.png ...] "prompt"   → new PNGs copied to <out_dir>, paths printed
+#   codex-ask idea -C <project> [-i frame.jpg ...] "question"           → Codex's answer (read-only, no edits)
+#   codex-ask ui   -C <project> [-i ref.png ...] "task"                 → Codex edits a snapshot of the CURRENT files
+#                                                                         (uncommitted too) in .claude/worktrees/codex-*;
+#                                                                         result = <log>/ui.patch (lead reviews, then
+#                                                                         `git apply <log>/ui.patch` in the project)
+#   codex-ask resume <thread_id> -C <project> "follow-up"               → continue the same Codex thread
+#
+# Every run: answer → <log_dir>/answer.md, events → events.jsonl, thread id → thread.txt.
+# log_dir = <project>/tools/out/codex/<UTC time>-<mode>/  (or the scratch dir from $CODEX_ASK_LOG).
+set -euo pipefail
+mode="${1:-}"; shift || true
+[[ "$mode" =~ ^(art|idea|ui|resume)$ ]] || { sed -n 2,12p "$0"; exit 2; }
+thread=""; [[ "$mode" == resume ]] && { thread="$1"; shift; }
+proj="$PWD"; out=""; imgs=()
+while [[ $# -gt 1 ]]; do
+  case "$1" in
+    -C) proj="$2"; shift 2;;
+    -o) out="$2"; shift 2;;
+    -i) imgs+=("-i" "$2"); shift 2;;
+    *) break;;
+  esac
+done
+prompt="$*"; [[ -n "$prompt" ]] || { echo "no prompt" >&2; exit 2; }
+proj="$(cd "$proj" && pwd)"
+stamp="$(date -u +%Y%m%d-%H%M%S)"
+log="${CODEX_ASK_LOG:-$proj/tools/out/codex}/$stamp-$mode"; mkdir -p "$log"
+gen="${CODEX_HOME:-$HOME/.codex}/generated_images"; mkdir -p "$gen"
+touch "$log/.start"
+
+house="You are working for Claude Code (the lead agent) on Alex's browser game. Answer in Russian, short. \
+Do not commit, push, publish or delete anything. Do not ask questions back: decide and state assumptions."
+case "$mode" in
+  art)  sb="read-only"; pre="$house Use the built-in image_gen tool (skill imagegen). One image per requested asset or variant. \
+Treat attached images as style/composition references. Do not write files into the project. \
+At the end list each generated image: what it is, one line." ;;
+  idea) sb="read-only"; pre="$house Read-only: study the project files you need, do not edit anything. \
+Give concrete UI / animation / game-feel ideas with exact values (durations, easings, sizes, colours) and the file each belongs to." ;;
+  ui)   sb="workspace-write"; pre="$house Implement the task in this worktree only, keep the project's style and code standard, \
+run the type check if the project has one. End with: files changed, what to look at, what is unverified." ;;
+  resume) sb="read-only"; pre="" ;;
+esac
+
+run_dir="$proj"
+if [[ "$mode" == ui ]]; then
+  # snapshot of the working tree (tracked + untracked, not ignored) via a throwaway index: the real index is untouched
+  tmpidx="$log/.index"; cp "$(git -C "$proj" rev-parse --git-path index)" "$tmpidx" 2>/dev/null || true
+  GIT_INDEX_FILE="$tmpidx" git -C "$proj" add -A
+  tree="$(GIT_INDEX_FILE="$tmpidx" git -C "$proj" write-tree)"; rm -f "$tmpidx"
+  snap="$(git -C "$proj" commit-tree "$tree" -p HEAD -m "codex-ask snapshot $stamp")"
+  run_dir="$proj/.claude/worktrees/codex-$stamp"
+  git -C "$proj" worktree add --detach "$run_dir" "$snap" >/dev/null 2>&1
+  [[ -d "$proj/node_modules" ]] && ln -s "$proj/node_modules" "$run_dir/node_modules"
+  echo "$snap" > "$log/snapshot.txt"
+fi
+args=(exec --skip-git-repo-check --json -s "$sb" -C "$run_dir" -o "$log/answer.md")
+[[ "$mode" == resume ]] && args=(exec resume "$thread" --skip-git-repo-check --json -o "$log/answer.md")
+full="$prompt"; [[ -n "$pre" ]] && full="$pre
+
+TASK:
+$prompt"
+set +e
+# the prompt goes through stdin: -i takes several files and would swallow a positional prompt
+printf '%s' "$full" | codex "${args[@]}" ${imgs[@]+"${imgs[@]}"} - > "$log/events.jsonl" 2> "$log/stderr.log"
+code=$?
+set -e
+grep -o '"thread_id":"[^"]*"' "$log/events.jsonl" | head -1 | cut -d'"' -f4 > "$log/thread.txt" || true
+echo "codex exit $code · thread $(cat "$log/thread.txt" 2>/dev/null) · log $log"
+[[ $code -ne 0 ]] && { tail -15 "$log/stderr.log"; exit $code; }
+
+if [[ "$mode" == art || "$mode" == resume ]]; then
+  dest="${out:-$log}"; mkdir -p "$dest"; n=0
+  while IFS= read -r f; do
+    n=$((n+1)); b="$(basename "$f")"; cp "$f" "$dest/$b"; echo "image: $dest/$b"
+  done < <(find "$gen" -type f \( -name '*.png' -o -name '*.webp' -o -name '*.jpg' \) -newer "$log/.start" | sort)
+  [[ "$mode" == art && $n -eq 0 ]] && echo "no images generated (see $log/answer.md)"
+fi
+if [[ "$mode" == ui ]]; then
+  rm -f "$run_dir/node_modules"
+  git -C "$run_dir" add -A >/dev/null 2>&1
+  git -C "$run_dir" diff --cached --binary "$snap" > "$log/ui.patch"
+  echo "worktree: $run_dir"; echo "patch: $log/ui.patch"
+  git -C "$run_dir" diff --cached --stat "$snap" | tail -20
+  echo "apply: git -C \"$proj\" apply \"$log/ui.patch\"   · drop: git -C \"$proj\" worktree remove --force \"$run_dir\""
+fi
+echo "--- answer ---"; cat "$log/answer.md" 2>/dev/null

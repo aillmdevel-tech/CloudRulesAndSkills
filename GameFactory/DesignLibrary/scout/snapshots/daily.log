@@ -122,3 +122,17 @@ digest rc=0 → /Users/mac/Downloads/WebAIGames/Rules/GameFactory/DesignLibrary/
 ideas rc=0
 3056 игр
 templates rc=0
+== 2026-12-04 10:00:02
+2026-12-04: 200 games → /Users/mac/Downloads/WebAIGames/Rules/GameFactory/DesignLibrary/scout/snapshots/steam/2026-12-04.json
+/Users/mac/Downloads/WebAIGames/Rules/GameFactory/DesignLibrary/scout/snapshots/steam-new/2026-12-04T1002.json: 108 released games
+/Users/mac/Downloads/WebAIGames/Rules/GameFactory/DesignLibrary/scout/snapshots/roblox/2026-12-04T1002.json: 682 games in 20 lists
+94 videos from 10 queries → /Users/mac/Downloads/WebAIGames/Rules/GameFactory/DesignLibrary/scout/snapshots/youtube/2026-12-04.json
+rc=0
+digest rc=0 → /Users/mac/Downloads/WebAIGames/Rules/GameFactory/DesignLibrary/scout/daily/2026-12-04.md
+база свежая (2026-12-03T10:07)
+ideas rc=0
+! catapult for animals https://apis.roblox.com/search-api/omni-search?searchQuery=catapult%20for%20animals&sessio: <urlopen error [Errno 8] nodename nor servname provided, or not known>
+! pull for animals https://apis.roblox.com/search-api/omni-search?searchQuery=pull%20for%20animals&sessionId=: <urlopen error [Errno 8] nodename nor servname provided, or not known>
+! pull for animals https://apis.roblox.com/search-api/omni-search?searchQuery=pull%20for%20animals&sessionId=: <urlopen error [Errno 8] nodename nor servname provided, or not known>
+! punch for animals https://apis.roblox.com/search-api/omni-search?searchQuery=punch%20for%20animals&sessionId: <urlopen error _ssl.c:975: The handshake operation timed out>
+! +1 arrow https://apis.roblox.com/search-api/omni-search?searchQuery=%2B1%20arrow&sessionId=af959465: HTTP Error 429: Too Many Requests
